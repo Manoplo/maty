@@ -1,0 +1,14 @@
+.profile-form { display: grid; justify-items: center; gap: 1.4rem; }
+.profile-form .name {
+  width: min(86vw, 22rem); min-height: 3.6rem; padding: 0 1.2rem; text-align: center;
+  font: 700 1.5rem var(--text); color: var(--ink); background: var(--paper);
+  border: 0; box-shadow: var(--frame);
+}
+.profile-form .name::placeholder { color: #55698a; }
+.profile-form .error { max-width: 32ch; font-weight: 700; color: var(--accent); }
+.profile-form legend { margin: 0 auto 0.8rem; font-weight: 700; }
+.swatches { border: 0; padding: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.swatches label { position: relative; width: 3.4rem; height: 3.4rem; box-shadow: var(--frame); cursor: pointer; }
+.swatches input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.swatches label:has(input:checked) { outline: 4px solid var(--ink); outline-offset: 7px; }
+.swatches label:has(input:focus-visible) { outline: 4px dashed var(--ink); outline-offset: 7px; }

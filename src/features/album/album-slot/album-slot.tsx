@@ -1,11 +1,8 @@
 import { Motif } from '../../../componentes/icons/motif'
-import { PenOutline } from '../../../componentes/icons/pen-outline'
 import { Play } from '../../../componentes/icons/play'
 import { SWATCHES } from '../../../data/swatches'
 import type { Module } from '../../../data/curriculum'
 import './album-slot.css'
-
-const SIDE = ['left', 'right'] as const
 
 export function AlbumSlot({
   module: m,
@@ -34,7 +31,7 @@ export function AlbumSlot({
         <span className="title">{m.title}</span>
         {state === 'done' && (
           <span
-            className={`sticker side-${SIDE[index % 2]} c${index % SWATCHES.length} ${fresh ? 'peel' : ''}`}
+            className={`sticker c${index % SWATCHES.length} ${fresh ? 'peel' : ''}`}
             onAnimationEnd={onPeelEnd}
           >
             <Motif index={index} />
@@ -44,7 +41,6 @@ export function AlbumSlot({
         )}
         {state === 'next' && (
           <>
-            <PenOutline />
             <span className="play">
               <Play />
               Ver la animación

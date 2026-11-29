@@ -7,6 +7,8 @@ related_targets: ["src/views/who/who.tsx", "src/features/album/album.tsx", "src/
 
 # Inicio y selección de curso
 
+Actualización 2026-11-29: el autor aceptó el estilo pixel (ver DESIGN.md). Sustituye OWN-WORLD y la parte visual de FIRST VIEWPORT del contrato de abajo; THESIS y STORY siguen vigentes. Animaciones suaves, sin steps().
+
 Mode: Operate. Child-facing home: profile pick, course tabs 1.º–6.º, module album. Audience: girls 6–12, tablet/desktop, Spanish. Module names and stickers are provisional examples. Open: profile persistence (local), module counts per course.
 
 ## Direction contract

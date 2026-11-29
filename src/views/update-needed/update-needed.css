@@ -1,0 +1,2 @@
+.update-needed { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1.5rem; padding: 2rem 1rem; text-align: center; }
+.update-needed p { max-width: 36ch; }

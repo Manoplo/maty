@@ -4,7 +4,7 @@ Después de una implementar una feature entera, corre tests, linter y typecheck.
 
 ## Naming (kebab-case)
 
-Todos los componentes, funciones y archivos usan **kebab-case**.
+Todos los componentes, funciones y archivos usan **kebab-case** y en inglés.
 
 ```
 ✅ button-primary.tsx  |  format-score.ts  |  cuenta-restas/

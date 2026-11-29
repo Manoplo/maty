@@ -1,31 +1,34 @@
 import { useState } from 'react'
 import { Plus } from '../../componentes/icons/plus'
-import { SWATCHES } from '../../data/swatches'
-import type { Profile } from '../../lib/storage'
+import { Maty } from '../../componentes/maty/maty'
+import { isComplete, type Profile, type ProfileDetails } from '../../lib/saved-data'
+import { ProfileForm } from './profile-form/profile-form'
 import './who.css'
 
 export function Who({
   profiles,
   onChoose,
-  onAdd,
+  onSave,
 }: {
   profiles: Profile[]
   onChoose: (id: string) => void
-  onAdd: (n: string, c: string) => void
+  /** Sin `id` crea un perfil nuevo. */
+  onSave: (details: ProfileDetails, id?: string) => void
 }) {
-  const [adding, setAdding] = useState(profiles.length === 0)
-  const [name, setName] = useState('')
-  const [color, setColor] = useState(SWATCHES[0])
+  const [editing, setEditing] = useState<Profile | 'new' | null>(profiles.length === 0 ? 'new' : null)
+  const current = editing === 'new' ? undefined : (editing ?? undefined)
+
   return (
-    <main className="who">
+    <main className={editing ? 'who editing' : 'who'}>
       <span className="logo big">Maty</span>
-      {!adding ? (
+      <Maty />
+      {editing === null ? (
         <>
           <h1>¿Quién va a jugar?</h1>
           <ul className="people">
             {profiles.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => onChoose(p.id)}>
+                <button type="button" onClick={() => (isComplete(p) ? onChoose(p.id) : setEditing(p))}>
                   <i className="avatar lg" style={{ background: p.color }}>
                     {p.name[0]}
                   </i>
@@ -34,53 +37,23 @@ export function Who({
               </li>
             ))}
             <li>
-              <button type="button" onClick={() => setAdding(true)}>
+              <button type="button" onClick={() => setEditing('new')}>
                 <i className="avatar lg add">
                   <Plus />
                 </i>
-                Nueva niña
+                Nuevo perfil
               </button>
             </li>
           </ul>
         </>
       ) : (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (name.trim()) onAdd(name.trim(), color)
-          }}
-        >
-          <h1>¡Hola! ¿Cómo te llamas?</h1>
-          <label className="sr" htmlFor="n">
-            Tu nombre
-          </label>
-          <input
-            id="n"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={16}
-            autoComplete="off"
-            placeholder="Tu nombre"
-          />
-          <fieldset>
-            <legend>Elige tu color</legend>
-            {SWATCHES.map((c) => (
-              <label key={c} className="sw" style={{ background: c }}>
-                <input type="radio" name="color" checked={color === c} onChange={() => setColor(c)} aria-label={c} />
-              </label>
-            ))}
-          </fieldset>
-          <div className="actions">
-            <button type="submit" className="primary" disabled={!name.trim()}>
-              Empezar
-            </button>
-            {profiles.length > 0 && (
-              <button type="button" className="ghost" onClick={() => setAdding(false)}>
-                Volver
-              </button>
-            )}
-          </div>
-        </form>
+        <ProfileForm
+          key={current?.id ?? 'new'}
+          profile={current}
+          profiles={profiles}
+          onSubmit={(details) => onSave(details, current?.id)}
+          onBack={profiles.length > 0 ? () => setEditing(null) : undefined}
+        />
       )}
     </main>
   )
