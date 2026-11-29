@@ -77,6 +77,8 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Cromo:** tinte, borde blanco de 4 px, marco, número y motivo pixel de 8 × 8.
 - **Botones:** principal en `accent`, secundario en `paper`; 3.4rem de alto; al pulsar bajan 4 px.
 - **Diálogo:** `<dialog>` nativo, marco más anillo `water`.
+- **Opciones:** botones de radio como fichas con marco; la elegida en `sun` con contorno.
+- **Aviso:** ficha en `paper` fija abajo, con sus botones; nunca tapa un diálogo.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 
 ## Movimiento

@@ -50,20 +50,17 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Pieza | Estado | Notas |
 | --- | --- | --- |
 | Estilo "estanque pixel" con Maty ajolote | Hecho | Aceptado; descrito en `DESIGN.md` |
-| Selección y creación de perfil (nombre y color) | Parcial | Falta chica/chico y preguntar en cada acceso |
+| Quién juega y perfil (nombre, chica o chico, curso, color) | Hecho | Se pregunta en cada acceso |
 | Pestañas de curso y álbum de módulos | Hecho | 3.º con sus 14 temas; el resto, de ejemplo |
 | Lección | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
-| Persistencia en `localStorage` (`maty:v1`) | Parcial | Perfiles y módulos completados |
-| PWA | Pendiente | |
-| Tests | Iniciados | Sprites de píxel |
+| Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
+| PWA | Hecho | Falta probarla instalada; sin publicar |
+| Tests | Iniciados | Sprites, datos, almacenamiento y nombres |
 
 ### Deuda conocida
 
-- [ ] Si el JSON guardado está corrupto, `load()` devuelve datos vacíos y el siguiente guardado **sobrescribe el progreso**.
-- [ ] La app recuerda el último perfil y no pregunta quién juega.
-- [ ] El botón "Nueva niña" fija el género.
-- [ ] El álbum se abre siempre en 3.º; debería abrirse en el curso del perfil.
-- [ ] Los cromos pegados en 3.º durante la maqueta anterior se pierden al cambiar los identificadores.
+- [ ] Un perfil no se puede editar ni borrar (por ejemplo, para cambiar de curso al pasar de año).
+- [ ] Falta invitar a instalar la app desde dentro; de momento se instala con las opciones del navegador.
 - [ ] `.impeccable/design.json` describe el estilo anterior.
 
 ---
@@ -106,7 +103,7 @@ Reglas generales:
 - "Mira" se puede volver a ver en cualquier momento, también desde la práctica.
 - Un módulo superado se puede repasar; el cromo no se quita.
 - Se guarda la fase en la que se dejó.
-- El álbum sugiere el siguiente módulo, pero se puede abrir cualquiera (por validar, P-13).
+- El álbum sugiere el siguiente módulo, pero se puede abrir cualquiera.
 - Sonidos suaves al acertar y al pegar el cromo, con botón para silenciar.
 
 ### Cómo se construye
@@ -217,36 +214,44 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 
 ## 9. PWA
 
-- Manifiesto, iconos (Maty) e instalación en tablet y ordenador.
-- Todos los recursos en caché para usarla sin conexión.
-- Aviso cuando haya versión nueva, sin recargar a mitad de un ejercicio.
-- Petición de almacenamiento persistente al navegador.
-- Invitación a instalarla, dirigida a las personas adultas.
+- [x] Manifiesto, iconos de Maty (`pnpm icons` los regenera desde el sprite) e instalación en tablet y ordenador.
+- [x] Todos los recursos en caché para usarla sin conexión.
+- [x] Aviso cuando hay versión nueva; se actualiza solo si se acepta.
+- [x] Petición de almacenamiento persistente, solo con la app instalada.
+- [ ] Invitación a instalarla, dirigida a las personas adultas.
+
+La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros dispositivos se podrán probar cuando esté publicada.
 
 ---
 
 ## 10. Datos
 
-- Todo en `localStorage`, en un JSON con número de versión y migraciones.
-- Al entrar se pregunta quién juega, mostrando los perfiles para tocar el suyo o crear uno.
-- El nombre identifica al perfil, sin duplicados (ignorando mayúsculas, tildes y espacios). Se mantiene un identificador interno.
+- Todo en `localStorage` (clave `maty:data`), en un JSON con número de versión. La primera versión (`maty:v1`) se migra y no se borra.
+- Al entrar se pregunta quién juega, mostrando los perfiles para tocar el suyo o crear uno. No se recuerda el último.
+- El nombre identifica al perfil, sin duplicados (ignorando mayúsculas, tildes y espacios; la ñ cuenta). Se mantiene un identificador interno.
 - Basta el nombre o un apodo; no se pide ningún otro dato personal.
+- Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
+- Datos de una versión posterior: no se tocan y se pide actualizar.
+
+Versión 2:
 
 ```json
 {
-  "id": "…",
-  "name": "…",
-  "gender": "girl",
-  "color": "#5b3fd9",
-  "course": 3,
-  "settings": { "subtraction": "add-to-subtrahend", "sound": true },
-  "modules": { "c3-numeros": { "stage": "practice", "completedAt": null, "bestScore": 7 } },
-  "arithmetic": { "multiplication": { "attempted": 0, "correct": 0, "level": 3 } },
-  "timesTable": {},
-  "achievements": {},
-  "practiceDays": []
+  "version": 2,
+  "profiles": [
+    {
+      "id": "…",
+      "name": "…",
+      "gender": "girl",
+      "color": "#5B3FD9",
+      "course": 3,
+      "modules": { "c3-numeros": { "completed": true, "completedAt": "…" } }
+    }
+  ]
 }
 ```
+
+Cada función añadirá sus campos cuando se construya, subiendo la versión: ajustes (método de resta, sonido), fase y mejor nota de cada módulo, cuentas, tabla pitagórica, logros y días practicados.
 
 **Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
 
@@ -275,6 +280,8 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 | D-17 | 2026-11-29 | Los 14 temas de 3.º quedan aprobados |
 | D-18 | 2026-11-29 | Un módulo se supera con 8 aciertos de 10 |
 | D-19 | 2026-11-29 | Publicación en Vercel |
+| D-20 | 2026-11-29 | Los módulos se abren libremente |
+| D-21 | 2026-11-29 | La publicación se hará más adelante, cuando el autor lo indique |
 
 ---
 
@@ -287,17 +294,17 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 - [x] Decidir el estilo: pixel
 
 ### F1 — PWA, perfiles y datos
-- [ ] PWA instalable y sin conexión
-- [ ] Preguntar quién juega en cada acceso
-- [ ] Perfil con chica/chico y curso
-- [ ] Modelo de datos versionado, migración y protección ante datos corruptos
-- [ ] Publicación en Vercel
+- [x] PWA instalable y sin conexión
+- [x] Preguntar quién juega en cada acceso
+- [x] Perfil con chica/chico y curso
+- [x] Modelo de datos versionado, migración y protección ante datos corruptos
+- [ ] Revisión visual y prueba de instalación por el autor
 
-### F2 — Motor de módulos y módulo 1
+### F2 — Motor de módulos y primer módulo
 - [ ] Recorrido Mira → Prueba → Practica → Cromo
 - [ ] Motor de lecciones por pasos y primeras piezas visuales
 - [ ] Sonidos suaves
-- [ ] Módulo 1: Números hasta el 9.999
+- [ ] Primer módulo de 3.º (cuál, en P-14)
 - [ ] Probarlo con las niñas antes de seguir
 
 ### F3 — Sumas y restas
@@ -324,6 +331,9 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 - [ ] Definir temas y producir módulos (antes, si el calendario escolar lo pide)
 
 **MVP:** F1 a F5.
+
+### Publicación
+- [ ] Publicar en Vercel, cuando el autor lo indique (D-21)
 
 ### Más adelante
 - Reto del día (validado; falta decidir cuándo y cómo).
@@ -358,9 +368,8 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 | ID | Pregunta | Bloquea |
 | --- | --- | --- |
 | P-09 | ¿Qué gusta más de la web de referencia: los pasos, el movimiento o el estilo? | F2 |
-| P-11 | ¿Por qué tema va ahora tu hija en clase? | Orden de F2 y F3 |
-| P-12 | ¿Dominio propio o el que da Vercel? | F1 |
-| P-13 | ¿Los módulos se abren libremente o en orden? | F2 |
+| P-12 | ¿Dominio propio o el que da Vercel? | Publicación |
+| P-14 | «Los módulos en orden, del tema 6»: ¿el primero que se construye es el 6 (Dividir es repartir) o el 1? | F2 |
 
 ---
 
@@ -372,3 +381,4 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 | 2026-11-29 | Respuestas iniciales, temas y experiencia de 3.º, plan por fases revisado |
 | 2026-11-29 | Prueba visual pixel con Maty ajolote |
 | 2026-11-29 | Estilo pixel adoptado, animaciones suaves, `DESIGN.md` reescrito |
+| 2026-11-29 | F1: PWA, quién juega en cada acceso, perfil completo y datos versionados y protegidos |

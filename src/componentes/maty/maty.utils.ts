@@ -1,4 +1,4 @@
-import { mirror } from '../pixel-sprite/pixel-sprite.utils'
+import { mirror } from '../pixel-sprite/pixel-sprite.utils.ts'
 
 export type Mood = 'idle' | 'happy'
 

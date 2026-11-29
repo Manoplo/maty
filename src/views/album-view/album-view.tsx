@@ -4,26 +4,26 @@ import { Maty } from '../../componentes/maty/maty'
 import { COURSES, MODULES, type Course, type Module } from '../../data/curriculum'
 import { Album } from '../../features/album/album'
 import { ordinal } from '../../lib/ordinal'
-import type { Profile } from '../../lib/storage'
+import { completedIds, type CompleteProfile } from '../../lib/saved-data'
 import './album-view.css'
 
 export function AlbumView({
   profile,
-  done,
-  total,
-  onChoose,
+  onLeave,
   onMaster,
 }: {
-  profile: Profile
-  done: string[]
-  total: number
-  onChoose: (id: string | null) => void
+  profile: CompleteProfile
+  onLeave: () => void
   onMaster: (m: Module) => void
 }) {
-  const [course, setCourse] = useState<Course>(3)
+  const [course, setCourse] = useState<Course>(profile.course)
   const [open, setOpen] = useState<Module | null>(null)
   const [fresh, setFresh] = useState<string | null>(null)
 
+  const done = completedIds(profile)
+  const total = Object.values(MODULES)
+    .flat()
+    .filter((m) => done.includes(m.id)).length
   const modules = MODULES[course]
   const courseDone = modules.filter((m) => done.includes(m.id)).length
 
@@ -48,7 +48,7 @@ export function AlbumView({
         <button
           type="button"
           className="me"
-          onClick={() => onChoose(null)}
+          onClick={onLeave}
           aria-label={`${profile.name}, ${total} cromos. Cambiar de perfil`}
         >
           <span>

@@ -1,36 +1,45 @@
-import { useEffect, useState } from 'react'
-import { MODULES, type Module } from '../data/curriculum'
-import { load, save } from '../lib/storage'
+import { useState } from 'react'
+import { AppUpdate } from '../features/app-update/app-update'
+import { StorageNotice } from '../features/storage-notice/storage-notice'
+import { completeModule, isComplete, saveProfile, type ProfileDetails, type Saved } from '../lib/saved-data'
+import { commit, load } from '../lib/storage'
 import { AlbumView } from '../views/album-view/album-view'
+import { UpdateNeeded } from '../views/update-needed/update-needed'
 import { Who } from '../views/who/who'
+import './app.css'
 
 export function App() {
-  const [data, setData] = useState(load)
+  const [{ data, status }, setLoaded] = useState(load)
+  // No se guarda: en cada acceso se pregunta quién juega.
+  const [currentId, setCurrentId] = useState<string | null>(null)
 
-  useEffect(() => save(data), [data])
+  const change = (apply: (data: Saved) => Saved) => setLoaded(commit({ data, status }, apply))
 
-  const profile = data.profiles.find((p) => p.id === data.currentId) ?? null
-  const done = (profile && data.done[profile.id]) || []
-  const total = Object.values(MODULES)
-    .flat()
-    .filter((m) => done.includes(m.id)).length
+  const profile = data.profiles.filter(isComplete).find((p) => p.id === currentId)
 
-  const addProfile = (name: string, color: string) => {
-    const p = { id: crypto.randomUUID(), name, color }
-    setData((d) => ({ ...d, profiles: [...d.profiles, p], currentId: p.id }))
+  const saveAndChoose = (details: ProfileDetails, id: string = crypto.randomUUID()) => {
+    change((d) => saveProfile(d, id, details))
+    setCurrentId(id)
   }
-  const choose = (id: string | null) => setData((d) => ({ ...d, currentId: id }))
-  const master = (m: Module) => {
-    if (!profile) return
-    setData((d) => ({
-      ...d,
-      done: { ...d.done, [profile.id]: [...new Set([...(d.done[profile.id] ?? []), m.id])] },
-    }))
-  }
-
-  if (!profile) return <Who profiles={data.profiles} onChoose={choose} onAdd={addProfile} />
 
   return (
-    <AlbumView profile={profile} done={done} total={total} onChoose={choose} onMaster={master} />
+    <>
+      {status === 'newer' ? (
+        <UpdateNeeded />
+      ) : profile ? (
+        <AlbumView
+          key={profile.id}
+          profile={profile}
+          onLeave={() => setCurrentId(null)}
+          onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
+        />
+      ) : (
+        <Who profiles={data.profiles} onChoose={setCurrentId} onSave={saveAndChoose} />
+      )}
+      <div className="notices">
+        {(status === 'recovered' || status === 'unsaved') && <StorageNotice status={status} />}
+        <AppUpdate />
+      </div>
+    </>
   )
 }
