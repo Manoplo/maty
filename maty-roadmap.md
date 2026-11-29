@@ -1,0 +1,374 @@
+# Maty — Roadmap
+
+Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
+
+Última actualización: 2026-11-29
+
+## Cómo usar este documento
+
+- Si algo contradice a otro documento (`PRODUCT.md`, `DESIGN.md`), manda este. `DESIGN.md` sigue siendo la referencia visual y `CLAUDE.md` la de código.
+- Nada se da por decidido hasta que aparece en [Decisiones](#11-decisiones).
+- Ideas: `Propuesta` → `Validada` (pasa a una fase) o `Descartada` (se queda anotada, con el motivo).
+- Preguntas: al responderlas se borran de la lista y se anotan como decisión.
+- Al terminar una feature se marca su casilla y se añade una línea al [Historial](#14-historial).
+
+---
+
+## 1. Visión
+
+Maty es una aplicación web para que niñas y niños de primaria aprendan y practiquen matemáticas. Nace para las hijas del autor y se publicará en internet para que la use quien quiera, empezando por compañeras y compañeros de su colegio.
+
+**Éxito:** una niña o un niño abre la app, elige su curso, entiende un concepto con la animación, practica hasta dominarlo y quiere volver.
+
+### Principios
+
+1. Las matemáticas primero: las recompensas apoyan la práctica y no compiten con ella.
+2. Explicar y luego practicar.
+3. Se premia el esfuerzo y el progreso, no la velocidad. Sin cronómetros, rankings ni presión por rachas.
+4. Equivocarse no penaliza.
+5. Calmada pero viva: textos cortos, una acción principal por pantalla.
+6. Los datos no salen del dispositivo.
+
+### Requisitos transversales
+
+- **PWA desde el principio:** instalable y usable sin conexión.
+- Publicada en internet y abierta a cualquiera: sin cuentas, sin backend, sin analítica ni peticiones a terceros.
+- Interfaz y contenido en español (es-ES), con textos adaptados a chica o chico.
+- Escritorio y tablet, con uso táctil (controles de 48 px como mínimo).
+- Accesibilidad WCAG AA y respeto a `prefers-reduced-motion`.
+
+### Orden de cursos
+
+**3.º primero** (hija mayor) y **1.º después** (hija mediana, que lo empieza el curso que viene). El resto, más adelante.
+
+---
+
+## 2. Estado actual
+
+Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni librería de UI.
+
+| Pieza | Estado | Notas |
+| --- | --- | --- |
+| Estilo "estanque pixel" con Maty ajolote | Hecho | Aceptado; descrito en `DESIGN.md` |
+| Selección y creación de perfil (nombre y color) | Parcial | Falta chica/chico y preguntar en cada acceso |
+| Pestañas de curso y álbum de módulos | Hecho | 3.º con sus 14 temas; el resto, de ejemplo |
+| Lección | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
+| Persistencia en `localStorage` (`maty:v1`) | Parcial | Perfiles y módulos completados |
+| PWA | Pendiente | |
+| Tests | Iniciados | Sprites de píxel |
+
+### Deuda conocida
+
+- [ ] Si el JSON guardado está corrupto, `load()` devuelve datos vacíos y el siguiente guardado **sobrescribe el progreso**.
+- [ ] La app recuerda el último perfil y no pregunta quién juega.
+- [ ] El botón "Nueva niña" fija el género.
+- [ ] El álbum se abre siempre en 3.º; debería abrirse en el curso del perfil.
+- [ ] Los cromos pegados en 3.º durante la maqueta anterior se pierden al cambiar los identificadores.
+- [ ] `.impeccable/design.json` describe el estilo anterior.
+
+---
+
+## 3. Estructura de la app
+
+```
+¿Quién va a jugar?   (nombre, chica o chico, color, curso)
+└── Inicio
+    ├── Cursos → Álbum del curso → Módulo (Mira → Prueba → Practica → Cromo)
+    ├── Cuentas → Suma · Resta · Multiplicación · División
+    ├── Tabla pitagórica
+    ├── Reto del día (más adelante)
+    ├── Logros
+    └── Zona de mayores (exportar, importar, ajustes)
+```
+
+| Cromo de módulo | Cromo de logro |
+| --- | --- |
+| Se gana al dominar un módulo | Se gana al acumular práctica |
+| Número finito por curso | Varios niveles por categoría |
+
+---
+
+## 4. Experiencia de un módulo
+
+Una sesión completa dura entre 10 y 15 minutos y se puede dejar a medias.
+
+| Fase | Qué pasa | Cómo se supera |
+| --- | --- | --- |
+| **1. Mira** | Animación de 4 a 6 pasos con contador. Maty cuenta cada paso en una o dos frases. Siguiente, atrás y repetir | Llegar al último paso |
+| **2. Prueba** | 2 ejercicios guiados, sobre la misma escena, con pistas | Resolverlos, sin límite de intentos |
+| **3. Practica** | Serie de 10 ejercicios generados, con dos intentos cada uno | 8 aciertos |
+| **4. Cromo** | El cromo se pega en el álbum y Maty lo celebra | — |
+
+Reglas generales:
+
+- Al fallar, Maty señala **dónde** está el error y deja reintentar. Al segundo fallo muestra la solución paso a paso.
+- Si no se llega al criterio, se repite con ejercicios nuevos. No se pierde nada.
+- "Mira" se puede volver a ver en cualquier momento, también desde la práctica.
+- Un módulo superado se puede repasar; el cromo no se quita.
+- Se guarda la fase en la que se dejó.
+- El álbum sugiere el siguiente módulo, pero se puede abrir cualquiera (por validar, P-13).
+- Sonidos suaves al acertar y al pegar el cromo, con botón para silenciar.
+
+### Cómo se construye
+
+- Cada lección es **datos** en `src/data/`: pasos, texto y escena.
+- Piezas visuales reutilizables: bloques de unidades, decenas, centenas y millares; recta numérica; cuenta en vertical; cuadrícula; objetos para repartir; figuras; reloj; monedas.
+- Cada módulo aporta su generador de ejercicios, con tests.
+- React con SVG y CSS. Una librería de animación solo si se queda corto.
+- Referencia: [aprenderust.dev](https://aprenderust.dev/variables-y-mutabilidad) (explicación en pocos pasos numerados).
+
+---
+
+## 5. Módulos de 3.º
+
+Destilados de dos programaciones. La [primera](https://www.doctorazua.es/sites/default/files/programacion-didactica/programacion_3o_mates_definitiva.pdf) (A) aporta las 12 unidades y su orden; la [segunda](https://site.educa.madrid.org/cp.penalta.buitrago//wp-content/uploads/cp.penalta.buitrago/2023/11/Programacion-3o-Matematicas-2023_24.pdf) (B, Madrid) completa contenidos. Los módulos 13 y 14 son una propuesta propia: reúnen contenidos que A reparte entre varias unidades.
+
+| N.º | Módulo | Contenidos | Mira (escena) | Practica |
+| --- | --- | --- | --- | --- |
+| 1 | Números hasta el 9.999 | Valor posicional, lectura y escritura, descomposición, comparar, anterior y posterior, par o impar, redondeo | Bloques y recta numérica | Construir, ordenar, comparar |
+| 2 | Sumas y restas | Con llevadas, prueba de la resta, estimación, cálculo mental | Cuenta en vertical con bloques | Cuentas y problemas |
+| 3 | Rectas y ángulos | Tipos de líneas, paralelas y secantes, ángulos, posición en el plano, simetría | Dibujo que se traza | Identificar y completar |
+| 4 | Las tablas de multiplicar | Suma repetida, cuadrícula, tablas, doble y triple | Filas y columnas de objetos | Tablas, enlazada con la tabla pitagórica |
+| 5 | Multiplicar números grandes | Por una y dos cifras, por 10, 100 y 1.000, propiedades | Cuadrícula que se parte | Cuentas en vertical |
+| 6 | Dividir es repartir | Reparto, términos, relación con la multiplicación | Repartir objetos uno a uno | Repartos con objetos |
+| 7 | Practicar la división | Exacta y entera, prueba, mitad | Reparto con resto | Divisiones de una cifra |
+| 8 | Figuras planas | Polígonos y elementos, perímetro, área en cuadrados | Figuras sobre cuadrícula | Clasificar y medir |
+| 9 | Medir longitudes | km, m, cm, mm; estimar, comparar, convertir | Regla animada | Medir y convertir |
+| 10 | Capacidad y peso | kg, g, l, ml; estimar y comparar | Balanza y jarras | Comparar y convertir |
+| 11 | El reloj y el dinero | Horas y minutos, calendario, monedas, billetes y vueltas | Reloj y tienda | Leer la hora, pagar |
+| 12 | Cuerpos geométricos | Prismas, pirámides y cuerpos redondos | Desarrollo que se pliega | Identificar |
+| 13 | Mitades y fracciones | Mitad, tercio, cuarto y quinto | Reparto de una pizza | Representar y calcular |
+| 14 | Gráficos y azar | Tablas, pictogramas, barras; seguro, posible, imposible | Barras que crecen | Leer gráficos |
+
+Aparecen en B y quedan sin módulo propio por ahora: números romanos, ordinales, decimales sencillos, números hasta las decenas de millar, calculadora.
+
+La resolución de problemas es transversal: cada módulo incluye alguno.
+
+### Resta con llevadas: dos métodos
+
+- **Sumar al sustraendo** (el que se usa en el colegio): la llevada se suma a la cifra de abajo. Es el predeterminado.
+- **Quitar al minuendo** (desagrupar): se "rompe" una decena de arriba.
+
+La lección enseña primero el predeterminado y ofrece "Verlo de otra forma". Cada perfil guarda su método preferido para las cuentas.
+
+### División
+
+Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir objetos uno a uno, contar lo que toca a cada uno y lo que sobra, y escribirlo como `12 : 3 = 4`. El formato de la cuenta (la "caja") se decide cuando llegue en el colegio.
+
+### 1.º
+
+Se definirá al cerrar los primeros módulos de 3.º. Lo que hay en el código es de ejemplo.
+
+---
+
+## 6. Cuentas (práctica procedural)
+
+Sumas, restas, multiplicaciones y divisiones generadas al momento, disponibles siempre y que comparten motor con los módulos 2, 4, 5 y 7.
+
+| Nivel | Suma y resta | Multiplicación | División |
+| --- | --- | --- | --- |
+| 1 | Hasta 20 | — | — |
+| 2 | Dos cifras sin llevadas | Tablas del 2, 5 y 10 | — |
+| 3 | Dos a cuatro cifras con llevadas | Todas las tablas y por una cifra | Repartos y una cifra |
+| 4 | Números grandes | Por dos cifras | Una cifra, con resto |
+| 5 | Con decimales | Con decimales | Dos cifras |
+| 6 | Enteros y decimales | Varias cifras y decimales | Con decimales |
+
+- La niña o el niño elige operación y nivel; la app sugiere el de su curso.
+- Resolución en vertical, cifra a cifra, con las llevadas anotables.
+- Teclado numérico en pantalla y teclado físico.
+- Series de 10 con resumen al final.
+
+Reglas de los generadores (con tests): restas sin resultado negativo, divisor distinto de cero, resto menor que el divisor, respeto a rangos y llevadas, sin cuentas repetidas en una serie.
+
+### Tabla pitagórica
+
+Tabla del 1 al 10, táctil. Al tocar una casilla se ve la multiplicación como cuadrícula. Cada casilla se colorea al dominarla, y cada tabla completa da un logro.
+
+---
+
+## 7. Logros
+
+| Categoría | Ejemplo | Niveles propuestos |
+| --- | --- | --- |
+| Por operación (×4) | Reina / Rey de la multiplicación | 10 · 50 · 100 · 500 · 1000 |
+| Tablas | Dominas la tabla del 7 | Una por tabla |
+| Curso | Álbum de 3.º completo | Uno por curso |
+| Constancia | Días practicados en total | 3 · 10 · 30 · 100 |
+| Superación | Acertaste algo que antes fallabas | 1 · 10 · 50 |
+
+- Cuentan las respuestas correctas, aunque sea al segundo intento.
+- El texto usa reina o rey según el perfil.
+- La constancia suma días y nunca se reinicia.
+- Los logros bloqueados muestran cuánto falta.
+- Las definiciones viven en un JSON.
+
+---
+
+## 8. Maty y el estilo visual
+
+Maty es un **ajolote** en pixel art. Acompaña las explicaciones, anima tras los errores y celebra los logros, sin interrumpir mientras se resuelve un ejercicio.
+
+### Estilo
+
+El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dibujo; las animaciones son suaves, nunca a saltos.
+
+---
+
+## 9. PWA
+
+- Manifiesto, iconos (Maty) e instalación en tablet y ordenador.
+- Todos los recursos en caché para usarla sin conexión.
+- Aviso cuando haya versión nueva, sin recargar a mitad de un ejercicio.
+- Petición de almacenamiento persistente al navegador.
+- Invitación a instalarla, dirigida a las personas adultas.
+
+---
+
+## 10. Datos
+
+- Todo en `localStorage`, en un JSON con número de versión y migraciones.
+- Al entrar se pregunta quién juega, mostrando los perfiles para tocar el suyo o crear uno.
+- El nombre identifica al perfil, sin duplicados (ignorando mayúsculas, tildes y espacios). Se mantiene un identificador interno.
+- Basta el nombre o un apodo; no se pide ningún otro dato personal.
+
+```json
+{
+  "id": "…",
+  "name": "…",
+  "gender": "girl",
+  "color": "#5b3fd9",
+  "course": 3,
+  "settings": { "subtraction": "add-to-subtrahend", "sound": true },
+  "modules": { "c3-numeros": { "stage": "practice", "completedAt": null, "bestScore": 7 } },
+  "arithmetic": { "multiplication": { "attempted": 0, "correct": 0, "level": 3 } },
+  "timesTable": {},
+  "achievements": {},
+  "practiceDays": []
+}
+```
+
+**Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
+
+---
+
+## 11. Decisiones
+
+| ID | Fecha | Decisión |
+| --- | --- | --- |
+| D-01 | 2026-11-29 | App de matemáticas para primaria, organizada por cursos españoles |
+| D-02 | 2026-11-29 | Cursos divididos en módulos con animaciones; cada módulo completado es un cromo |
+| D-03 | 2026-11-29 | Práctica procedural de suma, resta, multiplicación y división |
+| D-04 | 2026-11-29 | Logros en forma de álbum de cromos |
+| D-05 | 2026-11-29 | Datos solo en local, diferenciados por nombre |
+| D-06 | 2026-11-29 | Exportar e importar el JSON, en el futuro |
+| D-07 | 2026-11-29 | Chatbot con IA fuera del MVP |
+| D-08 | 2026-11-29 | Primero 3.º, después 1.º |
+| D-09 | 2026-11-29 | Resta con llevadas sumando al sustraendo, enseñando también el otro método |
+| D-10 | 2026-11-29 | División explicada de la forma más sencilla; se contrastará cuando llegue en clase |
+| D-11 | 2026-11-29 | Publicada en internet, abierta a cualquiera |
+| D-12 | 2026-11-29 | PWA desde el principio |
+| D-13 | 2026-11-29 | Para chicas y chicos: el perfil lo pregunta |
+| D-14 | 2026-11-29 | Maty es un ajolote |
+| D-15 | 2026-11-29 | Estilo pixel como único estilo |
+| D-16 | 2026-11-29 | Animaciones suaves, sin movimiento a saltos de videojuego antiguo |
+| D-17 | 2026-11-29 | Los 14 temas de 3.º quedan aprobados |
+| D-18 | 2026-11-29 | Un módulo se supera con 8 aciertos de 10 |
+| D-19 | 2026-11-29 | Publicación en Vercel |
+
+---
+
+## 12. Plan por fases
+
+### F0 — Base y estilo
+- [x] Proyecto, convenciones y primer universo visual
+- [x] Temas de 3.º
+- [x] Prueba pixel con Maty
+- [x] Decidir el estilo: pixel
+
+### F1 — PWA, perfiles y datos
+- [ ] PWA instalable y sin conexión
+- [ ] Preguntar quién juega en cada acceso
+- [ ] Perfil con chica/chico y curso
+- [ ] Modelo de datos versionado, migración y protección ante datos corruptos
+- [ ] Publicación en Vercel
+
+### F2 — Motor de módulos y módulo 1
+- [ ] Recorrido Mira → Prueba → Practica → Cromo
+- [ ] Motor de lecciones por pasos y primeras piezas visuales
+- [ ] Sonidos suaves
+- [ ] Módulo 1: Números hasta el 9.999
+- [ ] Probarlo con las niñas antes de seguir
+
+### F3 — Sumas y restas
+- [ ] Generadores con tests y cuenta en vertical
+- [ ] Módulo 2 con los dos métodos de resta
+- [ ] Sección Cuentas: suma y resta
+
+### F4 — Multiplicación y logros
+- [ ] Módulos 4 y 5
+- [ ] Cuentas de multiplicar y tabla pitagórica
+- [ ] Logros
+
+### F5 — Copias de seguridad
+- [ ] Exportar el JSON
+- [ ] Importar con validación y confirmación antes de sobrescribir
+
+### F6 — Resto de 3.º
+- [ ] División: módulos 6 y 7, y sus cuentas
+- [ ] Geometría: módulos 3, 8 y 12
+- [ ] Medida: módulos 9, 10 y 11
+- [ ] Módulos 13 y 14
+
+### F7 — 1.º
+- [ ] Definir temas y producir módulos (antes, si el calendario escolar lo pide)
+
+**MVP:** F1 a F5.
+
+### Más adelante
+- Reto del día (validado; falta decidir cuándo y cómo).
+- Chatbot con IA usando una clave propia (dónde se guarda, qué puede responder, qué datos se envían y cuánto cuesta).
+- Compartir logros o progreso.
+
+---
+
+## 13. Ideas y preguntas
+
+### Ideas
+
+| ID | Idea | Estado |
+| --- | --- | --- |
+| I-01 | PWA instalable y sin conexión | **Validada** (F1) |
+| I-05 | Reto del día | **Validada**, sin fecha |
+| I-11 | Sonidos suaves, desactivables | **Validada** (F2) |
+| I-12 | Tabla pitagórica interactiva | **Validada** (F4) |
+| I-02 | Zona de mayores con progreso y errores frecuentes | En espera |
+| I-03 | Repaso de fallos | En espera |
+| I-04 | Dificultad que se ajusta sola | En espera |
+| I-06 | Leer en voz alta (importante para 1.º) | En espera |
+| I-07 | Pistas visuales de Maty | En espera |
+| I-08 | Problemas con enunciado generados | En espera |
+| I-09 | Accesorios para Maty | En espera |
+| I-10 | Hojas imprimibles | En espera |
+| I-13 | Reto cooperativo entre hermanas | En espera |
+| I-14 | Recordatorio de exportar | En espera |
+
+### Preguntas abiertas
+
+| ID | Pregunta | Bloquea |
+| --- | --- | --- |
+| P-09 | ¿Qué gusta más de la web de referencia: los pasos, el movimiento o el estilo? | F2 |
+| P-11 | ¿Por qué tema va ahora tu hija en clase? | Orden de F2 y F3 |
+| P-12 | ¿Dominio propio o el que da Vercel? | F1 |
+| P-13 | ¿Los módulos se abren libremente o en orden? | F2 |
+
+---
+
+## 14. Historial
+
+| Fecha | Cambio |
+| --- | --- |
+| 2026-11-29 | Primera versión del roadmap |
+| 2026-11-29 | Respuestas iniciales, temas y experiencia de 3.º, plan por fases revisado |
+| 2026-11-29 | Prueba visual pixel con Maty ajolote |
+| 2026-11-29 | Estilo pixel adoptado, animaciones suaves, `DESIGN.md` reescrito |

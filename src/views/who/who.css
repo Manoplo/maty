@@ -1,18 +1,19 @@
-.who { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1.5rem; text-align: center; }
+.who { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1.5rem; padding: 2rem 1rem; text-align: center; }
+.who .maty { width: 12rem; }
 .who h1 { max-width: 16ch; }
 .people { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
-.people button { display: grid; justify-items: center; gap: 0.6rem; padding: 0.6rem; border-radius: 20px; font: 1.7rem/1 var(--display); transition: transform 0.2s var(--ease); }
-.people button:hover { transform: translateY(-4px) rotate(-2deg); }
+.people button { display: grid; justify-items: center; gap: 0.8rem; padding: 0.6rem; font: 1.7rem/1 var(--display); transition: transform 0.2s var(--ease); }
+.people button:hover { transform: translateY(-6px); }
 .who form { display: grid; justify-items: center; gap: 1.2rem; }
 .who input:not([type='radio']) {
   width: min(86vw, 22rem); min-height: 3.6rem; padding: 0 1.2rem; text-align: center;
   font: 700 1.5rem var(--text); color: var(--ink); background: var(--paper);
-  border: 4px solid var(--ink-soft); border-radius: 16px;
+  border: 0; box-shadow: var(--frame);
 }
-.who input::placeholder { color: #5f6c9c; }
-fieldset { border: 0; padding: 0; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
-legend { margin: 0 auto 0.6rem; font-weight: 700; }
-.sw { position: relative; width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 4px solid #fff; cursor: pointer; }
+.who input::placeholder { color: #55698a; }
+fieldset { border: 0; padding: 4px; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+legend { margin: 0 auto 0.8rem; font-weight: 700; }
+.sw { position: relative; width: 3.4rem; height: 3.4rem; box-shadow: var(--frame); cursor: pointer; }
 .sw input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
-.sw:has(input:checked) { outline: 4px solid var(--ink); outline-offset: 3px; }
-.sw:has(input:focus-visible) { outline: 4px dashed var(--ink); outline-offset: 5px; }
+.sw:has(input:checked) { outline: 4px solid var(--ink); outline-offset: 7px; }
+.sw:has(input:focus-visible) { outline: 4px dashed var(--ink); outline-offset: 7px; }

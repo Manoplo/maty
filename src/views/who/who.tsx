@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Plus } from '../../componentes/icons/plus'
+import { Maty } from '../../componentes/maty/maty'
 import { SWATCHES } from '../../data/swatches'
 import type { Profile } from '../../lib/storage'
 import './who.css'
@@ -19,6 +20,7 @@ export function Who({
   return (
     <main className="who">
       <span className="logo big">Maty</span>
+      <Maty />
       {!adding ? (
         <>
           <h1>¿Quién va a jugar?</h1>

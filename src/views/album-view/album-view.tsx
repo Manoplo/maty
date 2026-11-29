@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Lesson } from '../../componentes/lesson/lesson'
+import { Maty } from '../../componentes/maty/maty'
 import { COURSES, MODULES, type Course, type Module } from '../../data/curriculum'
 import { Album } from '../../features/album/album'
 import { ordinal } from '../../lib/ordinal'
@@ -19,7 +20,7 @@ export function AlbumView({
   onChoose: (id: string | null) => void
   onMaster: (m: Module) => void
 }) {
-  const [course, setCourse] = useState<Course>(1)
+  const [course, setCourse] = useState<Course>(3)
   const [open, setOpen] = useState<Module | null>(null)
   const [fresh, setFresh] = useState<string | null>(null)
 
@@ -63,12 +64,17 @@ export function AlbumView({
       </header>
 
       <main>
-        <h1>Álbum de {ordinal(course)}</h1>
-        <p className="lead">
-          {courseDone === modules.length
-            ? '¡Álbum completo! Has pegado todos los cromos.'
-            : `${courseDone} de ${modules.length} cromos pegados. Aprende, practica y pega el siguiente.`}
-        </p>
+        <div className="hero">
+          <Maty mood={courseDone === modules.length ? 'happy' : 'idle'} />
+          <div>
+            <h1>Álbum de {ordinal(course)}</h1>
+            <p className="lead">
+              {courseDone === modules.length
+                ? '¡Álbum completo! Has pegado todos los cromos.'
+                : `${courseDone} de ${modules.length} cromos pegados. Aprende, practica y pega el siguiente.`}
+            </p>
+          </div>
+        </div>
 
         <Album
           key={course}
@@ -78,7 +84,11 @@ export function AlbumView({
           onOpen={setOpen}
           onPeelEnd={() => setFresh(null)}
         />
-        <p className="foot">Módulos de ejemplo: el contenido definitivo llegará con las lecciones.</p>
+        <p className="foot">
+          {course === 3
+            ? 'Las lecciones de este curso llegarán módulo a módulo.'
+            : 'Módulos de ejemplo: el contenido definitivo llegará con las lecciones.'}
+        </p>
       </main>
 
       {open && <Lesson module={open} onClose={() => setOpen(null)} onMaster={() => master(open)} done={done.includes(open.id)} />}

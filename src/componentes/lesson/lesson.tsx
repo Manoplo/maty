@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { Module } from '../../data/curriculum'
+import { Maty } from '../maty/maty'
 import './lesson.css'
 
 export function Lesson({
@@ -19,6 +20,7 @@ export function Lesson({
   }, [])
   return (
     <dialog ref={ref} className="lesson" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
+      <Maty mood={done ? 'happy' : 'idle'} />
       <h2>{m.title}</h2>
       <p>La animación y los ejercicios de este módulo todavía no están hechos.</p>
       <p className="hint">Mientras tanto puedes probar cómo se pega el cromo.</p>
