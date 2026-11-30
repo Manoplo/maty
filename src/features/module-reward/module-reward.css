@@ -1,0 +1,7 @@
+.module-reward { display: grid; justify-items: center; gap: 1.5rem; width: 100%; text-align: center; }
+.module-reward h2 { font: clamp(2.4rem, 6vw, 3.5rem)/1 var(--display); }
+.module-reward .prize { position: relative; width: 16rem; height: 17rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .module-reward .prize { animation: prize 0.5s var(--ease); }
+}
+@keyframes prize { from { opacity: 0; scale: 0.7; } }

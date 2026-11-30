@@ -1,0 +1,6 @@
+.read-scene { display: grid; justify-items: center; gap: 1.8rem; font-variant-numeric: tabular-nums; }
+.read-scene .number { font: 700 clamp(3.5rem, 12vw, 5.5rem)/1 var(--text); }
+.read-scene p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.read-scene .sum { font: 700 clamp(1.5rem, 5vw, 2.4rem)/1.2 var(--text); }
+.read-scene .words { font-size: clamp(1.3rem, 4vw, 1.8rem); }
+.read-scene .words span { padding: 0.2rem 0.6rem; background: var(--sun); }

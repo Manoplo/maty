@@ -1,0 +1,164 @@
+import { useEffect, useState } from 'react'
+import { Speaker } from '../../componentes/icons/speaker'
+import type { Module } from '../../data/curriculum'
+import { ExerciseRun } from '../../features/exercise-run/exercise-run'
+import { LessonSteps } from '../../features/lesson-steps/lesson-steps'
+import type { ModuleContent } from '../../features/module-player/module-content'
+import { ModuleReward } from '../../features/module-reward/module-reward'
+import { SeriesSummary } from '../../features/series-summary/series-summary'
+import {
+  isPassed,
+  isSeriesOver,
+  newSeries,
+  record,
+  resume,
+  score,
+  startSession,
+  toStage,
+  type Session,
+} from '../../lib/module-session'
+import type { ModuleProgress } from '../../lib/saved-data'
+import { playSound, type SoundName } from '../../lib/sound'
+import { StageTrail, type TrailStage } from './stage-trail/stage-trail'
+import './module-view.css'
+
+const TRAIL_STAGE = { watch: 'Mira', try: 'Prueba', practice: 'Practica' } as const
+
+export function ModuleView({
+  module: m,
+  index,
+  content,
+  progress,
+  sound,
+  onSave,
+  onSound,
+  onExit,
+}: {
+  module: Module
+  index: number
+  content: ModuleContent
+  progress: ModuleProgress | undefined
+  sound: boolean
+  /** Autoguardado; `null` cierra la sesión del módulo. */
+  onSave: (session: Session | null) => void
+  onSound: (sound: boolean) => void
+  /** `collected` indica que hay un cromo que pegar. */
+  onExit: (collected?: boolean) => void
+}) {
+  const [session, setSession] = useState(() =>
+    progress?.session ? resume(progress.session) : startSession(Date.now()),
+  )
+  const [resumed, setResumed] = useState(
+    () => !!progress?.session && (session.stage !== 'watch' || session.step > 0),
+  )
+  const [showResult, setShowResult] = useState(() => isSeriesOver(session))
+  /** Paso de la explicación cuando se vuelve a ver sin salir del ejercicio. */
+  const [rewatch, setRewatch] = useState<number | null>(null)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  const play = (name: SoundName) => {
+    if (sound) playSound(name)
+  }
+  const update = (next: Session) => {
+    setSession(next)
+    onSave(next)
+  }
+  const go = (next: Session) => {
+    setResumed(false)
+    setShowResult(false)
+    setRewatch(null)
+    update(next)
+  }
+
+  const watching = session.stage === 'watch'
+  const reviewing = rewatch !== null
+  const current: TrailStage = reviewing
+    ? 'Mira'
+    : showResult && isPassed(session)
+      ? 'Cromo'
+      : TRAIL_STAGE[session.stage]
+
+  const links: Partial<Record<TrailStage, () => void>> = {}
+  if (reviewing) links[TRAIL_STAGE[session.stage]] = () => setRewatch(null)
+  else if (!watching) links.Mira = () => setRewatch(0)
+  // Con el cromo ganado se puede ir directamente a practicar.
+  if (progress?.completed && watching) links.Practica = () => go(newSeries(session, Date.now()))
+
+  return (
+    <>
+      <header className="module-bar">
+        <button type="button" className="ghost" onClick={() => onExit()}>
+          Álbum
+        </button>
+        <h1>{m.title}</h1>
+        <button
+          type="button"
+          className="ghost sound"
+          aria-pressed={sound}
+          aria-label="Sonido"
+          onClick={() => onSound(!sound)}
+        >
+          <Speaker muted={!sound} />
+        </button>
+      </header>
+      <main className="module">
+        <StageTrail current={current} links={links} />
+        {reviewing && (
+          <LessonSteps
+            steps={content.steps}
+            step={rewatch}
+            finishLabel="Volver"
+            onStep={setRewatch}
+            onFinish={() => setRewatch(null)}
+          />
+        )}
+        {/* Se oculta, sin desmontarlo, para no perder el ejercicio al repasar. */}
+        <div className="module-stage" hidden={reviewing}>
+          {watching ? (
+            <LessonSteps
+              steps={content.steps}
+              step={session.step}
+              finishLabel="Ahora yo"
+              onStep={(step) => update({ ...session, step })}
+              onFinish={() => go(toStage(session, 'try'))}
+            />
+          ) : !showResult ? (
+            <ExerciseRun
+              key={`${session.stage}-${session.seed}`}
+              content={content}
+              session={session}
+              resumed={resumed}
+              play={play}
+              onResolve={(correct) => update(record(session, correct))}
+              onFinish={() => {
+                if (session.stage === 'try') return go(toStage(session, 'practice'))
+                if (isPassed(session)) play('pass')
+                setShowResult(true)
+              }}
+            />
+          ) : isPassed(session) ? (
+            <ModuleReward
+              index={index}
+              title={m.title}
+              score={score(session)}
+              onCollect={() => {
+                play('sticker')
+                onSave(null)
+                onExit(true)
+              }}
+            />
+          ) : (
+            <SeriesSummary
+              score={score(session)}
+              onRetry={() => go(newSeries(session, Date.now()))}
+              onWatch={() => setRewatch(0)}
+            />
+          )}
+        </div>
+      </main>
+    </>
+  )
+}

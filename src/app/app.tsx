@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import { AppUpdate } from '../features/app-update/app-update'
 import { StorageNotice } from '../features/storage-notice/storage-notice'
-import { completeModule, isComplete, saveProfile, type ProfileDetails, type Saved } from '../lib/saved-data'
+import {
+  completeModule,
+  isComplete,
+  saveProfile,
+  saveSession,
+  setSound,
+  type ProfileDetails,
+  type Saved,
+} from '../lib/saved-data'
 import { commit, load } from '../lib/storage'
 import { AlbumView } from '../views/album-view/album-view'
 import { UpdateNeeded } from '../views/update-needed/update-needed'
@@ -32,6 +40,10 @@ export function App() {
           profile={profile}
           onLeave={() => setCurrentId(null)}
           onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
+          onSaveSession={(m, session) =>
+            change((d) => saveSession(d, profile.id, m.id, session, new Date().toISOString()))
+          }
+          onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
         />
       ) : (
         <Who profiles={data.profiles} onChoose={setCurrentId} onSave={saveAndChoose} />

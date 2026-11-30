@@ -1,0 +1,4 @@
+.place-builder { display: grid; justify-items: center; gap: 1.2rem; width: 100%; }
+.place-builder .steppers { display: flex; flex-wrap: wrap; justify-content: center; }
+.place-builder .steppers button { min-width: 3rem; min-height: 3rem; padding: 0; font-size: 1.6rem; }
+.place-builder .steppers button:disabled { opacity: 0.4; cursor: default; }

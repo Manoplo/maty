@@ -1,0 +1,8 @@
+.group-scene { --u: 0.24rem; list-style: none; padding: 0; display: grid; gap: 1.2rem; width: 100%; }
+.group-scene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem; }
+.group-scene .ten { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0.25rem; max-width: 28rem; }
+/* Diez centenas ocupan mucho: se dibujan más pequeñas. */
+.group-scene li:last-child .ten { --u: 0.17rem; }
+.group-scene li:first-child { --u: 0.5rem; }
+.group-scene b { font: 700 2rem/1 var(--text); }
+.group-scene p { flex-basis: 100%; font-weight: 700; }

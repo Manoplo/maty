@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-11-29
+Última actualización: 2026-11-30
 
 ## Cómo usar este documento
 
@@ -52,10 +52,12 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Estilo "estanque pixel" con Maty ajolote | Hecho | Aceptado; descrito en `DESIGN.md` |
 | Quién juega y perfil (nombre, chica o chico, curso, color) | Hecho | Se pregunta en cada acceso |
 | Pestañas de curso y álbum de módulos | Hecho | 3.º con sus 14 temas; el resto, de ejemplo |
-| Lección | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
+| Motor de módulos (Mira, Prueba, Practica, Cromo) | Primera versión | En iteración |
+| Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
+| Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento y nombres |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo y generador del módulo 1 |
 
 ### Deuda conocida
 
@@ -91,7 +93,7 @@ Una sesión completa dura entre 10 y 15 minutos y se puede dejar a medias.
 
 | Fase | Qué pasa | Cómo se supera |
 | --- | --- | --- |
-| **1. Mira** | Animación de 4 a 6 pasos con contador. Maty cuenta cada paso en una o dos frases. Siguiente, atrás y repetir | Llegar al último paso |
+| **1. Mira** | Animación de 4 a 7 pasos con contador. Maty cuenta cada paso en una o dos frases. Siguiente, atrás y repetir | Llegar al último paso |
 | **2. Prueba** | 2 ejercicios guiados, sobre la misma escena, con pistas | Resolverlos, sin límite de intentos |
 | **3. Practica** | Serie de 10 ejercicios generados, con dos intentos cada uno | 8 aciertos |
 | **4. Cromo** | El cromo se pega en el álbum y Maty lo celebra | — |
@@ -102,17 +104,63 @@ Reglas generales:
 - Si no se llega al criterio, se repite con ejercicios nuevos. No se pierde nada.
 - "Mira" se puede volver a ver en cualquier momento, también desde la práctica.
 - Un módulo superado se puede repasar; el cromo no se quita.
-- Se guarda la fase en la que se dejó.
+- **Autoguardado:** se guarda cada paso de "Mira" y cada ejercicio resuelto (acertado o con la solución vista). Al volver se sigue donde se dejó, con la misma serie.
+- Los intentos gastados en un ejercicio sin resolver no se guardan.
+- En "Prueba" no hay límite de intentos.
+- Con el cromo ya ganado se puede saltar directamente a practicar.
 - El álbum sugiere el siguiente módulo, pero se puede abrir cualquiera.
 - Sonidos suaves al acertar y al pegar el cromo, con botón para silenciar.
 
-### Cómo se construye
+### Animaciones de "Mira"
 
-- Cada lección es **datos** en `src/data/`: pasos, texto y escena.
-- Piezas visuales reutilizables: bloques de unidades, decenas, centenas y millares; recta numérica; cuenta en vertical; cuadrícula; objetos para repartir; figuras; reloj; monedas.
-- Cada módulo aporta su generador de ejercicios, con tests.
-- React con SVG y CSS. Una librería de animación solo si se queda corto.
-- Referencia: [aprenderust.dev](https://aprenderust.dev/variables-y-mutabilidad) (explicación en pocos pasos numerados).
+- Cada paso es una **escena** y una o dos frases de Maty. La niña o el niño marca el ritmo: Atrás, Repetir, Siguiente.
+- La escena se anima sola al entrar y termina en una imagen fija que resume la idea, en pocos segundos.
+- Cuatro movimientos comunes (`beats.css`): **aparecer**, **caer en su sitio**, **viajar** y **resaltar**. Cada elemento indica en qué segundo entra.
+- Una idea por paso. Con movimiento reducido se muestra directamente el final.
+
+### Maty y los sonidos
+
+| Momento | Maty | Sonido |
+| --- | --- | --- |
+| Mira | Narra cada paso | Ninguno |
+| Prueba | Da la pista desde el principio | Ninguno |
+| Mientras se resuelve | No interviene | Ninguno |
+| Acierto | Felicita, contenta | Dos notas que suben |
+| Fallo | Señala dónde está el error | Dos notas suaves que bajan |
+| Segundo fallo | Explica la solución paso a paso | El de fallo |
+| Al volver a un ejercicio | "Seguimos donde lo dejaste" | Ninguno |
+| Serie superada | Entrega el cromo | Fanfarria corta |
+| Pegar el cromo | Ninguno | Tres notas |
+| Serie sin superar | Anima a repetir | Ninguno |
+
+Los sonidos se generan en el navegador y se silencian por perfil. Las frases comunes están en `src/data/maty-lines.ts`.
+
+### Cómo se construye un módulo
+
+| Común | Propio de cada módulo |
+| --- | --- |
+| Recorrido, intentos y criterio (`module-session.ts`) | Generador, corrección, pistas y soluciones (`src/data/`, con tests) |
+| "Mira", ejercicios, resumen y cromo (`src/features/`) | Textos y escenas de "Mira" |
+| Autoguardado, Maty y sonidos | La forma de responder cada ejercicio |
+
+Un módulo nuevo cumple el contrato `ModuleContent` y se apunta en `module-registry.ts`. El motor no sabe qué forma tiene un ejercicio.
+
+Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta numérica, teclado numérico y opciones para tocar. Referencia de la explicación: [aprenderust.dev](https://aprenderust.dev/variables-y-mutabilidad).
+
+### Módulo 1: Números hasta el 9.999
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Diez unidades, decenas y centenas se agrupan |
+| 2 | 3.425 en la tabla de posiciones |
+| 3 | Descomposición y lectura |
+| 4 | Anterior y posterior en la recta |
+| 5 | Par e impar haciendo parejas |
+| 6 | Comparar cifra a cifra |
+| 7 | Redondear a la centena |
+
+- **Prueba:** construir 2.314 y comparar 4.532 con 4.523.
+- **Practica:** construir, escribir desde la lectura, componer, valor de una cifra, anterior o posterior, par o impar, comparar, ordenar y redondear; uno de cada y uno extra.
 
 ---
 
@@ -233,11 +281,11 @@ La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros 
 - Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
 - Datos de una versión posterior: no se tocan y se pide actualizar.
 
-Versión 2:
+Versión 3:
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "profiles": [
     {
       "id": "…",
@@ -245,13 +293,21 @@ Versión 2:
       "gender": "girl",
       "color": "#5B3FD9",
       "course": 3,
-      "modules": { "c3-numeros": { "completed": true, "completedAt": "…" } }
+      "sound": true,
+      "modules": {
+        "c3-numeros": {
+          "completed": true,
+          "completedAt": "…",
+          "bestScore": 9,
+          "session": { "stage": "practice", "step": 6, "seed": 1, "results": [true, false] }
+        }
+      }
     }
   ]
 }
 ```
 
-Cada función añadirá sus campos cuando se construya, subiendo la versión: ajustes (método de resta, sonido), fase y mejor nota de cada módulo, cuentas, tabla pitagórica, logros y días practicados.
+Cada función añadirá sus campos cuando se construya, subiendo la versión: método de resta, cuentas, tabla pitagórica, logros y días practicados.
 
 **Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
 
@@ -282,6 +338,9 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: aj
 | D-19 | 2026-11-29 | Publicación en Vercel |
 | D-20 | 2026-11-29 | Los módulos se abren libremente |
 | D-21 | 2026-11-29 | La publicación se hará más adelante, cuando el autor lo indique |
+| D-22 | 2026-11-30 | El primer módulo es "Números hasta el 9.999" y sirve de base para los demás |
+| D-23 | 2026-11-30 | Recorrido común a todos los módulos; escenas y ejercicios propios de cada uno |
+| D-24 | 2026-11-30 | Autoguardado con cada ejercicio resuelto |
 
 ---
 
@@ -301,10 +360,11 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: aj
 - [ ] Revisión visual y prueba de instalación por el autor
 
 ### F2 — Motor de módulos y primer módulo
-- [ ] Recorrido Mira → Prueba → Practica → Cromo
-- [ ] Motor de lecciones por pasos y primeras piezas visuales
-- [ ] Sonidos suaves
-- [ ] Primer módulo de 3.º (cuál, en P-14)
+- [x] Recorrido Mira → Prueba → Practica → Cromo con autoguardado
+- [x] Motor de lecciones por pasos y primeras piezas visuales
+- [x] Sonidos suaves
+- [x] Primera versión del módulo 1: Números hasta el 9.999
+- [ ] Revisión del autor e iteraciones
 - [ ] Probarlo con las niñas antes de seguir
 
 ### F3 — Sumas y restas
@@ -369,7 +429,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: aj
 | --- | --- | --- |
 | P-09 | ¿Qué gusta más de la web de referencia: los pasos, el movimiento o el estilo? | F2 |
 | P-12 | ¿Dominio propio o el que da Vercel? | Publicación |
-| P-14 | «Los módulos en orden, del tema 6»: ¿el primero que se construye es el 6 (Dividir es repartir) o el 1? | F2 |
+| P-15 | ¿En el colegio escriben los millares con punto (3.425) o sin él (3425)? Ahora va con punto | F2 |
 
 ---
 
@@ -382,3 +442,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: aj
 | 2026-11-29 | Prueba visual pixel con Maty ajolote |
 | 2026-11-29 | Estilo pixel adoptado, animaciones suaves, `DESIGN.md` reescrito |
 | 2026-11-29 | F1: PWA, quién juega en cada acceso, perfil completo y datos versionados y protegidos |
+| 2026-11-30 | Motor de módulos y primera versión del módulo 1 |
