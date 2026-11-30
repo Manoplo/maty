@@ -1,7 +1,7 @@
 /** Nombres de las posiciones, de izquierda a derecha, para números de hasta cuatro cifras. */
 export const PLACES = ['millares', 'centenas', 'decenas', 'unidades'] as const
 
-/** Con punto de millar, como se escribe en el colegio: 3.425. */
+/** Con punto de millar (3.425). Vale hasta 999.999. */
 export const formatNumber = (n: number) =>
   n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, '0')}` : String(n)
 

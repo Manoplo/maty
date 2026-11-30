@@ -1,0 +1,18 @@
+.vertical-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; width: 100%; }
+.vertical-account .sheet {
+  --cell: clamp(2.4rem, 8.5vw, 3.6rem);
+  display: grid; justify-content: center; align-items: center; gap: 0.5rem 0.4rem; padding: 4px;
+  font: 700 calc(var(--cell) * 0.7)/1 var(--text); font-variant-numeric: tabular-nums;
+}
+.vertical-account abbr { font: 700 1rem var(--text); color: var(--ink-soft); text-decoration: none; }
+.vertical-account .figure, .vertical-account .sign { display: grid; place-items: center; min-height: var(--cell); }
+.vertical-account hr { grid-column: 1 / -1; width: 100%; height: 4px; border: 0; background: var(--ink); }
+.vertical-account .cell { display: grid; place-items: center; padding: 0; font: inherit; background: var(--paper); font-variant-numeric: tabular-nums; }
+.vertical-account .cell:disabled { color: var(--ink); cursor: default; }
+.vertical-account .result { height: calc(var(--cell) * 1.2); box-shadow: var(--frame); margin: 2px; }
+/* Casillas de llevadas: pequeñas, discontinuas y opcionales. */
+.vertical-account .mark { height: calc(var(--cell) * 0.7); font-size: calc(var(--cell) * 0.42); color: var(--accent); border: 2px dashed rgb(18 40 74 / 0.45); }
+.vertical-account .mark:disabled { color: var(--accent); }
+.vertical-account .cell.active { background: var(--sun); }
+/* Columna mal: borde grueso discontinuo, además del color. */
+.vertical-account .cell.wrong { outline: 4px dashed var(--accent); outline-offset: -8px; }

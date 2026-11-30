@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Speaker } from '../../componentes/icons/speaker'
+import { SessionBar } from '../../componentes/session-bar/session-bar'
 import type { Module } from '../../data/curriculum'
+import { MATY_LINES } from '../../data/maty-lines'
 import { ExerciseRun } from '../../features/exercise-run/exercise-run'
 import { LessonSteps } from '../../features/lesson-steps/lesson-steps'
 import type { ModuleContent } from '../../features/module-player/module-content'
@@ -10,6 +11,7 @@ import {
   isPassed,
   isSeriesOver,
   newSeries,
+  PASS,
   record,
   resume,
   score,
@@ -20,7 +22,6 @@ import {
 import type { ModuleProgress } from '../../lib/saved-data'
 import { playSound, type SoundName } from '../../lib/sound'
 import { StageTrail, type TrailStage } from './stage-trail/stage-trail'
-import './module-view.css'
 
 const TRAIL_STAGE = { watch: 'Mira', try: 'Prueba', practice: 'Practica' } as const
 
@@ -89,22 +90,8 @@ export function ModuleView({
 
   return (
     <>
-      <header className="module-bar">
-        <button type="button" className="ghost" onClick={() => onExit()}>
-          Álbum
-        </button>
-        <h1>{m.title}</h1>
-        <button
-          type="button"
-          className="ghost sound"
-          aria-pressed={sound}
-          aria-label="Sonido"
-          onClick={() => onSound(!sound)}
-        >
-          <Speaker muted={!sound} />
-        </button>
-      </header>
-      <main className="module">
+      <SessionBar backLabel="Álbum" title={m.title} sound={sound} onBack={() => onExit()} onSound={onSound} />
+      <main className="session">
         <StageTrail current={current} links={links} />
         {reviewing && (
           <LessonSteps
@@ -116,7 +103,7 @@ export function ModuleView({
           />
         )}
         {/* Se oculta, sin desmontarlo, para no perder el ejercicio al repasar. */}
-        <div className="module-stage" hidden={reviewing}>
+        <div className="session-stage" hidden={reviewing}>
           {watching ? (
             <LessonSteps
               steps={content.steps}
@@ -153,8 +140,9 @@ export function ModuleView({
           ) : (
             <SeriesSummary
               score={score(session)}
-              onRetry={() => go(newSeries(session, Date.now()))}
-              onWatch={() => setRewatch(0)}
+              message={`${MATY_LINES.keepGoing} Con ${PASS} aciertos consigues el cromo.`}
+              primary={{ label: 'Otros ejercicios', onClick: () => go(newSeries(session, Date.now())) }}
+              secondary={{ label: 'Ver la explicación', onClick: () => setRewatch(0) }}
             />
           )}
         </div>

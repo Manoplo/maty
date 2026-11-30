@@ -55,9 +55,11 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Motor de módulos (Mira, Prueba, Practica, Cromo) | Primera versión | En iteración |
 | Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
+| Cuentas: suma y resta | Primera versión | Falta revisión del autor |
+| Cuentas: multiplicación y división | Pendiente | |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo y generador del módulo 1 |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores del módulo 1 y de cuentas |
 
 ### Deuda conocida
 
@@ -208,23 +210,27 @@ Se definirá al cerrar los primeros módulos de 3.º. Lo que hay en el código e
 
 ## 6. Cuentas (práctica procedural)
 
-Sumas, restas, multiplicaciones y divisiones generadas al momento, disponibles siempre y que comparten motor con los módulos 2, 4, 5 y 7.
+Práctica pura, fuera de los módulos: sin explicación previa, sin nota mínima y sin cromo. Se entra desde **Cuentas**, en la barra superior. Los generadores y la pizarra en vertical podrán reutilizarse en los módulos 2, 4, 5 y 7.
 
 | Nivel | Suma y resta | Multiplicación | División |
 | --- | --- | --- | --- |
 | 1 | Hasta 20 | — | — |
 | 2 | Dos cifras sin llevadas | Tablas del 2, 5 y 10 | — |
 | 3 | Dos a cuatro cifras con llevadas | Todas las tablas y por una cifra | Repartos y una cifra |
-| 4 | Números grandes | Por dos cifras | Una cifra, con resto |
-| 5 | Con decimales | Con decimales | Dos cifras |
-| 6 | Enteros y decimales | Varias cifras y decimales | Con decimales |
+| 4 | Números grandes (hasta 999.999) | Por dos cifras | Una cifra, con resto |
 
-- La niña o el niño elige operación y nivel; la app sugiere el de su curso.
-- Resolución en vertical, cifra a cifra, con las llevadas anotables.
-- Teclado numérico en pantalla y teclado físico.
-- Series de 10 con resumen al final.
+Los niveles con decimales y enteros quedan para más adelante.
 
-Reglas de los generadores (con tests): restas sin resultado negativo, divisor distinto de cero, resto menor que el divisor, respeto a rangos y llevadas, sin cuentas repetidas en una serie.
+- Todos los niveles están abiertos; se marca el del curso.
+- Series de 10 con resumen al final. Se guarda cada cuenta resuelta y se puede seguir la serie a medias (una por operación).
+- Se acumulan intentos y aciertos por operación, para los logros.
+- Suma, resta y multiplicación en vertical, cifra a cifra de derecha a izquierda, con casillas opcionales para las llevadas (no se corrigen).
+- Se corrige al terminar la cuenta. Primer fallo: se señalan las columnas mal. Segundo: se muestra la solución con sus llevadas y explicada columna a columna.
+- Resta: cada perfil elige método (sumar abajo, por defecto, o pedir prestado) y puede cambiarlo en la propia cuenta.
+- División en horizontal, con cociente y resto, hasta saber cómo dibujan la "caja" en el colegio.
+- Teclado en pantalla y físico (cifras, borrar, flechas e Intro).
+
+Reglas de los generadores (con tests): restas siempre con resultado positivo, respeto a rangos y llevadas, sin cuentas repetidas en una serie; para la división, divisor distinto de cero y resto menor que el divisor.
 
 ### Tabla pitagórica
 
@@ -281,11 +287,11 @@ La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros 
 - Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
 - Datos de una versión posterior: no se tocan y se pide actualizar.
 
-Versión 3:
+Versión 4:
 
 ```json
 {
-  "version": 3,
+  "version": 4,
   "profiles": [
     {
       "id": "…",
@@ -294,6 +300,10 @@ Versión 3:
       "color": "#5B3FD9",
       "course": 3,
       "sound": true,
+      "subtraction": "add-to-subtrahend",
+      "arithmetic": {
+        "sum": { "attempted": 14, "correct": 12, "session": { "level": 3, "seed": 1, "results": [true] } }
+      },
       "modules": {
         "c3-numeros": {
           "completed": true,
@@ -307,7 +317,7 @@ Versión 3:
 }
 ```
 
-Cada función añadirá sus campos cuando se construya, subiendo la versión: método de resta, cuentas, tabla pitagórica, logros y días practicados.
+Cada función añadirá sus campos cuando se construya, subiendo la versión: tabla pitagórica, logros y días practicados.
 
 **Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
 
@@ -341,6 +351,10 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: m�
 | D-22 | 2026-11-30 | El primer módulo es "Números hasta el 9.999" y sirve de base para los demás |
 | D-23 | 2026-11-30 | Recorrido común a todos los módulos; escenas y ejercicios propios de cada uno |
 | D-24 | 2026-11-30 | Autoguardado con cada ejercicio resuelto |
+| D-25 | 2026-11-30 | "Cuentas" es una sección aparte, de práctica pura |
+| D-26 | 2026-11-30 | Las cuentas se corrigen al terminarlas |
+| D-27 | 2026-11-30 | Cada perfil elige cómo resta y todos los niveles están abiertos |
+| D-28 | 2026-11-30 | Los niveles con decimales quedan para más adelante |
 
 ---
 
@@ -368,13 +382,13 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: m�
 - [ ] Probarlo con las niñas antes de seguir
 
 ### F3 — Sumas y restas
-- [ ] Generadores con tests y cuenta en vertical
+- [x] Generadores con tests y cuenta en vertical
 - [ ] Módulo 2 con los dos métodos de resta
-- [ ] Sección Cuentas: suma y resta
+- [x] Sección Cuentas: suma y resta (adelantada; falta revisión del autor)
 
 ### F4 — Multiplicación y logros
 - [ ] Módulos 4 y 5
-- [ ] Cuentas de multiplicar y tabla pitagórica
+- [ ] Cuentas de multiplicar y dividir, y tabla pitagórica
 - [ ] Logros
 
 ### F5 — Copias de seguridad
@@ -443,3 +457,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: m�
 | 2026-11-29 | Estilo pixel adoptado, animaciones suaves, `DESIGN.md` reescrito |
 | 2026-11-29 | F1: PWA, quién juega en cada acceso, perfil completo y datos versionados y protegidos |
 | 2026-11-30 | Motor de módulos y primera versión del módulo 1 |
+| 2026-11-30 | Cuentas: primera versión de suma y resta |

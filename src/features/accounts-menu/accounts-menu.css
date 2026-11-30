@@ -1,0 +1,15 @@
+@import '../course-album/course-album.css';
+
+.accounts-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem; padding: 4px; max-width: 60rem; }
+.accounts-menu section { display: grid; align-content: start; gap: 0.8rem; }
+.accounts-menu h2 { font: 2.4rem/1 var(--display); }
+.accounts-menu .total { color: var(--ink-soft); }
+.accounts-menu ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.accounts-menu li button {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+  width: calc(100% - 8px); min-height: 4.4rem; padding: 0.7rem 1rem; text-align: left;
+}
+.accounts-menu li b { font: 1.5rem/1.1 var(--display); }
+.accounts-menu li span { grid-column: 1; font-weight: 400; font-size: 1rem; }
+.accounts-menu li em { grid-column: 2; grid-row: 1 / span 2; padding: 0.2rem 0.6rem; background: var(--sun); font-style: normal; font-size: 0.95rem; }
+.accounts-menu .suggested { box-shadow: var(--frame), 0 0 0 8px var(--sun); margin-block: 8px; }

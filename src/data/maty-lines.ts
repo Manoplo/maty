@@ -6,4 +6,6 @@ export const MATY_LINES = {
   solution: 'Vamos a verlo paso a paso.',
   keepGoing: 'Cada intento enseña algo.',
   reward: '¡Este cromo es tuyo!',
+  seriesDone: '¡Serie terminada!',
+  greatSeries: '¡Qué serie tan buena!',
 }

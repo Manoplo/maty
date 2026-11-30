@@ -1,0 +1,16 @@
+.session-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.7rem clamp(1rem, 4vw, 3.5rem);
+  background: var(--water); color: #fff;
+  border-bottom: 4px solid var(--water-deep); box-shadow: 0 4px 0 var(--ink);
+}
+.session-bar h1 { flex: 1; font-size: clamp(1.4rem, 3.5vw, 2.2rem); text-align: center; }
+.session-bar .ghost { color: var(--ink); min-width: 3.4rem; }
+.session-bar .sound { display: grid; place-items: center; padding: 0 0.8rem; }
+.session-bar .sound svg { width: 1.8rem; fill: currentColor; }
+.session-bar :focus-visible { outline-color: #fff; }
+/* El cuerpo de la sesión, centrado bajo la barra. */
+main.session, .session-stage { display: grid; justify-items: center; gap: 1.5rem; }
+main.session { padding-top: 1.5rem; }
+.session-stage { width: 100%; }
+.session-stage[hidden] { display: none; }

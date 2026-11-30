@@ -1,5 +1,3 @@
 .lesson-steps { display: grid; justify-items: center; gap: 1.5rem; width: 100%; }
 .lesson-steps .actions { justify-content: center; margin-top: 0; }
 .lesson-steps .ghost:disabled { opacity: 0.5; cursor: default; }
-/* La pizarra donde ocurre la explicación o el ejercicio. */
-.stage-board { display: grid; justify-items: center; align-content: center; width: min(100% - 8px, 52rem); min-height: 22rem; padding: 1.5rem 1rem; background: var(--paper); box-shadow: var(--frame); text-align: center; }

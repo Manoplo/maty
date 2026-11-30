@@ -1,0 +1,109 @@
+import { useState } from 'react'
+import { MODULES, type Module } from '../../data/curriculum'
+import { AccountsMenu } from '../../features/accounts-menu/accounts-menu'
+import { CourseAlbum } from '../../features/course-album/course-album'
+import { MainBar, type Tab } from '../../features/main-bar/main-bar'
+import { MODULE_CONTENT } from '../../features/module-registry/module-registry'
+import type { AccountSession, Operation, SubtractionMethod } from '../../lib/account-session'
+import type { Session } from '../../lib/module-session'
+import { completedIds, type CompleteProfile } from '../../lib/saved-data'
+import { AccountsView } from '../accounts-view/accounts-view'
+import { ModuleView } from '../module-view/module-view'
+
+/** Inicio de un perfil: álbumes por curso y cuentas, y las sesiones que abren. */
+export function HomeView({
+  profile,
+  onLeave,
+  onMaster,
+  onSaveSession,
+  onAccount,
+  onMethod,
+  onSound,
+}: {
+  profile: CompleteProfile
+  onLeave: () => void
+  onMaster: (m: Module) => void
+  onSaveSession: (m: Module, session: Session | null) => void
+  onAccount: (op: Operation, session: AccountSession, correct: boolean) => void
+  onMethod: (method: SubtractionMethod) => void
+  onSound: (sound: boolean) => void
+}) {
+  const [tab, setTab] = useState<Tab>(profile.course)
+  const [open, setOpen] = useState<Module | null>(null)
+  const [account, setAccount] = useState<{ op: Operation; session: AccountSession } | null>(null)
+  const [fresh, setFresh] = useState<string | null>(null)
+
+  const done = completedIds(profile)
+  const total = Object.values(MODULES)
+    .flat()
+    .filter((m) => done.includes(m.id)).length
+
+  if (account) {
+    return (
+      <AccountsView
+        key={`${account.op}-${account.session.seed}`}
+        op={account.op}
+        initial={account.session}
+        method={profile.subtraction}
+        sound={profile.sound}
+        onResolve={(session, correct) => onAccount(account.op, session, correct)}
+        onMethod={onMethod}
+        onSound={onSound}
+        onExit={() => setAccount(null)}
+      />
+    )
+  }
+
+  const content = open && MODULE_CONTENT[open.id]
+
+  if (open && content && tab !== 'accounts') {
+    return (
+      <ModuleView
+        key={open.id}
+        module={open}
+        index={MODULES[tab].indexOf(open)}
+        content={content}
+        progress={profile.modules[open.id]}
+        sound={profile.sound}
+        onSave={(session) => onSaveSession(open, session)}
+        onSound={onSound}
+        onExit={(collected) => {
+          setFresh(collected ? open.id : null)
+          setOpen(null)
+        }}
+      />
+    )
+  }
+
+  return (
+    <>
+      <MainBar profile={profile} total={total} tab={tab} onTab={setTab} onLeave={onLeave} />
+      <main>
+        {tab === 'accounts' ? (
+          <AccountsMenu
+            course={profile.course}
+            arithmetic={profile.arithmetic}
+            onStart={(op, level) => setAccount({ op, session: { level, seed: Date.now(), results: [] } })}
+            onResume={(op) => {
+              const session = profile.arithmetic[op]?.session
+              if (session) setAccount({ op, session })
+            }}
+          />
+        ) : (
+          <CourseAlbum
+            key={tab}
+            course={tab}
+            profile={profile}
+            fresh={fresh}
+            onOpen={setOpen}
+            onMaster={(m) => {
+              onMaster(m)
+              setFresh(m.id)
+            }}
+            onPeelEnd={() => setFresh(null)}
+          />
+        )}
+      </main>
+    </>
+  )
+}

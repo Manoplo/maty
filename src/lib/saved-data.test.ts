@@ -6,9 +6,11 @@ import {
   EMPTY,
   isComplete,
   readSaved,
+  recordAccount,
   saveProfile,
   saveSession,
   setSound,
+  setSubtraction,
 } from './saved-data'
 
 const details = { name: 'Ana', gender: 'girl', color: '#5B3FD9', course: 3 } as const
@@ -39,11 +41,21 @@ describe('readSaved', () => {
     expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
   })
 
-  it('actualiza la versión 2 sin perder nada', () => {
+  it.each([2, 3])('actualiza la versión %i sin perder nada', (version) => {
     const modules = { 'c3-numeros': { completed: true, completedAt: null } }
-    const raw = JSON.stringify({ version: 2, profiles: [{ id: 'a', ...details, modules }] })
+    const raw = JSON.stringify({ version, profiles: [{ id: 'a', ...details, modules }] })
     expect(readSaved(raw).kind).toBe('ok')
-    expect(dataOf(raw)).toMatchObject({ version: 3, profiles: [{ modules, sound: true }] })
+    expect(dataOf(raw)).toMatchObject({
+      version: 4,
+      profiles: [{ modules, sound: true, subtraction: 'add-to-subtrahend', arithmetic: {} }],
+    })
+  })
+
+  it('descarta una serie de cuentas ilegible sin perder los aciertos', () => {
+    const arithmetic = { sum: { attempted: 3, correct: 2, session: { level: 9 } } }
+    const raw = JSON.stringify({ version: 4, profiles: [{ id: 'a', ...details, modules: {}, arithmetic }] })
+    expect(readSaved(raw).kind).toBe('damaged')
+    expect(dataOf(raw).profiles[0].arithmetic).toEqual({ sum: { attempted: 3, correct: 2 } })
   })
 
   it('descarta una sesión ilegible sin perder el cromo', () => {
@@ -58,7 +70,7 @@ describe('readSaved', () => {
     expect(dataOf(raw).profiles[0]).toHaveProperty('extra', 7)
   })
 
-  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":3,"profiles":{}}'])(
+  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":4,"profiles":{}}'])(
     'marca como dañado: %s',
     (raw) => {
       expect(readSaved(raw)).toEqual({ kind: 'damaged', data: EMPTY })
@@ -72,7 +84,7 @@ describe('readSaved', () => {
   })
 
   it('no interpreta datos de una versión posterior', () => {
-    expect(readSaved('{"version":4,"profiles":[]}')).toEqual({ kind: 'newer' })
+    expect(readSaved('{"version":5,"profiles":[]}')).toEqual({ kind: 'newer' })
   })
 })
 
@@ -116,6 +128,32 @@ describe('saveSession', () => {
     data = save(data, practice(2), '2026-12-10')
     data = save(data, null)
     expect(progress(data)).toEqual({ completed: true, completedAt: '2026-11-30', bestScore: 10 })
+  })
+})
+
+describe('recordAccount', () => {
+  const session = (results: boolean[]) => ({ level: 3 as const, seed: 7, results })
+  const empty = saveProfile(EMPTY, 'a', details)
+
+  it('suma los totales, guarda la serie y se puede releer', () => {
+    let data = recordAccount(empty, 'a', 'sum', session([true]), true)
+    data = recordAccount(data, 'a', 'sum', session([true, false]), false)
+    expect(data.profiles[0].arithmetic.sum).toEqual({ attempted: 2, correct: 1, session: session([true, false]) })
+    expect(data.profiles[0].arithmetic.subtraction).toBeUndefined()
+    expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
+  })
+
+  it('cierra la serie al llegar a 10', () => {
+    const data = recordAccount(empty, 'a', 'subtraction', session(Array(10).fill(true)), true)
+    expect(data.profiles[0].arithmetic.subtraction).toEqual({ attempted: 1, correct: 1 })
+  })
+})
+
+describe('setSubtraction', () => {
+  it('recuerda el método del perfil', () => {
+    const data = setSubtraction(saveProfile(EMPTY, 'a', details), 'a', 'borrow')
+    expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
+    expect(data.profiles[0].subtraction).toBe('borrow')
   })
 })
 
