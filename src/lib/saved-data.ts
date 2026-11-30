@@ -1,9 +1,17 @@
 import { COURSES, type Course } from '../data/curriculum.ts'
 import { SWATCHES } from '../data/swatches.ts'
-import { isPassed, isSession, score, type Session } from './module-session.ts'
+import {
+  isAccountSession,
+  OPERATIONS,
+  SUBTRACTION_METHODS,
+  type AccountSession,
+  type Operation,
+  type SubtractionMethod,
+} from './account-session.ts'
+import { isPassed, isSession, score, SERIES, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 3
+export const VERSION = 4
 
 export type Gender = 'girl' | 'boy'
 
@@ -15,6 +23,16 @@ export interface ModuleProgress {
   /** Dónde se dejó el módulo. */
   session?: Session
 }
+
+/** Lo practicado en una operación de «Cuentas». */
+export interface OperationProgress {
+  attempted: number
+  correct: number
+  /** Serie a medias. */
+  session?: AccountSession
+}
+
+export type Arithmetic = Partial<Record<Operation, OperationProgress>>
 
 export interface ProfileDetails {
   name: string
@@ -32,6 +50,9 @@ export interface Profile {
   course: Course | null
   modules: Record<string, ModuleProgress>
   sound: boolean
+  /** Cómo resta con llevadas. */
+  subtraction: SubtractionMethod
+  arithmetic: Arithmetic
 }
 
 export type CompleteProfile = Profile & ProfileDetails
@@ -73,6 +94,28 @@ function readModules(value: unknown) {
   return { modules, lossy }
 }
 
+const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0
+
+function readArithmetic(value: unknown) {
+  const arithmetic: Arithmetic = {}
+  if (value === undefined) return { arithmetic, lossy: false }
+  if (!isObject(value)) return { arithmetic, lossy: true }
+  let lossy = false
+  for (const op of OPERATIONS) {
+    const progress = value[op]
+    if (progress === undefined) continue
+    if (!isObject(progress) || !isCount(progress.attempted) || !isCount(progress.correct)) {
+      lossy = true
+      continue
+    }
+    const { session, ...rest } = progress
+    arithmetic[op] = { ...rest, attempted: progress.attempted, correct: progress.correct }
+    if (isAccountSession(session)) arithmetic[op].session = session
+    else if (session !== undefined) lossy = true
+  }
+  return { arithmetic, lossy }
+}
+
 function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
   const profiles: Profile[] = []
   if (!Array.isArray(value)) return { profiles, lossy: true }
@@ -83,7 +126,8 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       continue
     }
     const read = readModules(modulesOf(item))
-    lossy ||= read.lossy
+    const practice = readArithmetic(item.arithmetic)
+    lossy ||= read.lossy || practice.lossy
     profiles.push({
       // Se conservan los campos desconocidos para no borrar nada al guardar.
       ...item,
@@ -94,6 +138,8 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       course: COURSES.find((c) => c === item.course) ?? null,
       modules: read.modules,
       sound: item.sound !== false,
+      subtraction: SUBTRACTION_METHODS.find((m) => m === item.subtraction) ?? SUBTRACTION_METHODS[0],
+      arithmetic: practice.arithmetic,
     })
   }
   return { profiles, lossy }
@@ -120,8 +166,8 @@ export function readSaved(raw: string): ReadResult {
   if (!isObject(value)) return { kind: 'damaged', data: EMPTY }
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
-  // La versión 3 solo añade campos opcionales a la 2.
-  if (value.version !== 2 && value.version !== VERSION) return { kind: 'damaged', data: EMPTY }
+  // De la 2 en adelante cada versión solo añade campos con valor por defecto.
+  if (![2, 3, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
   return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
@@ -135,7 +181,10 @@ export function saveProfile(data: Saved, id: string, details: ProfileDetails): S
   const exists = data.profiles.some((p) => p.id === id)
   const profiles = exists
     ? data.profiles.map((p) => (p.id === id ? { ...p, ...details } : p))
-    : [...data.profiles, { id, ...details, modules: {}, sound: true }]
+    : [
+        ...data.profiles,
+        { id, ...details, modules: {}, sound: true, subtraction: SUBTRACTION_METHODS[0], arithmetic: {} },
+      ]
   return { ...data, profiles }
 }
 
@@ -173,10 +222,39 @@ export function saveSession(
   return { ...data, profiles }
 }
 
-export const setSound = (data: Saved, profileId: string, sound: boolean): Saved => ({
+const updateProfile = (data: Saved, profileId: string, change: (p: Profile) => Profile): Saved => ({
   ...data,
-  profiles: data.profiles.map((p) => (p.id === profileId ? { ...p, sound } : p)),
+  profiles: data.profiles.map((p) => (p.id === profileId ? change(p) : p)),
 })
+
+export const setSound = (data: Saved, profileId: string, sound: boolean) =>
+  updateProfile(data, profileId, (p) => ({ ...p, sound }))
+
+export const setSubtraction = (data: Saved, profileId: string, subtraction: SubtractionMethod) =>
+  updateProfile(data, profileId, (p) => ({ ...p, subtraction }))
+
+/**
+ * Autoguardado de una cuenta resuelta: `session` ya incluye su resultado. La serie
+ * terminada se cierra; los totales se conservan.
+ */
+export function recordAccount(
+  data: Saved,
+  profileId: string,
+  op: Operation,
+  session: AccountSession,
+  correct: boolean,
+): Saved {
+  return updateProfile(data, profileId, (p) => {
+    const { session: _old, ...totals } = p.arithmetic[op] ?? { attempted: 0, correct: 0 }
+    const next: OperationProgress = {
+      ...totals,
+      attempted: totals.attempted + 1,
+      correct: totals.correct + (correct ? 1 : 0),
+    }
+    if (session.results.length < SERIES) next.session = session
+    return { ...p, arithmetic: { ...p.arithmetic, [op]: next } }
+  })
+}
 
 export const completedIds = (profile: Profile) =>
   Object.keys(profile.modules).filter((id) => profile.modules[id].completed)

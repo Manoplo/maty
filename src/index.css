@@ -56,6 +56,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .ghost { background: var(--paper); }
 .primary:enabled:active, .ghost:active { transform: translateY(4px); }
 
+main { padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem) 4rem; max-width: 96rem; margin-inline: auto; }
+h1 { font: clamp(2.4rem, 5vw, 3.75rem)/1.05 var(--display); text-wrap: balance; }
+
+/* La pizarra donde ocurre una explicación o un ejercicio. */
+.stage-board { display: grid; justify-items: center; align-content: center; width: min(100% - 8px, 52rem); min-height: 22rem; padding: 1.5rem 1rem; background: var(--paper); box-shadow: var(--frame); text-align: center; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

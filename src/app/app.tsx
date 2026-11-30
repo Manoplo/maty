@@ -4,14 +4,16 @@ import { StorageNotice } from '../features/storage-notice/storage-notice'
 import {
   completeModule,
   isComplete,
+  recordAccount,
   saveProfile,
   saveSession,
   setSound,
+  setSubtraction,
   type ProfileDetails,
   type Saved,
 } from '../lib/saved-data'
 import { commit, load } from '../lib/storage'
-import { AlbumView } from '../views/album-view/album-view'
+import { HomeView } from '../views/home-view/home-view'
 import { UpdateNeeded } from '../views/update-needed/update-needed'
 import { Who } from '../views/who/who'
 import './app.css'
@@ -35,7 +37,7 @@ export function App() {
       {status === 'newer' ? (
         <UpdateNeeded />
       ) : profile ? (
-        <AlbumView
+        <HomeView
           key={profile.id}
           profile={profile}
           onLeave={() => setCurrentId(null)}
@@ -43,6 +45,8 @@ export function App() {
           onSaveSession={(m, session) =>
             change((d) => saveSession(d, profile.id, m.id, session, new Date().toISOString()))
           }
+          onAccount={(op, session, correct) => change((d) => recordAccount(d, profile.id, op, session, correct))}
+          onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
           onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
         />
       ) : (
