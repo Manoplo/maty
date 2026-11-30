@@ -1,0 +1,15 @@
+.module-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.7rem clamp(1rem, 4vw, 3.5rem);
+  background: var(--water); color: #fff;
+  border-bottom: 4px solid var(--water-deep); box-shadow: 0 4px 0 var(--ink);
+}
+.module-bar h1 { flex: 1; font-size: clamp(1.4rem, 3.5vw, 2.2rem); text-align: center; }
+.module-bar .ghost { color: var(--ink); min-width: 3.4rem; }
+.module-bar .sound { display: grid; place-items: center; padding: 0 0.8rem; }
+.module-bar .sound svg { width: 1.8rem; fill: currentColor; }
+.module-bar :focus-visible { outline-color: #fff; }
+main.module, .module-stage { display: grid; justify-items: center; gap: 1.5rem; }
+main.module { padding-top: 1.5rem; }
+.module-stage { width: 100%; }
+.module-stage[hidden] { display: none; }

@@ -1,14 +1,19 @@
 import { COURSES, type Course } from '../data/curriculum.ts'
 import { SWATCHES } from '../data/swatches.ts'
+import { isPassed, isSession, score, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 2
+export const VERSION = 3
 
 export type Gender = 'girl' | 'boy'
 
 export interface ModuleProgress {
   completed: boolean
   completedAt: string | null
+  /** Aciertos de la mejor serie superada. */
+  bestScore?: number
+  /** Dónde se dejó el módulo. */
+  session?: Session
 }
 
 export interface ProfileDetails {
@@ -26,6 +31,7 @@ export interface Profile {
   color: string
   course: Course | null
   modules: Record<string, ModuleProgress>
+  sound: boolean
 }
 
 export type CompleteProfile = Profile & ProfileDetails
@@ -58,7 +64,10 @@ function readModules(value: unknown) {
   for (const [id, progress] of Object.entries(value)) {
     if (isObject(progress) && typeof progress.completed === 'boolean') {
       const completedAt = typeof progress.completedAt === 'string' ? progress.completedAt : null
-      modules[id] = { ...progress, completed: progress.completed, completedAt }
+      const { session, ...rest } = progress
+      modules[id] = { ...rest, completed: progress.completed, completedAt }
+      if (isSession(session)) modules[id].session = session
+      else if (session !== undefined) lossy = true
     } else lossy = true
   }
   return { modules, lossy }
@@ -84,6 +93,7 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       color: isText(item.color) ? item.color : SWATCHES[0],
       course: COURSES.find((c) => c === item.course) ?? null,
       modules: read.modules,
+      sound: item.sound !== false,
     })
   }
   return { profiles, lossy }
@@ -110,7 +120,8 @@ export function readSaved(raw: string): ReadResult {
   if (!isObject(value)) return { kind: 'damaged', data: EMPTY }
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
-  if (value.version !== VERSION) return { kind: 'damaged', data: EMPTY }
+  // La versión 3 solo añade campos opcionales a la 2.
+  if (value.version !== 2 && value.version !== VERSION) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
   return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
@@ -124,7 +135,7 @@ export function saveProfile(data: Saved, id: string, details: ProfileDetails): S
   const exists = data.profiles.some((p) => p.id === id)
   const profiles = exists
     ? data.profiles.map((p) => (p.id === id ? { ...p, ...details } : p))
-    : [...data.profiles, { id, ...details, modules: {} }]
+    : [...data.profiles, { id, ...details, modules: {}, sound: true }]
   return { ...data, profiles }
 }
 
@@ -136,6 +147,36 @@ export function completeModule(data: Saved, profileId: string, moduleId: string,
   })
   return { ...data, profiles }
 }
+
+/**
+ * Autoguardado: anota dónde va un módulo (`null` lo cierra). Una serie superada
+ * lo marca como completado en el mismo paso.
+ */
+export function saveSession(
+  data: Saved,
+  profileId: string,
+  moduleId: string,
+  session: Session | null,
+  date: string,
+): Saved {
+  const profiles = data.profiles.map((p) => {
+    if (p.id !== profileId) return p
+    const { session: _old, ...progress } = p.modules[moduleId] ?? { completed: false, completedAt: null }
+    const next: ModuleProgress = session ? { ...progress, session } : progress
+    if (session && isPassed(session)) {
+      next.completed = true
+      next.completedAt ??= date
+      next.bestScore = Math.max(next.bestScore ?? 0, score(session))
+    }
+    return { ...p, modules: { ...p.modules, [moduleId]: next } }
+  })
+  return { ...data, profiles }
+}
+
+export const setSound = (data: Saved, profileId: string, sound: boolean): Saved => ({
+  ...data,
+  profiles: data.profiles.map((p) => (p.id === profileId ? { ...p, sound } : p)),
+})
 
 export const completedIds = (profile: Profile) =>
   Object.keys(profile.modules).filter((id) => profile.modules[id].completed)

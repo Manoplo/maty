@@ -1,0 +1,9 @@
+.maty-says { display: flex; align-items: center; justify-content: center; gap: 1.2rem; width: min(100%, 44rem); min-height: 6rem; }
+.maty-says .maty { width: 6rem; flex: none; }
+.maty-says .bubble { position: relative; display: grid; gap: 0.3rem; max-width: 40ch; margin: 4px; padding: 0.8rem 1.1rem; background: var(--paper); box-shadow: var(--frame); text-align: left; }
+.maty-says .bubble::before {
+  content: ''; position: absolute; left: -12px; top: 50%; translate: 0 -50%;
+  width: 8px; height: 16px; background: var(--paper);
+  box-shadow: -4px 0 0 var(--ink), 0 -4px 0 var(--ink), 0 4px 0 var(--ink);
+}
+@media (max-width: 30rem) { .maty-says .maty { width: 4rem; } }

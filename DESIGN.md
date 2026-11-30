@@ -79,6 +79,10 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Diálogo:** `<dialog>` nativo, marco más anillo `water`.
 - **Opciones:** botones de radio como fichas con marco; la elegida en `sun` con contorno.
 - **Aviso:** ficha en `paper` fija abajo, con sus botones; nunca tapa un diálogo.
+- **Módulo:** barra azul (volver, título, sonido), recorrido de cuatro fases y una pizarra en `paper` donde ocurre todo. Una acción principal por momento.
+- **Bocadillo de Maty:** bajo la pizarra; solo aparece cuando tiene algo que decir.
+- **Casillas de avance:** actual en `sun`, acierto en `water`, fallo tachado.
+- **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 
 ## Movimiento
@@ -86,6 +90,7 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - Curva `cubic-bezier(0.16, 1, 0.3, 1)`; 0.2 a 0.4 s en estados y entradas.
 - **Pegar cromo** (0.7 s): baja girando y se asienta en el hueco. Es el momento de recompensa; se reutiliza en los logros.
 - **Maty** flota 6 px en 3.2 s. El parpadeo es lo único instantáneo.
+- **Explicaciones:** solo cuatro movimientos (aparecer, caer, viajar, resaltar), encadenados por segundos y con una imagen final fija.
 - Prohibido `steps()` para mover o escalar.
 - Con `prefers-reduced-motion` se muestra el estado final sin movimiento.
 

@@ -1,0 +1,7 @@
+.parity-scene { --u: 2rem; list-style: none; padding: 0; display: grid; gap: 2rem; }
+.parity-scene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 2rem; }
+.parity-scene b { font: 700 2.6rem/1 var(--text); font-variant-numeric: tabular-nums; }
+.parity-scene mark { background: var(--sun); color: var(--ink); }
+.parity-scene .pairs { display: flex; gap: 1.2rem; }
+.parity-scene .pair { display: grid; grid-template-rows: var(--u) var(--u); gap: 0.25rem; padding: 0.3rem; border: 4px dashed var(--ink); }
+.parity-scene p { flex-basis: 100%; font-weight: 700; }

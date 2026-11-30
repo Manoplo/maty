@@ -1,0 +1,10 @@
+/* --u es el lado de una unidad: fija el tamaño de todas las piezas. */
+.block { display: block; flex: none; fill: var(--tint); }
+.block .edge { fill: var(--ink); }
+.block .top, .block .side { stroke: var(--ink); stroke-width: 0.2; }
+.block .top { filter: brightness(1.35); }
+.block .side { filter: brightness(0.7); }
+.block.place-0 { --tint: #6f55e8; width: calc(var(--u, 0.4rem) * 13); }
+.block.place-1 { --tint: #e04a3a; width: calc(var(--u, 0.4rem) * 10); }
+.block.place-2 { --tint: #1c86c4; width: var(--u, 0.4rem); }
+.block.place-3 { --tint: #22a35a; width: var(--u, 0.4rem); }

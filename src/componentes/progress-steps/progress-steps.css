@@ -1,0 +1,7 @@
+.progress-steps { display: grid; justify-items: center; gap: 0.6rem; }
+.progress-steps p { font-weight: 700; }
+.progress-steps ol { list-style: none; padding: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.progress-steps li { width: 1rem; height: 1rem; background: var(--paper); box-shadow: var(--frame); transition: background 0.3s var(--ease); }
+.progress-steps li.current { background: var(--sun); }
+.progress-steps li.right { background: var(--water); }
+.progress-steps li.wrong { background: linear-gradient(45deg, transparent 40%, var(--ink) 40% 60%, transparent 60%) var(--paper); }

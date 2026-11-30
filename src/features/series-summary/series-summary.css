@@ -1,0 +1,3 @@
+.series-summary { display: grid; justify-items: center; gap: 1.5rem; width: 100%; text-align: center; }
+.series-summary h2 { font: 3.5rem/1 var(--display); }
+.series-summary .actions { justify-content: center; margin-top: 0; }

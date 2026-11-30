@@ -1,0 +1,6 @@
+.number-line { width: min(100%, 44rem); overflow: visible; }
+.number-line .axis { stroke: var(--ink); stroke-width: 4; fill: none; }
+.number-line text { fill: var(--ink); font: 700 21px var(--text); text-anchor: middle; }
+.number-line .pin { transform-box: fill-box; transform-origin: center; }
+.number-line .pin rect { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+.number-line .pin text { fill: var(--accent); }

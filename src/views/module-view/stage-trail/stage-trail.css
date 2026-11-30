@@ -1,0 +1,5 @@
+.stage-trail { list-style: none; padding: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; font: 1.3rem/1 var(--display); }
+.stage-trail li > * { display: grid; place-items: center; min-height: 3rem; padding: 0 1rem; }
+.stage-trail span { color: var(--ink-soft); border: 4px dashed rgb(18 40 74 / 0.35); }
+.stage-trail button { font: inherit; background: var(--paper); box-shadow: var(--frame); }
+.stage-trail [aria-current] span { color: var(--ink); background: var(--sun); border-color: transparent; box-shadow: var(--frame); }

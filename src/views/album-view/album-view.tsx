@@ -3,18 +3,25 @@ import { Lesson } from '../../componentes/lesson/lesson'
 import { Maty } from '../../componentes/maty/maty'
 import { COURSES, MODULES, type Course, type Module } from '../../data/curriculum'
 import { Album } from '../../features/album/album'
+import { MODULE_CONTENT } from '../../features/module-registry/module-registry'
+import type { Session } from '../../lib/module-session'
 import { ordinal } from '../../lib/ordinal'
 import { completedIds, type CompleteProfile } from '../../lib/saved-data'
+import { ModuleView } from '../module-view/module-view'
 import './album-view.css'
 
 export function AlbumView({
   profile,
   onLeave,
   onMaster,
+  onSaveSession,
+  onSound,
 }: {
   profile: CompleteProfile
   onLeave: () => void
   onMaster: (m: Module) => void
+  onSaveSession: (m: Module, session: Session | null) => void
+  onSound: (sound: boolean) => void
 }) {
   const [course, setCourse] = useState<Course>(profile.course)
   const [open, setOpen] = useState<Module | null>(null)
@@ -31,6 +38,28 @@ export function AlbumView({
     onMaster(m)
     setFresh(m.id)
     setOpen(null)
+  }
+
+  const started = modules.filter((m) => profile.modules[m.id]?.session).map((m) => m.id)
+  const content = open && MODULE_CONTENT[open.id]
+
+  if (open && content) {
+    return (
+      <ModuleView
+        key={open.id}
+        module={open}
+        index={modules.indexOf(open)}
+        content={content}
+        progress={profile.modules[open.id]}
+        sound={profile.sound}
+        onSave={(session) => onSaveSession(open, session)}
+        onSound={onSound}
+        onExit={(collected) => {
+          setFresh(collected ? open.id : null)
+          setOpen(null)
+        }}
+      />
+    )
   }
 
   return (
@@ -80,13 +109,14 @@ export function AlbumView({
           key={course}
           modules={modules}
           done={done}
+          started={started}
           fresh={fresh}
           onOpen={setOpen}
           onPeelEnd={() => setFresh(null)}
         />
         <p className="foot">
           {course === 3
-            ? 'Las lecciones de este curso llegarán módulo a módulo.'
+            ? 'Las demás lecciones de este curso llegarán módulo a módulo.'
             : 'Módulos de ejemplo: el contenido definitivo llegará con las lecciones.'}
         </p>
       </main>

@@ -5,12 +5,14 @@ import './album.css'
 export function Album({
   modules,
   done,
+  started,
   fresh,
   onOpen,
   onPeelEnd,
 }: {
   modules: Module[]
   done: string[]
+  started: string[]
   fresh: string | null
   onOpen: (m: Module) => void
   onPeelEnd: () => void
@@ -29,6 +31,7 @@ export function Album({
             module={m}
             index={i}
             state={state}
+            started={started.includes(m.id)}
             fresh={fresh === m.id}
             onOpen={() => onOpen(m)}
             onPeelEnd={onPeelEnd}
