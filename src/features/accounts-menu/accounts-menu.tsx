@@ -1,7 +1,13 @@
 import { Maty } from '../../componentes/maty/maty'
 import { LEVEL_NAMES } from '../../data/generate-accounts'
 import { OPERATION_NAMES } from '../../data/operation-names'
-import { LEVELS, OPERATIONS, suggestedLevel, type Level, type Operation } from '../../lib/account-session'
+import {
+  OPERATION_LEVELS,
+  OPERATIONS,
+  suggestedLevel,
+  type Level,
+  type Operation,
+} from '../../lib/account-session'
 import type { Course } from '../../data/curriculum'
 import { SERIES } from '../../lib/module-session'
 import type { Arithmetic } from '../../lib/saved-data'
@@ -45,7 +51,7 @@ export function AccountsMenu({
                 </button>
               )}
               <ul>
-                {LEVELS.map((level) => (
+                {OPERATION_LEVELS[op].map((level) => (
                   <li key={level}>
                     <button
                       type="button"
@@ -53,7 +59,7 @@ export function AccountsMenu({
                       onClick={() => onStart(op, level)}
                     >
                       <b>Nivel {level}</b>
-                      <span>{LEVEL_NAMES[level]}</span>
+                      <span>{LEVEL_NAMES[op][level]}</span>
                       {level === suggested && <em>Tu curso</em>}
                     </button>
                   </li>
@@ -63,7 +69,6 @@ export function AccountsMenu({
           )
         })}
       </div>
-      <p className="foot">La multiplicación y la división llegarán pronto.</p>
     </>
   )
 }

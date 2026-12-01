@@ -10,6 +10,9 @@
 .vertical-account .cell { display: grid; place-items: center; padding: 0; font: inherit; background: var(--paper); font-variant-numeric: tabular-nums; }
 .vertical-account .cell:disabled { color: var(--ink); cursor: default; }
 .vertical-account .result { height: calc(var(--cell) * 1.2); box-shadow: var(--frame); margin: 2px; }
+/* Filas intermedias de la multiplicación: de trabajo, no se corrigen. */
+.vertical-account .partial { height: var(--cell); border: 2px dashed rgb(18 40 74 / 0.45); }
+.vertical-account .partial:disabled { color: var(--ink); }
 /* Casillas de llevadas: pequeñas, discontinuas y opcionales. */
 .vertical-account .mark { height: calc(var(--cell) * 0.7); font-size: calc(var(--cell) * 0.42); color: var(--accent); border: 2px dashed rgb(18 40 74 / 0.45); }
 .vertical-account .mark:disabled { color: var(--accent); }

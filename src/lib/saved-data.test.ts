@@ -41,21 +41,28 @@ describe('readSaved', () => {
     expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
   })
 
-  it.each([2, 3])('actualiza la versión %i sin perder nada', (version) => {
+  it.each([2, 3, 4])('actualiza la versión %i sin perder nada', (version) => {
     const modules = { 'c3-numeros': { completed: true, completedAt: null } }
     const raw = JSON.stringify({ version, profiles: [{ id: 'a', ...details, modules }] })
     expect(readSaved(raw).kind).toBe('ok')
     expect(dataOf(raw)).toMatchObject({
-      version: 4,
+      version: 5,
       profiles: [{ modules, sound: true, subtraction: 'add-to-subtrahend', arithmetic: {} }],
     })
   })
 
   it('descarta una serie de cuentas ilegible sin perder los aciertos', () => {
     const arithmetic = { sum: { attempted: 3, correct: 2, session: { level: 9 } } }
-    const raw = JSON.stringify({ version: 4, profiles: [{ id: 'a', ...details, modules: {}, arithmetic }] })
+    const raw = JSON.stringify({ version: 5, profiles: [{ id: 'a', ...details, modules: {}, arithmetic }] })
     expect(readSaved(raw).kind).toBe('damaged')
     expect(dataOf(raw).profiles[0].arithmetic).toEqual({ sum: { attempted: 3, correct: 2 } })
+  })
+
+  it('descarta una serie de un nivel que la operación no tiene', () => {
+    const session = { level: 1, seed: 1, results: [] }
+    const arithmetic = { division: { attempted: 0, correct: 0, session } }
+    const raw = JSON.stringify({ version: 5, profiles: [{ id: 'a', ...details, modules: {}, arithmetic }] })
+    expect(readSaved(raw).kind).toBe('damaged')
   })
 
   it('descarta una sesión ilegible sin perder el cromo', () => {
@@ -70,7 +77,7 @@ describe('readSaved', () => {
     expect(dataOf(raw).profiles[0]).toHaveProperty('extra', 7)
   })
 
-  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":4,"profiles":{}}'])(
+  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":5,"profiles":{}}'])(
     'marca como dañado: %s',
     (raw) => {
       expect(readSaved(raw)).toEqual({ kind: 'damaged', data: EMPTY })
@@ -84,7 +91,7 @@ describe('readSaved', () => {
   })
 
   it('no interpreta datos de una versión posterior', () => {
-    expect(readSaved('{"version":5,"profiles":[]}')).toEqual({ kind: 'newer' })
+    expect(readSaved('{"version":6,"profiles":[]}')).toEqual({ kind: 'newer' })
   })
 })
 

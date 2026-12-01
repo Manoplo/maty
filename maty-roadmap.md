@@ -55,8 +55,8 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Motor de módulos (Mira, Prueba, Practica, Cromo) | Primera versión | En iteración |
 | Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
-| Cuentas: suma y resta | Primera versión | Falta revisión del autor |
-| Cuentas: multiplicación y división | Pendiente | |
+| Cuentas: suma y resta | Revisada | |
+| Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
 | Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores del módulo 1 y de cuentas |
@@ -200,7 +200,7 @@ La lección enseña primero el predeterminado y ofrece "Verlo de otra forma". Ca
 
 ### División
 
-Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir objetos uno a uno, contar lo que toca a cada uno y lo que sobra, y escribirlo como `12 : 3 = 4`. El formato de la cuenta (la "caja") se decide cuando llegue en el colegio.
+Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir objetos uno a uno, contar lo que toca a cada uno y lo que sobra, y escribirlo como `12 : 3 = 4`. La cuenta se escribe en la caja habitual: el divisor encerrado por una raya a la izquierda y otra debajo, y el cociente bajo ella.
 
 ### 1.º
 
@@ -216,8 +216,8 @@ Práctica pura, fuera de los módulos: sin explicación previa, sin nota mínima
 | --- | --- | --- | --- |
 | 1 | Hasta 20 | — | — |
 | 2 | Dos cifras sin llevadas | Tablas del 2, 5 y 10 | — |
-| 3 | Dos a cuatro cifras con llevadas | Todas las tablas y por una cifra | Repartos y una cifra |
-| 4 | Números grandes (hasta 999.999) | Por dos cifras | Una cifra, con resto |
+| 3 | Dos a cuatro cifras con llevadas | Todas las tablas y por una cifra | Repartos exactos (de las tablas) |
+| 4 | Números grandes (hasta 999.999) | Por dos cifras | Entre una cifra (hasta 999), con resto |
 
 Los niveles con decimales y enteros quedan para más adelante.
 
@@ -225,9 +225,11 @@ Los niveles con decimales y enteros quedan para más adelante.
 - Series de 10 con resumen al final. Se guarda cada cuenta resuelta y se puede seguir la serie a medias (una por operación).
 - Se acumulan intentos y aciertos por operación, para los logros.
 - Suma, resta y multiplicación en vertical, cifra a cifra de derecha a izquierda, con casillas opcionales para las llevadas (no se corrigen).
-- Se corrige al terminar la cuenta. Primer fallo: se señalan las columnas mal. Segundo: se muestra la solución con sus llevadas y explicada columna a columna.
+- Se corrige al terminar la cuenta. Primer fallo: se señalan las columnas mal. Segundo: se muestra la solución con sus llevadas y explicada columna a columna, junto a lo que se había escrito.
 - Resta: cada perfil elige método (sumar abajo, por defecto, o pedir prestado) y puede cambiarlo en la propia cuenta.
-- División en horizontal, con cociente y resto, hasta saber cómo dibujan la "caja" en el colegio.
+- Multiplicación por dos cifras: dos filas intermedias para trabajar, que no se corrigen ni llevan casillas de llevadas.
+- División en caja: se escriben el cociente y el resto (0 si es exacta). La resta no se pide; Maty la explica paso a paso al fallar dos veces.
+- Si en el colegio escriben las restas dentro de la caja, se añadirán como opción.
 - Teclado en pantalla y físico (cifras, borrar, flechas e Intro).
 
 Reglas de los generadores (con tests): restas siempre con resultado positivo, respeto a rangos y llevadas, sin cuentas repetidas en una serie; para la división, divisor distinto de cero y resto menor que el divisor.
@@ -355,6 +357,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 | D-26 | 2026-11-30 | Las cuentas se corrigen al terminarlas |
 | D-27 | 2026-11-30 | Cada perfil elige cómo resta y todos los niveles están abiertos |
 | D-28 | 2026-11-30 | Los niveles con decimales quedan para más adelante |
+| D-29 | 2026-11-30 | La división se escribe en caja, sin pedir las restas |
 
 ---
 
@@ -384,11 +387,12 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 ### F3 — Sumas y restas
 - [x] Generadores con tests y cuenta en vertical
 - [ ] Módulo 2 con los dos métodos de resta
-- [x] Sección Cuentas: suma y resta (adelantada; falta revisión del autor)
+- [x] Sección Cuentas: suma y resta (adelantada y revisada)
 
 ### F4 — Multiplicación y logros
 - [ ] Módulos 4 y 5
-- [ ] Cuentas de multiplicar y dividir, y tabla pitagórica
+- [x] Cuentas de multiplicar y dividir (adelantadas; falta revisión del autor)
+- [ ] Tabla pitagórica
 - [ ] Logros
 
 ### F5 — Copias de seguridad
@@ -458,3 +462,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 | 2026-11-29 | F1: PWA, quién juega en cada acceso, perfil completo y datos versionados y protegidos |
 | 2026-11-30 | Motor de módulos y primera versión del módulo 1 |
 | 2026-11-30 | Cuentas: primera versión de suma y resta |
+| 2026-11-30 | Cuentas: multiplicación y división |

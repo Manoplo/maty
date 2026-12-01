@@ -1,0 +1,2 @@
+.given-answer { flex-basis: 100%; text-align: center; }
+.given-answer b { padding: 0.1rem 0.5rem; background: var(--sun); }
