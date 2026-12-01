@@ -56,13 +56,15 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
 | Módulo 2: Sumas y restas | Primera versión | Falta revisión del autor |
 | Módulo 3: Rectas y ángulos | Primera versión | Falta revisión del autor |
+| Módulo 4: Las tablas de multiplicar | Primera versión | Falta revisión del autor |
+| Módulo 5: Multiplicar números grandes | Primera versión | Falta revisión del autor |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 3, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 5, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -198,6 +200,36 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 - **Prueba:** reconocer un ángulo y completar una figura simétrica.
 - **Practica:** una de recta, semirrecta o segmento; una de tipo de línea; dos de posiciones entre rectas; dos de ángulos; leer y tocar una casilla; elegir la figura simétrica y completar otra.
 
+### Módulo 4: Las tablas de multiplicar
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Suma repetida: 4 + 4 + 4 es 3 × 4 |
+| 2 | Cuadrícula de 4 filas de 6 |
+| 3 | 3 × 5 y 5 × 3: el orden no cambia el resultado |
+| 4 | La tabla del 5 a saltos |
+| 5 | Por 1 y por 10 |
+| 6 | Doble y triple |
+| 7 | La tabla pitagórica |
+
+- **Prueba:** contar una cuadrícula de 3 × 4 y el doble de 14.
+- **Practica:** una cuadrícula, una suma repetida, cuatro productos, un hueco, un doble, un triple y un problema.
+- Los productos, huecos, cuadrículas y problemas acertados en "Practica" suman a la tabla pitagórica.
+
+### Módulo 5: Multiplicar números grandes
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Por 10, 100 y 1.000 |
+| 2 | La cuadrícula de 6 × 14 se parte en 6 × 10 y 6 × 4 |
+| 3 | 247 × 3 en vertical |
+| 4 | 23 × 14 con sus dos filas |
+| 5 | Propiedades: cambiar el orden y agrupar |
+| 6 | Un problema de grupos iguales |
+
+- **Prueba:** 132 × 4 en vertical y 45 × 10.
+- **Practica:** tres multiplicaciones por una cifra, dos por dos cifras, dos por 10, 100 o 1.000, dos de propiedades (una es la distributiva) y un problema.
+
 ---
 
 ## 5. Módulos de 3.º
@@ -275,7 +307,7 @@ Tabla del 1 al 10, táctil, en la pestaña **Tabla**. Al tocar una casilla se ve
 - Un resultado se **domina** con dos aciertos (valen al segundo intento). Con uno queda a medias. Fallar no quita nada.
 - `3 × 7` y `7 × 3` son el mismo resultado: se colorean a la vez.
 - Se guarda cada resultado; la serie a medias no se guarda.
-- Las cuentas de multiplicar todavía no suman a la tabla.
+- También suman los aciertos de las multiplicaciones de las tablas en Cuentas y en el módulo 4.
 - Cada tabla completa dará un logro cuando existan los logros.
 
 ---
@@ -433,7 +465,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [x] Sección Cuentas: suma y resta (adelantada y revisada)
 
 ### F4 — Multiplicación y logros
-- [ ] Módulos 4 y 5
+- [x] Módulos 4 y 5 (falta revisión del autor)
 - [x] Cuentas de multiplicar y dividir (adelantadas; falta revisión del autor)
 - [x] Tabla pitagórica (adelantada; falta revisión del autor)
 - [ ] Logros
@@ -507,3 +539,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-11-30 | Cuentas: primera versión de suma y resta |
 | 2026-11-30 | Cuentas: multiplicación y división |
 | 2026-12-01 | Módulos 2 y 3 de 3.º y tabla pitagórica |
+| 2026-12-01 | Módulos 4 y 5 de 3.º; Cuentas y módulo 4 suman a la tabla |

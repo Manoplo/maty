@@ -1,0 +1,3 @@
+/* 14 columnas tienen que caber también en un móvil. */
+.split-scene .grid { --dot: clamp(0.8rem, 3.4vw, 1.4rem); display: flex; justify-content: center; align-items: flex-start; gap: 1.4rem; }
+.split-scene figcaption { font-size: clamp(1rem, 3.6vw, 1.6rem); }

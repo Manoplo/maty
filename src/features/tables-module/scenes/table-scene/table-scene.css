@@ -1,0 +1,4 @@
+.table-scene { --cell: clamp(2.4rem, 10vw, 3.4rem); display: grid; grid-template-columns: repeat(6, var(--cell)); gap: 4px; font-variant-numeric: tabular-nums; }
+.table-scene b { display: grid; place-items: center; height: var(--cell); background: var(--paper); border: 2px solid var(--ink); }
+.table-scene .head { border-color: transparent; font: 400 1.5rem/1 var(--display); }
+.table-scene .path { background: var(--sun); }

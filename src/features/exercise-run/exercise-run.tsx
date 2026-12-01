@@ -26,7 +26,7 @@ export function ExerciseRun({
   resumed: boolean
   play: (sound: SoundName) => void
   /** Se llama una vez por ejercicio, en cuanto queda resuelto: aquí se autoguarda. */
-  onResolve: (correct: boolean) => void
+  onResolve: (correct: boolean, exercise: unknown) => void
   onFinish: () => void
 }) {
   const guided = session.stage === 'try'
@@ -47,7 +47,7 @@ export function ExerciseRun({
     if (verdict.correct) {
       play('correct')
       setFeedback({ kind: 'correct' })
-      onResolve(true)
+      onResolve(true, exercise)
       return
     }
     play('retry')
@@ -55,7 +55,7 @@ export function ExerciseRun({
     // En la prueba guiada se puede intentar sin límite.
     if (!guided && failures + 1 >= ATTEMPTS) {
       setFeedback({ kind: 'solution' })
-      onResolve(false)
+      onResolve(false, exercise)
     } else {
       setFeedback({ kind: 'retry', hint: verdict.hint, answer: value })
     }

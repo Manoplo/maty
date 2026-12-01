@@ -1,3 +1,4 @@
+import { DotArray } from '../../../componentes/dot-array/dot-array'
 import type { Cell } from '../times-table'
 import './fact-detail.css'
 
@@ -8,11 +9,9 @@ export function FactDetail({ cell: { a, b }, onPractice }: { cell: Cell; onPract
       <h2>
         {a} × {b} = {a * b}
       </h2>
-      <div className="array" style={{ gridTemplateColumns: `repeat(${b}, var(--dot))` }} aria-hidden="true">
+      <div className="array">
         {/* La clave hace que la cuadrícula vuelva a aparecer al cambiar de resultado. */}
-        {Array.from({ length: a * b }, (_, i) => (
-          <i key={`${a}-${b}-${i}`} />
-        ))}
+        <DotArray key={`${a}-${b}`} rows={a} columns={b} />
       </div>
       <p>
         {a} {a === 1 ? 'fila' : 'filas'} de {b}.

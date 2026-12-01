@@ -1,0 +1,4 @@
+@import '../../features/lesson-steps/beats.css';
+
+.dot-array { display: grid; justify-content: center; gap: 0.3rem; }
+.dot-array i { width: var(--dot, 1.2rem); height: var(--dot, 1.2rem); background: var(--water); }

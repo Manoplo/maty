@@ -2,7 +2,9 @@ import type { SubtractionMethod } from '../../lib/account-session'
 import { linesModule } from '../lines-module/lines-module'
 import type { ModuleContent } from '../module-player/module-content'
 import { numbersModule } from '../numbers-module/numbers-module'
+import { productsModule } from '../products-module/products-module'
 import { sumsModule } from '../sums-module/sums-module'
+import { tablesModule } from '../tables-module/tables-module'
 
 interface Options {
   method: SubtractionMethod
@@ -13,6 +15,8 @@ const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent
   'c3-numeros': () => numbersModule,
   'c3-sumas-restas': ({ method }) => sumsModule(method),
   'c3-rectas-angulos': () => linesModule,
+  'c3-multiplicacion': () => tablesModule,
+  'c3-multiplicar': () => productsModule,
 }
 
 export const hasContent = (id: string) => id in MODULE_CONTENT
