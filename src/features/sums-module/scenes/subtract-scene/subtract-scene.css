@@ -1,0 +1,2 @@
+.subtract-scene { display: grid; justify-items: center; gap: 1.2rem; width: 100%; }
+.subtract-scene .name { padding: 0.2rem 0.6rem; background: var(--sun); font-weight: 700; }

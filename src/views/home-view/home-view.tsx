@@ -3,14 +3,16 @@ import { MODULES, type Module } from '../../data/curriculum'
 import { AccountsMenu } from '../../features/accounts-menu/accounts-menu'
 import { CourseAlbum } from '../../features/course-album/course-album'
 import { MainBar, type Tab } from '../../features/main-bar/main-bar'
-import { MODULE_CONTENT } from '../../features/module-registry/module-registry'
+import { moduleContent } from '../../features/module-registry/module-registry'
+import { TimesTable, type Cell } from '../../features/times-table/times-table'
 import type { AccountSession, Operation, SubtractionMethod } from '../../lib/account-session'
 import type { Session } from '../../lib/module-session'
 import { completedIds, type CompleteProfile } from '../../lib/saved-data'
 import { AccountsView } from '../accounts-view/accounts-view'
 import { ModuleView } from '../module-view/module-view'
+import { TablePractice } from '../table-practice/table-practice'
 
-/** Inicio de un perfil: álbumes por curso y cuentas, y las sesiones que abren. */
+/** Inicio de un perfil: álbumes por curso, cuentas y tabla pitagórica, y las sesiones que abren. */
 export function HomeView({
   profile,
   onLeave,
@@ -18,6 +20,7 @@ export function HomeView({
   onSaveSession,
   onAccount,
   onMethod,
+  onFact,
   onSound,
 }: {
   profile: CompleteProfile
@@ -26,12 +29,15 @@ export function HomeView({
   onSaveSession: (m: Module, session: Session | null) => void
   onAccount: (op: Operation, session: AccountSession, correct: boolean) => void
   onMethod: (method: SubtractionMethod) => void
+  onFact: (a: number, b: number, correct: boolean) => void
   onSound: (sound: boolean) => void
 }) {
   const [tab, setTab] = useState<Tab>(profile.course)
   const [open, setOpen] = useState<Module | null>(null)
   const [account, setAccount] = useState<{ op: Operation; session: AccountSession } | null>(null)
   const [fresh, setFresh] = useState<string | null>(null)
+  const [cell, setCell] = useState<Cell>({ a: 2, b: 2 })
+  const [table, setTable] = useState<number | null>(null)
 
   const done = completedIds(profile)
   const total = Object.values(MODULES)
@@ -54,9 +60,22 @@ export function HomeView({
     )
   }
 
-  const content = open && MODULE_CONTENT[open.id]
+  if (table) {
+    return (
+      <TablePractice
+        table={table}
+        facts={profile.facts}
+        sound={profile.sound}
+        onResolve={onFact}
+        onSound={onSound}
+        onExit={() => setTable(null)}
+      />
+    )
+  }
 
-  if (open && content && tab !== 'accounts') {
+  const content = open && moduleContent(open.id, { method: profile.subtraction })
+
+  if (open && content && typeof tab === 'number') {
     return (
       <ModuleView
         key={open.id}
@@ -65,6 +84,8 @@ export function HomeView({
         content={content}
         progress={profile.modules[open.id]}
         sound={profile.sound}
+        method={profile.subtraction}
+        onMethod={onMethod}
         onSave={(session) => onSaveSession(open, session)}
         onSound={onSound}
         onExit={(collected) => {
@@ -89,6 +110,8 @@ export function HomeView({
               if (session) setAccount({ op, session })
             }}
           />
+        ) : tab === 'table' ? (
+          <TimesTable facts={profile.facts} selected={cell} onSelect={setCell} onPractice={setTable} />
         ) : (
           <CourseAlbum
             key={tab}

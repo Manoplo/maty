@@ -1,0 +1,8 @@
+.coordinate-grid { --cell: clamp(2.6rem, 10vw, 3.4rem); display: grid; gap: 4px; margin-block: 0.8rem; }
+.coordinate-grid .line { display: grid; grid-template-columns: 1.8rem repeat(5, var(--cell)); gap: 4px; align-items: center; }
+.coordinate-grid b { text-align: center; }
+.coordinate-grid .cell { display: grid; place-items: center; height: var(--cell); padding: 0; background: var(--paper); border: 2px solid var(--ink); }
+.coordinate-grid button:enabled:hover { background: var(--sun); }
+.coordinate-grid button:disabled { cursor: default; }
+.coordinate-grid .tried { border: 4px dashed var(--accent); }
+.coordinate-grid svg { width: 70%; fill: var(--accent); }

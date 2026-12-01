@@ -1,0 +1,20 @@
+@import '../course-album/course-album.css';
+@import '../lesson-steps/beats.css';
+
+.times-table { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem; }
+.times-table .board { flex: 1 1 22rem; min-width: 0; max-width: 40rem; }
+.times-table table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.times-table th { height: 2rem; font: 400 1.2rem/1 var(--display); }
+.times-table th.on { background: var(--sun); }
+.times-table td { padding: 0; }
+.times-table td button { display: block; width: 100%; aspect-ratio: 1; padding: 0; font-size: clamp(0.8rem, 2.6vw, 1.1rem); background: var(--paper); border: 2px solid transparent; }
+/* A medias: borde discontinuo. Dominado: relleno y cifra en negrita. */
+.times-table td button.line { background: #ffecaa; }
+.times-table td button.started { border: 2px dashed var(--water); background: #cfe3f1; }
+.times-table td button.mastered { background: var(--water); color: #fff; font-weight: 700; }
+.times-table td button.current { background: var(--sun); color: var(--ink); border: 3px solid var(--ink); }
+.times-table .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.8rem; padding: 0 3px; list-style: none; font-size: 1rem; }
+.times-table .legend li { display: flex; align-items: center; gap: 0.5rem; }
+.times-table .legend i { width: 1.1rem; height: 1.1rem; }
+.times-table .legend .started { border: 2px dashed var(--water); background: #cfe3f1; }
+.times-table .legend .mastered { background: var(--water); }

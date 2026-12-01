@@ -5,7 +5,7 @@ import { MODULES, type Course, type Module } from '../../data/curriculum'
 import { ordinal } from '../../lib/ordinal'
 import { completedIds, type CompleteProfile } from '../../lib/saved-data'
 import { Album } from '../album/album'
-import { MODULE_CONTENT } from '../module-registry/module-registry'
+import { hasContent } from '../module-registry/module-registry'
 import './course-album.css'
 
 export function CourseAlbum({
@@ -51,7 +51,7 @@ export function CourseAlbum({
         done={done}
         started={started}
         fresh={fresh}
-        onOpen={(m) => (MODULE_CONTENT[m.id] ? onOpen(m) : setPreview(m))}
+        onOpen={(m) => (hasContent(m.id) ? onOpen(m) : setPreview(m))}
         onPeelEnd={onPeelEnd}
       />
       <p className="foot">

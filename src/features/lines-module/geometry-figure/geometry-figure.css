@@ -1,0 +1,5 @@
+.geometry-figure { width: min(100%, 15rem); aspect-ratio: 1; }
+.geometry-figure .stroke { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: miter; }
+.geometry-figure .arc { fill: none; stroke: var(--accent); stroke-width: 5; }
+.geometry-figure .pop { transform-origin: 100px 100px; }
+.geometry-figure .dot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }

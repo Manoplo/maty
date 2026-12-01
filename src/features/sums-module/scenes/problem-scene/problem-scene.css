@@ -1,0 +1,5 @@
+.problem-scene { display: grid; justify-items: center; gap: 1.8rem; }
+.problem-scene > p { max-width: 34ch; font-size: clamp(1.2rem, 3.5vw, 1.5rem); }
+.problem-scene dl { display: grid; gap: 0.9rem; text-align: left; }
+.problem-scene dl div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+.problem-scene dt { min-width: 6.5rem; padding: 0.1rem 0.5rem; background: var(--sun); font-weight: 700; }

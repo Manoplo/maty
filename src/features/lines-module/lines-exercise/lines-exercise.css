@@ -1,0 +1,2 @@
+.which-symmetric .symmetry-board { --cell: clamp(1.3rem, 5vw, 1.9rem); gap: 2px; }
+.which-symmetric .answer-options button { padding: 1rem; justify-items: center; gap: 0.6rem; }

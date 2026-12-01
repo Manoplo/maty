@@ -1,0 +1,2 @@
+.grid-scene { display: grid; justify-items: center; gap: 0.8rem; }
+.grid-scene b { padding: 0 0.3rem; background: var(--sun); }

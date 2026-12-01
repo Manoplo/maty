@@ -1,0 +1,2 @@
+.symmetry-picker { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; width: 100%; }
+.symmetry-picker .given-answer { flex-basis: auto; }

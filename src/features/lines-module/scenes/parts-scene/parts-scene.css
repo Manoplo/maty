@@ -1,0 +1,4 @@
+.parts-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; width: 100%; }
+.parts-scene .geometry-figure { width: min(100%, 18rem); }
+.parts-scene ul { display: grid; gap: 0.8rem; padding: 0; list-style: none; text-align: left; }
+.parts-scene b { padding: 0 0.3rem; background: var(--sun); }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { OPERATION_LEVELS, OPERATIONS, suggestedLevel, type Level, type Operation } from '../lib/account-session'
 import {
+  checkAccount,
   columnsOf,
   explainAccount,
   generateAccounts,
@@ -202,6 +203,16 @@ describe('multiplicación', () => {
     const table: Account = { op: 'multiplication', a: 7, b: 5 }
     expect(needsPartials({ op: 'multiplication', a: 10, b: 10 })).toBe(false)
     expect(explainAccount(table, 'borrow')).toEqual(['7 × 5 = 35: es sumar 7 + 7 + 7 + 7 + 7.'])
+  })
+})
+
+describe('checkAccount', () => {
+  it('señala las columnas por su nombre', () => {
+    expect(checkAccount(sum, ['4', '2', '4', ''])).toEqual({
+      correct: false,
+      hint: 'Casi. Revisa las decenas y las centenas.',
+    })
+    expect(checkAccount(sum, ['4', '3', '5', ''])).toEqual({ correct: true })
   })
 })
 
