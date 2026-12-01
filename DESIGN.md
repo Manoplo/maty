@@ -82,7 +82,8 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Módulo:** barra azul (volver, título, sonido), recorrido de cuatro fases y una pizarra en `paper` donde ocurre todo. Una acción principal por momento.
 - **Bocadillo de Maty:** bajo la pizarra; solo aparece cuando tiene algo que decir.
 - **Casillas de avance:** actual en `sun`, acierto en `water`, fallo tachado.
-- **Cuenta en vertical:** cifras grandes en columnas con su inicial (U, D, C…); resultado en casillas con marco, llevadas en casillas pequeñas discontinuas y en `accent`. Casilla activa en `sun`; columna mal con borde discontinuo.
+- **Cuenta en vertical:** cifras grandes en columnas con su inicial (U, D, C…); resultado en casillas con marco, llevadas en casillas pequeñas discontinuas y en `accent`. Casilla activa en `sun`; columna mal con borde discontinuo. Al multiplicar por dos cifras, las filas intermedias van en casillas discontinuas.
+- **Caja de dividir:** dividendo a la izquierda y divisor encerrado por una línea de 4px a la izquierda y debajo; resto y cociente en casillas con marco y su nombre.
 - **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 

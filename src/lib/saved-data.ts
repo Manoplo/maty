@@ -11,7 +11,7 @@ import {
 import { isPassed, isSession, score, SERIES, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 4
+export const VERSION = 5
 
 export type Gender = 'girl' | 'boy'
 
@@ -110,7 +110,7 @@ function readArithmetic(value: unknown) {
     }
     const { session, ...rest } = progress
     arithmetic[op] = { ...rest, attempted: progress.attempted, correct: progress.correct }
-    if (isAccountSession(session)) arithmetic[op].session = session
+    if (isAccountSession(session, op)) arithmetic[op].session = session
     else if (session !== undefined) lossy = true
   }
   return { arithmetic, lossy }
@@ -167,7 +167,7 @@ export function readSaved(raw: string): ReadResult {
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
   // De la 2 en adelante cada versión solo añade campos con valor por defecto.
-  if (![2, 3, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
+  if (![2, 3, 4, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
   return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }

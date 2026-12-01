@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { LEVELS, OPERATIONS, suggestedLevel, type Level, type Operation } from '../lib/account-session'
+import { OPERATION_LEVELS, OPERATIONS, suggestedLevel, type Level, type Operation } from '../lib/account-session'
 import {
   columnsOf,
   explainAccount,
   generateAccounts,
   hasCarry,
   marksFor,
+  needsPartials,
+  partialDigits,
   resultDigits,
   resultOf,
   wrongColumns,
@@ -22,7 +24,7 @@ describe('generateAccounts', () => {
     expect(generateAccounts('sum', 3, 5)).not.toEqual(generateAccounts('sum', 3, 6))
   })
 
-  it.each(OPERATIONS.flatMap((op) => LEVELS.map((level) => [op, level] as const)))(
+  it.each(OPERATIONS.flatMap((op) => OPERATION_LEVELS[op].map((level) => [op, level] as const)))(
     '%s, nivel %i: 10 cuentas distintas, enteras y sin resultado negativo',
     (op, level) => {
       for (const seed of SEEDS) {
@@ -31,6 +33,7 @@ describe('generateAccounts', () => {
         for (const c of series) {
           expect(Number.isInteger(c.a) && Number.isInteger(c.b) && c.a > 0 && c.b > 0).toBe(true)
           expect(resultOf(c)).toBeGreaterThan(0)
+          expect(c.op).toBe(op)
         }
       }
     },
@@ -67,6 +70,55 @@ describe('generateAccounts', () => {
     }
   })
 
+  it('multiplicación, nivel 2: tablas del 2, 5 y 10', () => {
+    for (const c of all('multiplication', 2)) {
+      expect([c.a, c.b].some((n) => [2, 5, 10].includes(n))).toBe(true)
+      expect(c.a).toBeLessThanOrEqual(10)
+      expect(c.b).toBeLessThanOrEqual(c.a)
+    }
+  })
+
+  it('multiplicación, nivel 3: abajo siempre una cifra, con tablas y números mayores', () => {
+    const accounts = all('multiplication', 3)
+    for (const c of accounts) {
+      expect(c.b).toBeGreaterThanOrEqual(2)
+      expect(c.b).toBeLessThanOrEqual(9)
+      expect(c.a).toBeLessThanOrEqual(999)
+    }
+    expect(accounts.some((c) => c.a <= 10)).toBe(true)
+    expect(accounts.some((c) => c.a >= 100)).toBe(true)
+  })
+
+  it('multiplicación, nivel 4: dos cifras abajo sin acabar en cero', () => {
+    for (const c of all('multiplication', 4)) {
+      expect(digits(c.b)).toBe(2)
+      expect(c.b % 10).not.toBe(0)
+      expect([2, 3]).toContain(digits(c.a))
+    }
+  })
+
+  it('división, nivel 3: exactas y dentro de las tablas', () => {
+    for (const c of all('division', 3)) {
+      expect(c.a % c.b).toBe(0)
+      expect(c.b).toBeGreaterThanOrEqual(2)
+      expect(c.b).toBeLessThanOrEqual(9)
+      expect(resultOf(c)).toBeLessThanOrEqual(10)
+    }
+  })
+
+  it('división, nivel 4: una cifra, con y sin resto', () => {
+    const accounts = all('division', 4)
+    for (const c of accounts) {
+      expect(c.b).toBeGreaterThanOrEqual(2)
+      expect(c.b).toBeLessThanOrEqual(9)
+      expect(c.a).toBeGreaterThanOrEqual(10)
+      expect(c.a).toBeLessThanOrEqual(999)
+    }
+    const exact = accounts.filter((c) => c.a % c.b === 0).length / accounts.length
+    expect(exact).toBeGreaterThan(0.1)
+    expect(exact).toBeLessThan(0.3)
+  })
+
   it('sugiere el nivel del curso sin pasarse del último', () => {
     expect([1, 2, 3, 4, 5, 6].map(suggestedLevel)).toEqual([1, 2, 3, 4, 4, 4])
   })
@@ -97,8 +149,8 @@ describe('corrección', () => {
   })
 
   it('explica todas las cuentas y su resultado coincide', () => {
-    for (const op of OPERATIONS) {
-      for (const level of LEVELS) {
+    for (const op of ['sum', 'subtraction', 'multiplication'] as const) {
+      for (const level of OPERATION_LEVELS[op]) {
         for (const c of all(op, level)) {
           for (const method of ['add-to-subtrahend', 'borrow'] as const) {
             const text = explainAccount(c, method).join(' ')
@@ -116,6 +168,40 @@ describe('corrección', () => {
       const written = explainAccount(c, method).map((line) => line.match(/(?:van|=) (\d+)\.(?: Llévate 1\.)?$/)![1])
       expect(Number(written.reverse().join(''))).toBe(resultOf(c))
     }
+  })
+})
+
+describe('multiplicación', () => {
+  const one: Account = { op: 'multiplication', a: 347, b: 6 }
+  const two: Account = { op: 'multiplication', a: 234, b: 56 }
+
+  it('reserva columnas para el producto más largo', () => {
+    expect(resultDigits(one)).toEqual(['2', '8', '0', '2'])
+    expect(columnsOf(two)).toBe(5)
+  })
+
+  it('por una cifra: anota cada llevada y escribe entero lo último', () => {
+    expect(marksFor(one, 'borrow')).toEqual(['', '4', '2', ''])
+    expect(explainAccount(one, 'borrow')).toEqual([
+      'Unidades: 7 × 6 = 42. Escribe 2 y llévate 4.',
+      'Decenas: 4 × 6 = 24, más 4 que llevas, 28. Escribe 8 y llévate 2.',
+      'Centenas: 3 × 6 = 18, más 2 que llevas, 20. Escribe 20.',
+    ])
+  })
+
+  it('por dos cifras: filas desplazadas y su suma', () => {
+    expect(needsPartials(two)).toBe(true)
+    expect(partialDigits(two)).toEqual([
+      ['4', '0', '4', '1', ''],
+      ['', '0', '7', '1', '1'],
+    ])
+    expect(explainAccount(two, 'borrow').at(-1)).toBe('Suma las filas: 1404 + 11700 = 13104.')
+  })
+
+  it('las tablas se explican sin columnas', () => {
+    const table: Account = { op: 'multiplication', a: 7, b: 5 }
+    expect(needsPartials({ op: 'multiplication', a: 10, b: 10 })).toBe(false)
+    expect(explainAccount(table, 'borrow')).toEqual(['7 × 5 = 35: es sumar 7 + 7 + 7 + 7 + 7.'])
   })
 })
 
