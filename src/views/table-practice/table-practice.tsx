@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SessionBar } from '../../componentes/session-bar/session-bar'
 import { MATY_LINES } from '../../data/maty-lines'
-import { factSeries, isTableMastered, type Facts } from '../../data/times-table'
+import { isTableMastered, type Facts } from '../../data/times-table'
 import { ExerciseRun } from '../../features/exercise-run/exercise-run'
 import { factContent } from '../../features/fact-exercise/fact-content'
 import { SeriesSummary } from '../../features/series-summary/series-summary'
@@ -37,6 +37,7 @@ export function TablePractice({
   }
   const score = series.results.filter(Boolean).length
   const mastered = isTableMastered(facts, table)
+  const content = factContent(table)
 
   return (
     <>
@@ -63,14 +64,13 @@ export function TablePractice({
         ) : (
           <ExerciseRun
             key={series.seed}
-            content={factContent(table)}
+            content={content}
             session={series}
             resumed={false}
             play={play}
-            onResolve={(correct) => {
-              const { n } = factSeries(table, series.seed)[series.results.length]
+            onResolve={(correct, exercise) => {
               setSeries({ ...series, results: [...series.results, correct] })
-              onResolve(table, n, correct)
+              onResolve(...content.fact!(exercise)!, correct)
             }}
             onFinish={() => {
               if (score >= PASS) play('pass')

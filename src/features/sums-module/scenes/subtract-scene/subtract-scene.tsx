@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { METHOD_OPTIONS } from '../../../../data/operation-names'
 import type { SubtractionMethod } from '../../../../lib/account-session'
-import { ColumnSteps } from '../../column-steps/column-steps'
+import { ColumnSteps } from '../../../column-steps/column-steps'
 import './subtract-scene.css'
 
 /** Enseña primero el método del colegio y deja ver el otro. */

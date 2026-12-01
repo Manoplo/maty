@@ -26,8 +26,8 @@ export function HomeView({
   profile: CompleteProfile
   onLeave: () => void
   onMaster: (m: Module) => void
-  onSaveSession: (m: Module, session: Session | null) => void
-  onAccount: (op: Operation, session: AccountSession, correct: boolean) => void
+  onSaveSession: (m: Module, session: Session | null, fact?: [number, number] | null) => void
+  onAccount: (op: Operation, session: AccountSession, correct: boolean, fact: [number, number] | null) => void
   onMethod: (method: SubtractionMethod) => void
   onFact: (a: number, b: number, correct: boolean) => void
   onSound: (sound: boolean) => void
@@ -52,7 +52,7 @@ export function HomeView({
         initial={account.session}
         method={profile.subtraction}
         sound={profile.sound}
-        onResolve={(session, correct) => onAccount(account.op, session, correct)}
+        onResolve={(session, correct, fact) => onAccount(account.op, session, correct, fact)}
         onMethod={onMethod}
         onSound={onSound}
         onExit={() => setAccount(null)}
@@ -86,7 +86,7 @@ export function HomeView({
         sound={profile.sound}
         method={profile.subtraction}
         onMethod={onMethod}
-        onSave={(session) => onSaveSession(open, session)}
+        onSave={(session, fact) => onSaveSession(open, session, fact)}
         onSound={onSound}
         onExit={(collected) => {
           setFresh(collected ? open.id : null)

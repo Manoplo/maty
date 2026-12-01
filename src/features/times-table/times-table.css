@@ -1,5 +1,4 @@
 @import '../course-album/course-album.css';
-@import '../lesson-steps/beats.css';
 
 .times-table { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem; }
 .times-table .board { flex: 1 1 22rem; min-width: 0; max-width: 40rem; }

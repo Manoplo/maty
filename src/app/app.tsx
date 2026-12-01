@@ -19,6 +19,10 @@ import { UpdateNeeded } from '../views/update-needed/update-needed'
 import { Who } from '../views/who/who'
 import './app.css'
 
+/** Añade, si lo hay, el resultado de la tabla acertado en el mismo guardado. */
+const withFact = (data: Saved, profileId: string, fact?: [number, number] | null) =>
+  fact ? recordFact(data, profileId, ...fact, true) : data
+
 export function App() {
   const [{ data, status }, setLoaded] = useState(load)
   // No se guarda: en cada acceso se pregunta quién juega.
@@ -43,10 +47,14 @@ export function App() {
           profile={profile}
           onLeave={() => setCurrentId(null)}
           onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
-          onSaveSession={(m, session) =>
-            change((d) => saveSession(d, profile.id, m.id, session, new Date().toISOString()))
+          onSaveSession={(m, session, fact) =>
+            change((d) =>
+              withFact(saveSession(d, profile.id, m.id, session, new Date().toISOString()), profile.id, fact),
+            )
           }
-          onAccount={(op, session, correct) => change((d) => recordAccount(d, profile.id, op, session, correct))}
+          onAccount={(op, session, correct, fact) =>
+            change((d) => withFact(recordAccount(d, profile.id, op, session, correct), profile.id, fact))
+          }
           onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
           onFact={(a, b, correct) => change((d) => recordFact(d, profile.id, a, b, correct))}
           onSound={(sound) => change((d) => setSound(d, profile.id, sound))}

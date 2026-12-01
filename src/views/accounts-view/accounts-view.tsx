@@ -26,7 +26,7 @@ export function AccountsView({
   method: SubtractionMethod
   sound: boolean
   /** Autoguardado de cada cuenta resuelta; `session` ya incluye su resultado. */
-  onResolve: (session: AccountSession, correct: boolean) => void
+  onResolve: (session: AccountSession, correct: boolean, fact: [number, number] | null) => void
   onMethod: (method: SubtractionMethod) => void
   onSound: (sound: boolean) => void
   onExit: () => void
@@ -43,6 +43,7 @@ export function AccountsView({
     if (sound) playSound(name)
   }
   const score = session.results.filter(Boolean).length
+  const content = accountsContent(op, session.level, method)
 
   return (
     <>
@@ -74,14 +75,14 @@ export function AccountsView({
             {op === 'subtraction' && <MethodChoice value={method} onChange={onMethod} />}
             <ExerciseRun
               key={session.seed}
-              content={accountsContent(op, session.level, method)}
+              content={content}
               session={session}
               resumed={resumed}
               play={play}
-              onResolve={(correct) => {
+              onResolve={(correct, exercise) => {
                 const next = { ...session, results: [...session.results, correct] }
                 setSession(next)
-                onResolve(next, correct)
+                onResolve(next, correct, (correct && content.fact?.(exercise)) || null)
               }}
               onFinish={() => {
                 if (score >= PASS) play('pass')

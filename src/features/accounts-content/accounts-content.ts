@@ -24,6 +24,8 @@ export function accountsContent(op: Operation, level: Level, method: Subtraction
   }
   return defineExercises<AccountExercise, string[]>({
     ...common,
+    // Las multiplicaciones que están en la tabla también cuentan en ella.
+    fact: ({ a, b }) => (op === 'multiplication' && a <= 10 && b <= 10 ? [a, b] : null),
     check: checkAccount,
     solve: (exercise) => explainAccount(exercise, exercise.method),
     Exercise: VerticalAccount,

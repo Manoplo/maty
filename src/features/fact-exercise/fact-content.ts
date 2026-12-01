@@ -9,5 +9,6 @@ export const factContent = (table: number) =>
     prompt: () => '¿Cuánto es?',
     check: checkFact,
     solve: explainFact,
+    fact: ({ table, n }) => [table, n],
     Exercise: FactExercise,
   })

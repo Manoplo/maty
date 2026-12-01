@@ -29,6 +29,8 @@ export interface ExerciseContent<E = unknown, A = unknown> {
   /** La solución explicada, frase a frase. */
   solve: (exercise: E) => string[]
   Exercise: ComponentType<ExerciseProps<E, A>>
+  /** El resultado de la tabla pitagórica que se practica al acertarlo, si lo hay. */
+  fact?: (exercise: E) => [number, number] | null
 }
 
 /**

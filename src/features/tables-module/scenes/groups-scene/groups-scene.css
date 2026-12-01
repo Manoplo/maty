@@ -1,0 +1,7 @@
+/* Estilo común de las escenas con una multiplicación debajo de un dibujo. */
+.groups-scene { display: grid; justify-items: center; gap: 1.8rem; font: 700 clamp(1.5rem, 5vw, 2.2rem)/1.3 var(--text); font-variant-numeric: tabular-nums; }
+.groups-scene b { padding: 0 0.4rem; background: var(--sun); }
+.groups-scene .groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.groups-scene .groups > div { padding: 0.6rem; border: 4px dashed var(--ink); }
+.groups-scene .pair { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; }
+.groups-scene figure { display: grid; justify-items: center; gap: 0.8rem; }

@@ -1,7 +1,7 @@
-import { columnsOf, explainAccount, marksFor, resultDigits, type Account } from '../../../data/generate-accounts'
-import { OPERATION_NAMES } from '../../../data/operation-names'
-import type { SubtractionMethod } from '../../../lib/account-session'
-import { at } from '../../../lib/at'
+import { columnsOf, explainAccount, marksFor, resultDigits, type Account } from '../../data/generate-accounts'
+import { OPERATION_NAMES } from '../../data/operation-names'
+import type { SubtractionMethod } from '../../lib/account-session'
+import { at } from '../../lib/at'
 import './column-steps.css'
 
 const PACE = 1.7

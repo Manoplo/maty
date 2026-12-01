@@ -46,8 +46,8 @@ export function ModuleView({
   sound: boolean
   method: SubtractionMethod
   onMethod: (method: SubtractionMethod) => void
-  /** Autoguardado; `null` cierra la sesión del módulo. */
-  onSave: (session: Session | null) => void
+  /** Autoguardado; `null` cierra la sesión del módulo. `fact` es un resultado de la tabla recién acertado. */
+  onSave: (session: Session | null, fact?: [number, number] | null) => void
   onSound: (sound: boolean) => void
   /** `collected` indica que hay un cromo que pegar. */
   onExit: (collected?: boolean) => void
@@ -69,9 +69,9 @@ export function ModuleView({
   const play = (name: SoundName) => {
     if (sound) playSound(name)
   }
-  const update = (next: Session) => {
+  const update = (next: Session, fact?: [number, number] | null) => {
     setSession(next)
-    onSave(next)
+    onSave(next, fact)
   }
   const go = (next: Session) => {
     setResumed(false)
@@ -127,7 +127,11 @@ export function ModuleView({
                 session={session}
                 resumed={resumed}
                 play={play}
-                onResolve={(correct) => update(record(session, correct))}
+                onResolve={(correct, exercise) => {
+                  // En la prueba guiada se puede intentar sin límite: no cuenta para la tabla.
+                  const counts = correct && session.stage === 'practice'
+                  update(record(session, correct), counts ? content.fact?.(exercise) : null)
+                }}
                 onFinish={() => {
                   if (session.stage === 'try') return go(toStage(session, 'practice'))
                   if (isPassed(session)) play('pass')
