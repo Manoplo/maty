@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { MethodChoice } from '../../componentes/method-choice/method-choice'
 import { SessionBar } from '../../componentes/session-bar/session-bar'
 import type { Module } from '../../data/curriculum'
 import { MATY_LINES } from '../../data/maty-lines'
@@ -19,6 +20,7 @@ import {
   toStage,
   type Session,
 } from '../../lib/module-session'
+import type { SubtractionMethod } from '../../lib/account-session'
 import type { ModuleProgress } from '../../lib/saved-data'
 import { playSound, type SoundName } from '../../lib/sound'
 import { StageTrail, type TrailStage } from './stage-trail/stage-trail'
@@ -31,6 +33,8 @@ export function ModuleView({
   content,
   progress,
   sound,
+  method,
+  onMethod,
   onSave,
   onSound,
   onExit,
@@ -40,6 +44,8 @@ export function ModuleView({
   content: ModuleContent
   progress: ModuleProgress | undefined
   sound: boolean
+  method: SubtractionMethod
+  onMethod: (method: SubtractionMethod) => void
   /** Autoguardado; `null` cierra la sesión del módulo. */
   onSave: (session: Session | null) => void
   onSound: (sound: boolean) => void
@@ -113,19 +119,22 @@ export function ModuleView({
               onFinish={() => go(toStage(session, 'try'))}
             />
           ) : !showResult ? (
-            <ExerciseRun
-              key={`${session.stage}-${session.seed}`}
-              content={content}
-              session={session}
-              resumed={resumed}
-              play={play}
-              onResolve={(correct) => update(record(session, correct))}
-              onFinish={() => {
-                if (session.stage === 'try') return go(toStage(session, 'practice'))
-                if (isPassed(session)) play('pass')
-                setShowResult(true)
-              }}
-            />
+            <>
+              {content.usesSubtractionMethod && <MethodChoice value={method} onChange={onMethod} />}
+              <ExerciseRun
+                key={`${session.stage}-${session.seed}`}
+                content={content}
+                session={session}
+                resumed={resumed}
+                play={play}
+                onResolve={(correct) => update(record(session, correct))}
+                onFinish={() => {
+                  if (session.stage === 'try') return go(toStage(session, 'practice'))
+                  if (isPassed(session)) play('pass')
+                  setShowResult(true)
+                }}
+              />
+            </>
           ) : isPassed(session) ? (
             <ModuleReward
               index={index}

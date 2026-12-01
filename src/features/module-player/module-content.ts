@@ -39,6 +39,8 @@ export interface ModuleContent<E = unknown, A = unknown> extends ExerciseContent
   steps: LessonStep[]
   /** Los dos ejercicios de «Prueba», con su pista. */
   guided: { exercise: E; hint: string }[]
+  /** Muestra en los ejercicios el selector de cómo se resta. */
+  usesSubtractionMethod?: boolean
 }
 
 /** Comprueba los tipos del módulo y se los oculta al motor común. */

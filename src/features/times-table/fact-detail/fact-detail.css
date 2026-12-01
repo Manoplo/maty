@@ -1,0 +1,6 @@
+.fact-detail { display: grid; justify-items: center; align-content: start; gap: 1rem; min-width: min(100%, 20rem); padding: 1.2rem 1rem; margin: 4px; background: var(--paper); box-shadow: var(--frame); text-align: center; }
+.fact-detail h2 { font: 700 2.4rem/1 var(--text); font-variant-numeric: tabular-nums; }
+.fact-detail .array { --dot: 1.2rem; display: grid; gap: 0.3rem; min-height: calc(10 * 1.5rem); align-content: center; }
+.fact-detail .array i { width: var(--dot); height: var(--dot); background: var(--water); }
+@media (prefers-reduced-motion: no-preference) { .fact-detail .array i { animation: pop 0.35s var(--ease) both; } }
+.fact-detail .actions { flex-direction: column; margin-top: 0; }

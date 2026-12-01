@@ -161,6 +161,17 @@ export function wrongColumns(account: Account, answer: string[]): number[] {
   })
 }
 
+const list = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items.at(-1)}` : items[0]
+
+/** Se corrige al terminar la cuenta y se señalan las columnas mal, de derecha a izquierda. */
+export function checkAccount(account: Account, answer: string[]) {
+  const wrong = wrongColumns(account, answer)
+  return wrong.length === 0
+    ? { correct: true }
+    : { correct: false, hint: `Casi. Revisa ${list(wrong.map(columnName))}.` }
+}
+
 interface Column {
   /** Lo que se anota en la columna: llevada o nuevo valor del minuendo. */
   mark: string

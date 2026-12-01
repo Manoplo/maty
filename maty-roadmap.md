@@ -54,12 +54,15 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Pestañas de curso y álbum de módulos | Hecho | 3.º con sus 14 temas; el resto, de ejemplo |
 | Motor de módulos (Mira, Prueba, Practica, Cromo) | Primera versión | En iteración |
 | Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
+| Módulo 2: Sumas y restas | Primera versión | Falta revisión del autor |
+| Módulo 3: Rectas y ángulos | Primera versión | Falta revisión del autor |
+| Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores del módulo 1 y de cuentas |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 3, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -76,7 +79,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 └── Inicio
     ├── Cursos → Álbum del curso → Módulo (Mira → Prueba → Practica → Cromo)
     ├── Cuentas → Suma · Resta · Multiplicación · División
-    ├── Tabla pitagórica
+    ├── Tabla → práctica de cada tabla
     ├── Reto del día (más adelante)
     ├── Logros
     └── Zona de mayores (exportar, importar, ajustes)
@@ -117,7 +120,7 @@ Reglas generales:
 
 - Cada paso es una **escena** y una o dos frases de Maty. La niña o el niño marca el ritmo: Atrás, Repetir, Siguiente.
 - La escena se anima sola al entrar y termina en una imagen fija que resume la idea, en pocos segundos.
-- Cuatro movimientos comunes (`beats.css`): **aparecer**, **caer en su sitio**, **viajar** y **resaltar**. Cada elemento indica en qué segundo entra.
+- Cinco movimientos comunes (`beats.css`): **aparecer**, **caer en su sitio**, **viajar**, **resaltar** y **trazar**. Cada elemento indica en qué segundo entra.
 - Una idea por paso. Con movimiento reducido se muestra directamente el final.
 
 ### Maty y los sonidos
@@ -163,6 +166,37 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 
 - **Prueba:** construir 2.314 y comparar 4.532 con 4.523.
 - **Practica:** construir, escribir desde la lectura, componer, valor de una cifra, anterior o posterior, par o impar, comparar, ordenar y redondear; uno de cada y uno extra.
+
+### Módulo 2: Sumas y restas
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | 7 + 5 unidades se cambian por 1 decena y 2 unidades |
+| 2 | 247 + 185 en vertical, columna a columna |
+| 3 | 532 − 178 con el método del colegio, y "Verlo de otra forma" |
+| 4 | Prueba de la resta |
+| 5 | Estimar redondeando a la centena |
+| 6 | Cálculo mental: sumar 9 |
+| 7 | Resolver un problema: datos, operación y respuesta |
+
+- **Prueba:** 348 + 276 y 532 − 178 en vertical.
+- **Practica:** dos sumas y dos restas con llevadas, prueba de la resta, estimación, dos de cálculo mental y dos problemas.
+- La resta en vertical usa el método del perfil, que se puede cambiar en la propia práctica.
+
+### Módulo 3: Rectas y ángulos
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Líneas recta, curva y poligonal |
+| 2 | Recta, semirrecta y segmento |
+| 3 | Paralelas, secantes y perpendiculares |
+| 4 | Lados, vértice y ángulo |
+| 5 | Recto, agudo, obtuso y llano |
+| 6 | Posición en una cuadrícula (columna y fila) |
+| 7 | Eje de simetría |
+
+- **Prueba:** reconocer un ángulo y completar una figura simétrica.
+- **Practica:** una de recta, semirrecta o segmento; una de tipo de línea; dos de posiciones entre rectas; dos de ángulos; leer y tocar una casilla; elegir la figura simétrica y completar otra.
 
 ---
 
@@ -236,7 +270,13 @@ Reglas de los generadores (con tests): restas siempre con resultado positivo, re
 
 ### Tabla pitagórica
 
-Tabla del 1 al 10, táctil. Al tocar una casilla se ve la multiplicación como cuadrícula. Cada casilla se colorea al dominarla, y cada tabla completa da un logro.
+Tabla del 1 al 10, táctil, en la pestaña **Tabla**. Al tocar una casilla se ve la multiplicación como cuadrícula y se puede practicar cualquiera de sus dos tablas: sus diez resultados, desordenados.
+
+- Un resultado se **domina** con dos aciertos (valen al segundo intento). Con uno queda a medias. Fallar no quita nada.
+- `3 × 7` y `7 × 3` son el mismo resultado: se colorean a la vez.
+- Se guarda cada resultado; la serie a medias no se guarda.
+- Las cuentas de multiplicar todavía no suman a la tabla.
+- Cada tabla completa dará un logro cuando existan los logros.
 
 ---
 
@@ -289,11 +329,11 @@ La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros 
 - Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
 - Datos de una versión posterior: no se tocan y se pide actualizar.
 
-Versión 4:
+Versión 6:
 
 ```json
 {
-  "version": 4,
+  "version": 6,
   "profiles": [
     {
       "id": "…",
@@ -306,6 +346,7 @@ Versión 4:
       "arithmetic": {
         "sum": { "attempted": 14, "correct": 12, "session": { "level": 3, "seed": 1, "results": [true] } }
       },
+      "facts": { "3x7": 2, "6x8": 1 },
       "modules": {
         "c3-numeros": {
           "completed": true,
@@ -319,7 +360,7 @@ Versión 4:
 }
 ```
 
-Cada función añadirá sus campos cuando se construya, subiendo la versión: tabla pitagórica, logros y días practicados.
+Cada función añadirá sus campos cuando se construya, subiendo la versión: logros y días practicados.
 
 **Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
 
@@ -358,6 +399,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 | D-27 | 2026-11-30 | Cada perfil elige cómo resta y todos los niveles están abiertos |
 | D-28 | 2026-11-30 | Los niveles con decimales quedan para más adelante |
 | D-29 | 2026-11-30 | La división se escribe en caja, sin pedir las restas |
+| D-30 | 2026-12-01 | Un resultado de la tabla se domina con dos aciertos y es el mismo en los dos órdenes |
 
 ---
 
@@ -386,13 +428,14 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 
 ### F3 — Sumas y restas
 - [x] Generadores con tests y cuenta en vertical
-- [ ] Módulo 2 con los dos métodos de resta
+- [x] Módulo 2 con los dos métodos de resta (falta revisión del autor)
+- [x] Módulo 3: Rectas y ángulos (falta revisión del autor)
 - [x] Sección Cuentas: suma y resta (adelantada y revisada)
 
 ### F4 — Multiplicación y logros
 - [ ] Módulos 4 y 5
 - [x] Cuentas de multiplicar y dividir (adelantadas; falta revisión del autor)
-- [ ] Tabla pitagórica
+- [x] Tabla pitagórica (adelantada; falta revisión del autor)
 - [ ] Logros
 
 ### F5 — Copias de seguridad
@@ -463,3 +506,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: ta
 | 2026-11-30 | Motor de módulos y primera versión del módulo 1 |
 | 2026-11-30 | Cuentas: primera versión de suma y resta |
 | 2026-11-30 | Cuentas: multiplicación y división |
+| 2026-12-01 | Módulos 2 y 3 de 3.º y tabla pitagórica |

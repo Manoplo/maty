@@ -84,6 +84,9 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Casillas de avance:** actual en `sun`, acierto en `water`, fallo tachado.
 - **Cuenta en vertical:** cifras grandes en columnas con su inicial (U, D, C…); resultado en casillas con marco, llevadas en casillas pequeñas discontinuas y en `accent`. Casilla activa en `sun`; columna mal con borde discontinuo. Al multiplicar por dos cifras, las filas intermedias van en casillas discontinuas.
 - **Caja de dividir:** dividendo a la izquierda y divisor encerrado por una línea de 4px a la izquierda y debajo; resto y cociente en casillas con marco y su nombre.
+- **Geometría:** trazos en `ink` de 5 unidades, puntos y arco en `accent`; una flecha significa que la línea sigue.
+- **Cuadrículas:** la de posiciones lleva letras abajo y números a la izquierda; en la de simetría las casillas dadas son `water`, las pintadas `accent` con cuadro interior y el eje es discontinuo.
+- **Tabla pitagórica:** resultado a medias con borde discontinuo, dominado en `water` y negrita; el elegido en `sun` con borde, y su fila y columna en amarillo suave.
 - **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 
@@ -92,7 +95,7 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - Curva `cubic-bezier(0.16, 1, 0.3, 1)`; 0.2 a 0.4 s en estados y entradas.
 - **Pegar cromo** (0.7 s): baja girando y se asienta en el hueco. Es el momento de recompensa; se reutiliza en los logros.
 - **Maty** flota 6 px en 3.2 s. El parpadeo es lo único instantáneo.
-- **Explicaciones:** solo cuatro movimientos (aparecer, caer, viajar, resaltar), encadenados por segundos y con una imagen final fija.
+- **Explicaciones:** solo cinco movimientos (aparecer, caer, viajar, resaltar, trazar), encadenados por segundos y con una imagen final fija.
 - Prohibido `steps()` para mover o escalar.
 - Con `prefers-reduced-motion` se muestra el estado final sin movimiento.
 

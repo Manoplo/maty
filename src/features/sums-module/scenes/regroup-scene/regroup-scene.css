@@ -1,0 +1,4 @@
+.regroup-scene { --u: 1.1rem; display: grid; justify-items: center; gap: 2rem; }
+.regroup-scene .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2rem; }
+.regroup-scene .row > span { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+.regroup-scene .row > b { font: 700 2.4rem/1 var(--text); }

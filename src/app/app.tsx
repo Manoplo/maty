@@ -5,6 +5,7 @@ import {
   completeModule,
   isComplete,
   recordAccount,
+  recordFact,
   saveProfile,
   saveSession,
   setSound,
@@ -47,6 +48,7 @@ export function App() {
           }
           onAccount={(op, session, correct) => change((d) => recordAccount(d, profile.id, op, session, correct))}
           onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
+          onFact={(a, b, correct) => change((d) => recordFact(d, profile.id, a, b, correct))}
           onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
         />
       ) : (

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import './answer-options.css'
 
 /** Respuestas para tocar. Una opción ya probada no se puede repetir. */
@@ -7,7 +7,7 @@ export function AnswerOptions<T extends string | number>({
   locked,
   onPick,
 }: {
-  options: { value: T; label: string; note?: string }[]
+  options: { value: T; label: ReactNode; note?: string }[]
   locked: boolean
   onPick: (value: T) => void
 }) {

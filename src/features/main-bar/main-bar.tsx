@@ -3,7 +3,7 @@ import { ordinal } from '../../lib/ordinal'
 import type { CompleteProfile } from '../../lib/saved-data'
 import './main-bar.css'
 
-export type Tab = Course | 'accounts'
+export type Tab = Course | 'accounts' | 'table'
 
 export function MainBar({
   profile,
@@ -30,6 +30,9 @@ export function MainBar({
         ))}
         <button type="button" aria-current={tab === 'accounts' ? 'page' : undefined} onClick={() => onTab('accounts')}>
           Cuentas
+        </button>
+        <button type="button" aria-current={tab === 'table' ? 'page' : undefined} onClick={() => onTab('table')}>
+          Tabla
         </button>
       </nav>
       <button

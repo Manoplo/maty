@@ -1,5 +1,6 @@
 import { COURSES, type Course } from '../data/curriculum.ts'
 import { SWATCHES } from '../data/swatches.ts'
+import { FACT_KEYS, factKey, MASTERY, type Facts } from '../data/times-table.ts'
 import {
   isAccountSession,
   OPERATIONS,
@@ -11,7 +12,7 @@ import {
 import { isPassed, isSession, score, SERIES, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 5
+export const VERSION = 6
 
 export type Gender = 'girl' | 'boy'
 
@@ -53,6 +54,8 @@ export interface Profile {
   /** Cómo resta con llevadas. */
   subtraction: SubtractionMethod
   arithmetic: Arithmetic
+  /** Aciertos en la tabla pitagórica. */
+  facts: Facts
 }
 
 export type CompleteProfile = Profile & ProfileDetails
@@ -116,6 +119,18 @@ function readArithmetic(value: unknown) {
   return { arithmetic, lossy }
 }
 
+function readFacts(value: unknown) {
+  const facts: Facts = {}
+  if (value === undefined) return { facts, lossy: false }
+  if (!isObject(value)) return { facts, lossy: true }
+  let lossy = false
+  for (const [key, hits] of Object.entries(value)) {
+    if (FACT_KEYS.includes(key) && isCount(hits)) facts[key] = hits
+    else lossy = true
+  }
+  return { facts, lossy }
+}
+
 function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
   const profiles: Profile[] = []
   if (!Array.isArray(value)) return { profiles, lossy: true }
@@ -127,7 +142,8 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
     }
     const read = readModules(modulesOf(item))
     const practice = readArithmetic(item.arithmetic)
-    lossy ||= read.lossy || practice.lossy
+    const table = readFacts(item.facts)
+    lossy ||= read.lossy || practice.lossy || table.lossy
     profiles.push({
       // Se conservan los campos desconocidos para no borrar nada al guardar.
       ...item,
@@ -140,6 +156,7 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       sound: item.sound !== false,
       subtraction: SUBTRACTION_METHODS.find((m) => m === item.subtraction) ?? SUBTRACTION_METHODS[0],
       arithmetic: practice.arithmetic,
+      facts: table.facts,
     })
   }
   return { profiles, lossy }
@@ -167,7 +184,7 @@ export function readSaved(raw: string): ReadResult {
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
   // De la 2 en adelante cada versión solo añade campos con valor por defecto.
-  if (![2, 3, 4, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
+  if (![2, 3, 4, 5, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
   return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
@@ -183,7 +200,15 @@ export function saveProfile(data: Saved, id: string, details: ProfileDetails): S
     ? data.profiles.map((p) => (p.id === id ? { ...p, ...details } : p))
     : [
         ...data.profiles,
-        { id, ...details, modules: {}, sound: true, subtraction: SUBTRACTION_METHODS[0], arithmetic: {} },
+        {
+          id,
+          ...details,
+          modules: {},
+          sound: true,
+          subtraction: SUBTRACTION_METHODS[0],
+          arithmetic: {},
+          facts: {},
+        },
       ]
   return { ...data, profiles }
 }
@@ -254,6 +279,16 @@ export function recordAccount(
     if (session.results.length < SERIES) next.session = session
     return { ...p, arithmetic: { ...p.arithmetic, [op]: next } }
   })
+}
+
+/** Autoguardado de un resultado de la tabla. Un fallo no quita lo conseguido. */
+export function recordFact(data: Saved, profileId: string, a: number, b: number, correct: boolean): Saved {
+  if (!correct) return data
+  const key = factKey(a, b)
+  return updateProfile(data, profileId, (p) => ({
+    ...p,
+    facts: { ...p.facts, [key]: Math.min(MASTERY, (p.facts[key] ?? 0) + 1) },
+  }))
 }
 
 export const completedIds = (profile: Profile) =>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ChoiceGroup } from '../../componentes/choice-group/choice-group'
+import { MethodChoice } from '../../componentes/method-choice/method-choice'
 import { SessionBar } from '../../componentes/session-bar/session-bar'
 import { MATY_LINES } from '../../data/maty-lines'
-import { METHOD_OPTIONS, OPERATION_NAMES } from '../../data/operation-names'
+import { OPERATION_NAMES } from '../../data/operation-names'
 import { ExerciseRun } from '../../features/exercise-run/exercise-run'
 import { SeriesSummary } from '../../features/series-summary/series-summary'
 import { accountsContent } from '../../features/accounts-content/accounts-content'
@@ -71,15 +71,7 @@ export function AccountsView({
           />
         ) : (
           <>
-            {op === 'subtraction' && (
-              <ChoiceGroup
-                legend="¿Cómo restas?"
-                name="method"
-                options={METHOD_OPTIONS}
-                value={method}
-                onChange={onMethod}
-              />
-            )}
+            {op === 'subtraction' && <MethodChoice value={method} onChange={onMethod} />}
             <ExerciseRun
               key={session.seed}
               content={accountsContent(op, session.level, method)}
