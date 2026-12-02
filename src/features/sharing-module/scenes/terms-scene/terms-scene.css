@@ -1,0 +1,5 @@
+.terms-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 0; list-style: none; }
+.terms-scene li { display: flex; align-items: flex-start; gap: 1rem; }
+.terms-scene div { display: grid; justify-items: center; gap: 0.4rem; min-width: 7rem; }
+.terms-scene b, .terms-scene .sign { font: 700 3rem/1.2 var(--text); }
+.terms-scene strong { padding: 0.1rem 0.5rem; background: var(--sun); }

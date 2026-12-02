@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { OPERATION_LEVELS } from '../lib/account-session'
-import { divisionSteps, explainDivision, solveDivision, wrongParts } from './divide'
+import { checkDivision, divisionSteps, explainDivision, solveDivision, wrongParts } from './divide'
 import { generateAccounts, type Account } from './generate-accounts'
 
 const account = (a: number, b: number): Account => ({ op: 'division', a, b })
@@ -43,5 +43,24 @@ describe('divide', () => {
     expect(wrongParts(account(45, 5), { quotient: '09', remainder: '0' })).toEqual([])
     expect(wrongParts(account(45, 5), { quotient: '9', remainder: '' })).toEqual(['remainder'])
     expect(wrongParts(account(47, 5), { quotient: '8', remainder: '7' })).toEqual(['quotient', 'remainder'])
+  })
+})
+
+describe('checkDivision', () => {
+  it('da por buena la división completa', () => {
+    expect(checkDivision(account(47, 5), { quotient: '9', remainder: '2' })).toEqual({ correct: true })
+  })
+
+  it('avisa de un resto que no puede ser', () => {
+    expect(checkDivision(account(47, 5), { quotient: '8', remainder: '7' }).hint).toBe(
+      'El resto tiene que ser menor que 5.',
+    )
+  })
+
+  it('señala la parte mal', () => {
+    expect(checkDivision(account(47, 5), { quotient: '9', remainder: '3' }).hint).toBe('Casi. Revisa el resto.')
+    expect(checkDivision(account(47, 5), { quotient: '7', remainder: '3' }).hint).toBe(
+      'Casi. Revisa el cociente y el resto.',
+    )
   })
 })

@@ -1,0 +1,5 @@
+.divisions-exercise { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; width: 100%; }
+.divisions-exercise .problem-text { margin-bottom: 0; }
+.divisions-exercise dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
+.divisions-exercise dt { font-size: 1rem; color: var(--ink-soft); }
+.divisions-exercise dd { margin: 0; font: 700 2.4rem/1.2 var(--text); font-variant-numeric: tabular-nums; }

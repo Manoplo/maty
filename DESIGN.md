@@ -87,6 +87,7 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Geometría:** trazos en `ink` de 5 unidades, puntos y arco en `accent`; una flecha significa que la línea sigue.
 - **Cuadrículas:** la de posiciones lleva letras abajo y números a la izquierda; en la de simetría las casillas dadas son `water`, las pintadas `accent` con cuadro interior y el eje es discontinuo.
 - **Tabla pitagórica:** resultado a medias con borde discontinuo, dominado en `water` y negrita; el elegido en `sun` con borde, y su fila y columna en amarillo suave.
+- **Repartos:** platos con borde `ink` y objetos cuadrados en `water`; lo que sobra va aparte, en `accent` con borde discontinuo y la palabra "Sobran".
 - **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 

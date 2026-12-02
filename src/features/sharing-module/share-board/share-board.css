@@ -1,0 +1,8 @@
+.share-board { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; }
+.share-board .given-answer { flex-basis: auto; }
+.share-board .plates { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 1rem; padding: 4px; }
+.share-board .plates button { display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; width: 7.5rem; min-height: 8rem; padding: 0.6rem; background: var(--paper); box-shadow: var(--frame); }
+.share-board .plates button:enabled:hover { background: #ffecaa; }
+.share-board .plates button:disabled { cursor: default; }
+.share-board .actions { justify-content: center; margin-top: 0; }
+.share-board .ghost:disabled { opacity: 0.5; cursor: default; }

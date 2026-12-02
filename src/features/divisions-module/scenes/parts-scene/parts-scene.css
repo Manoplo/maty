@@ -1,0 +1,8 @@
+.division-parts { display: grid; grid-template-areas: 'dividend divisor' 'remainder quotient'; grid-template-columns: repeat(2, minmax(8rem, auto)); }
+.division-parts p { display: grid; justify-items: center; gap: 0.4rem; padding: 1rem; }
+.division-parts b { font: 700 3rem/1 var(--text); }
+.division-parts span { padding: 0.1rem 0.5rem; background: var(--sun); font-weight: 700; }
+.division-parts .dividend { grid-area: dividend; }
+.division-parts .divisor { grid-area: divisor; border-left: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.division-parts .quotient { grid-area: quotient; }
+.division-parts .remainder { grid-area: remainder; }

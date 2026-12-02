@@ -58,19 +58,22 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 3: Rectas y ángulos | Primera versión | Falta revisión del autor |
 | Módulo 4: Las tablas de multiplicar | Primera versión | Falta revisión del autor |
 | Módulo 5: Multiplicar números grandes | Primera versión | Falta revisión del autor |
+| Módulo 6: Dividir es repartir | Primera versión | Falta revisión del autor |
+| Módulo 7: Practicar la división | Primera versión | Falta revisión del autor |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 5, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 7, de cuentas y de la tabla |
 
 ### Deuda conocida
 
 - [ ] Un perfil no se puede editar ni borrar (por ejemplo, para cambiar de curso al pasar de año).
 - [ ] Falta invitar a instalar la app desde dentro; de momento se instala con las opciones del navegador.
 - [ ] `.impeccable/design.json` describe el estilo anterior.
+- [ ] Revisar el nivel de algunas preguntas de multiplicar y dividir de 3.º (ver `review-levels.md`).
 
 ---
 
@@ -229,6 +232,34 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 
 - **Prueba:** 132 × 4 en vertical y 45 × 10.
 - **Practica:** tres multiplicaciones por una cifra, dos por dos cifras, dos por 10, 100 o 1.000, dos de propiedades (una es la distributiva) y un problema.
+
+### Módulo 6: Dividir es repartir
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | 12 se reparten de uno en uno en 3 platos |
+| 2 | Escribirlo: 12 : 3 = 4 |
+| 3 | Dividendo, divisor y cociente |
+| 4 | Hacer grupos: 15 en grupos de 5 |
+| 5 | Relación con la multiplicación |
+
+- **Prueba:** repartir 12 entre 3 y calcular 20 : 4 con la tabla.
+- **Practica:** tres repartos tocando los platos, dos problemas de reparto, uno de grupos, dos de términos, la relación con la multiplicación y elegir la división de un reparto. Todas exactas.
+
+### Módulo 7: Practicar la división
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Reparto con resto: 14 entre 4 |
+| 2 | Exacta y entera |
+| 3 | Las partes de la caja |
+| 4 | 47 : 5 en caja |
+| 5 | 95 : 4, bajando la cifra |
+| 6 | La prueba |
+| 7 | La mitad |
+
+- **Prueba:** 38 : 5 en caja y la mitad de 46.
+- **Practica:** cinco divisiones en caja (dos exactas y tres con resto), reconocer la exacta, la prueba, hallar el dividendo, una mitad y un problema que pide el cociente o el resto.
 
 ---
 
@@ -432,6 +463,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | D-28 | 2026-11-30 | Los niveles con decimales quedan para más adelante |
 | D-29 | 2026-11-30 | La división se escribe en caja, sin pedir las restas |
 | D-30 | 2026-12-01 | Un resultado de la tabla se domina con dos aciertos y es el mismo en los dos órdenes |
+| D-31 | 2026-12-01 | Los logros se harán al completar todo 3.º y antes de empezar otros cursos |
 
 ---
 
@@ -464,26 +496,26 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [x] Módulo 3: Rectas y ángulos (falta revisión del autor)
 - [x] Sección Cuentas: suma y resta (adelantada y revisada)
 
-### F4 — Multiplicación y logros
+### F4 — Multiplicación y división
 - [x] Módulos 4 y 5 (falta revisión del autor)
 - [x] Cuentas de multiplicar y dividir (adelantadas; falta revisión del autor)
 - [x] Tabla pitagórica (adelantada; falta revisión del autor)
-- [ ] Logros
+- [x] Módulos 6 y 7 (falta revisión del autor)
 
 ### F5 — Copias de seguridad
 - [ ] Exportar el JSON
 - [ ] Importar con validación y confirmación antes de sobrescribir
 
 ### F6 — Resto de 3.º
-- [ ] División: módulos 6 y 7, y sus cuentas
-- [ ] Geometría: módulos 3, 8 y 12
+- [ ] Geometría: módulos 8 y 12
 - [ ] Medida: módulos 9, 10 y 11
 - [ ] Módulos 13 y 14
+- [ ] Logros, con 3.º completo (D-31)
 
 ### F7 — 1.º
 - [ ] Definir temas y producir módulos (antes, si el calendario escolar lo pide)
 
-**MVP:** F1 a F5.
+**MVP:** F1 a F5. Los logros pasan al final de F6.
 
 ### Publicación
 - [ ] Publicar en Vercel, cuando el autor lo indique (D-21)
@@ -540,3 +572,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-11-30 | Cuentas: multiplicación y división |
 | 2026-12-01 | Módulos 2 y 3 de 3.º y tabla pitagórica |
 | 2026-12-01 | Módulos 4 y 5 de 3.º; Cuentas y módulo 4 suman a la tabla |
+| 2026-12-01 | Módulos 6 y 7 de 3.º; los logros pasan al final del curso |
