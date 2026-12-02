@@ -62,13 +62,15 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 7: Practicar la división | Primera versión | Falta revisión del autor |
 | Módulo 8: Figuras planas | Primera versión | Falta revisión del autor |
 | Módulo 9: Medir longitudes | Primera versión | Falta revisión del autor |
+| Módulo 10: Capacidad y peso | Primera versión | Falta revisión del autor |
+| Módulo 11: El reloj y el dinero | Primera versión | Falta revisión del autor |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 9, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 11, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -293,6 +295,37 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 - **Prueba:** medir un objeto de 9 cm y pasar 4 m a centímetros.
 - **Practica:** dos medidas con regla, dos de elegir la unidad, dos cambios a una unidad menor, uno a una mayor, comparar metros con centímetros, metros y centímetros juntos y un problema.
 - Solo hay cambios entre unidades vecinas (km-m, m-cm, cm-mm) y las respuestas caben en el teclado de cuatro cifras.
+
+### Módulo 10: Capacidad y peso
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Una jarra se llena hasta 1 litro |
+| 2 | Un litro son 10 trozos de 100 ml |
+| 3 | Balanza en equilibrio: 1 kg y 1.000 g |
+| 4 | Multiplicar o dividir por 1.000: l-ml y kg-g |
+| 5 | Qué unidad elegir, con un ejemplo de cada una |
+| 6 | Balanza que se inclina hacia 2 kg frente a 1.500 g |
+
+- **Prueba:** leer una jarra a 700 ml y pasar 3 kg a gramos.
+- **Practica:** dos jarras graduadas (una rayita cada 100 ml), dos de elegir la unidad, dos cambios a una unidad menor, uno a una mayor, comparar, litros o kilos con su unidad pequeña juntos y un problema.
+- Solo hay cambios entre l-ml y kg-g; las respuestas caben en el teclado de cuatro cifras.
+
+### Módulo 11: El reloj y el dinero
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | El reloj: aguja corta (horas) y larga (minutos), las 3 en punto |
+| 2 | En punto y media: las ocho y las ocho y media |
+| 3 | Y cuarto y menos cuarto: las cuatro y cuarto, las cinco menos cuarto |
+| 4 | De cinco en cinco: 2:35 es 7 × 5 minutos |
+| 5 | Hora, día, semana y año |
+| 6 | Monedas de céntimos, monedas y billetes de euro; 1 € = 100 c |
+| 7 | La vuelta contando hacia arriba, de 7 € a 10 € |
+
+- **Prueba:** leer las 6:45 en el reloj y la vuelta de pagar 13 € con 20 €.
+- **Practica:** tres relojes (en punto o y media, y cuarto o menos cuarto, de cinco en cinco), decir la hora con palabras, un cambio de unidad de tiempo, sumar monedas de céntimos, sumar billetes y monedas de euro, dos vueltas (en euros y en céntimos) y una compra de varios cuadernos.
+- Las horas se leen eligiendo entre cuatro (la correcta y tres que se confunden, como las agujas cambiadas). No hay decimales: el dinero va en euros enteros o en céntimos (D-28).
 
 ---
 
@@ -543,7 +576,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [x] Módulo 8: Figuras planas (falta revisión del autor)
 - [ ] Módulo 12: Cuerpos geométricos
 - [x] Módulo 9: Medir longitudes (falta revisión del autor)
-- [ ] Módulos 10 y 11
+- [x] Módulos 10 y 11: Capacidad y peso, El reloj y el dinero (falta revisión del autor)
 - [ ] Módulos 13 y 14
 - [ ] Logros, con 3.º completo (D-31)
 
@@ -609,3 +642,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-01 | Módulos 4 y 5 de 3.º; Cuentas y módulo 4 suman a la tabla |
 | 2026-12-01 | Módulos 6 y 7 de 3.º; los logros pasan al final del curso |
 | 2026-12-02 | Módulos 8 y 9 de 3.º: figuras planas y medir longitudes |
+| 2026-12-02 | Módulos 10 y 11 de 3.º: capacidad y peso, el reloj y el dinero |

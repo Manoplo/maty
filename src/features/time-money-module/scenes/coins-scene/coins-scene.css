@@ -1,0 +1,5 @@
+.coins-scene { display: grid; justify-items: center; gap: 0.8rem; width: 100%; }
+.coins-scene section { display: grid; justify-items: center; gap: 0.4rem; }
+.coins-scene h3 { margin: 0; font-size: 1.1rem; }
+.coins-scene p { margin: 0; }
+.coins-scene b { padding: 0.1rem 0.6rem; background: var(--sun); font-size: 1.3rem; }

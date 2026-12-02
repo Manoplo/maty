@@ -1,0 +1,7 @@
+.time-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2.5rem; width: 100%; }
+.time-scene .notes { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.time-scene b { padding: 0 0.3rem; background: var(--sun); }
+.time-scene .clocks { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+.time-scene .clocks li { display: grid; justify-items: center; gap: 0.4rem; }
+.time-scene .clocks .clock { width: min(100%, 11rem); }
+.time-scene .sum { margin: 0; font-weight: 700; }

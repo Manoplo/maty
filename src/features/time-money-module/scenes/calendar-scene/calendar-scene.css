@@ -1,0 +1,4 @@
+.calendar-scene { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: min(100%, 36rem); margin: 0; padding: 0; list-style: none; }
+.calendar-scene li { display: flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 0.8rem; background: var(--paper); border: 3px solid var(--ink); font: 700 1.3rem/1.2 var(--text); }
+.calendar-scene b { padding: 0 0.4rem; background: var(--sun); }
+.calendar-scene strong { color: var(--accent); }

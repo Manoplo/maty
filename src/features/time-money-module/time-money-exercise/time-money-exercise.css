@@ -1,0 +1,3 @@
+.time-money-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.time-money-exercise .problem-text { margin-bottom: 0; }
+.time-money-exercise .spoken .answer-options b { font-size: 1.3rem; }

@@ -1,4 +1,4 @@
-import { at } from '../../../lib/at'
+import { at } from '../../lib/at'
 import './unit-bar.css'
 
 /** Una unidad grande hecha de partes iguales que van cayendo una a una. */
