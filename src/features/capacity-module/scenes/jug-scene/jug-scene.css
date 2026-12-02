@@ -1,0 +1,3 @@
+.capacity-jug-scene { display: grid; justify-items: center; gap: 0.5rem; }
+.capacity-jug-scene p { margin: 0; }
+.capacity-jug-scene b { padding: 0 0.3rem; background: var(--sun); }

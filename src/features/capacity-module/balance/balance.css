@@ -1,0 +1,11 @@
+.balance { width: min(100%, 24rem); }
+.balance .stand, .balance .beam { fill: none; stroke: var(--ink); stroke-width: 6; }
+.balance .pivot { fill: var(--sun); stroke: var(--ink); stroke-width: 4; }
+.balance .string { fill: none; stroke: var(--ink); stroke-width: 3; }
+.balance .load { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.balance .dish { fill: var(--water); stroke: var(--ink); stroke-width: 3; }
+.balance text { fill: var(--ink); font: 700 20px var(--text); text-anchor: middle; dominant-baseline: central; }
+@media (prefers-reduced-motion: no-preference) {
+  .balance.animated .arm, .balance.animated .pan { animation: balance-tilt 1.6s var(--ease) var(--at, 0s) both; }
+}
+@keyframes balance-tilt { from { rotate: 0deg; } }

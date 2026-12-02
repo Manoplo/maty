@@ -1,0 +1,12 @@
+.jug { width: min(100%, 11rem); }
+.jug .glass { fill: none; stroke: var(--ink); stroke-width: 5; }
+.jug .handle { fill: none; stroke: var(--ink); stroke-width: 5; }
+.jug .liquid { fill: var(--water); }
+.jug .tick { stroke: var(--ink); stroke-width: 3; }
+.jug text { fill: var(--ink); font: 700 14px var(--text); text-anchor: end; }
+.jug .unit { text-anchor: middle; }
+.jug .fill { transform-box: fill-box; transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .jug .fill { animation: jug-fill 1.8s var(--ease) var(--at, 0s) both; }
+}
+@keyframes jug-fill { from { scale: 1 0; } }

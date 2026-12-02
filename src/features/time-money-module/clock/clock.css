@@ -1,0 +1,13 @@
+.clock { width: min(100%, 14rem); }
+.clock .face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.clock .tick { stroke: var(--ink); stroke-width: 1.5; }
+.clock .big { stroke-width: 3; }
+.clock text { fill: var(--ink); font: 700 16px var(--text); text-anchor: middle; dominant-baseline: central; }
+.clock .hour-hand { stroke: var(--ink); stroke-width: 8; }
+.clock .minute-hand { stroke: var(--accent); stroke-width: 5; }
+.clock .pin { fill: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .clock.animated .hour-hand { animation: clock-turn 1.4s var(--ease) var(--at, 0s) both; }
+  .clock.animated .minute-hand { animation: clock-turn 1.8s var(--ease) var(--at, 0s) both; }
+}
+@keyframes clock-turn { from { rotate: 0deg; } }
