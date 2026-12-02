@@ -1,0 +1,3 @@
+.polygon-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; width: 100%; padding: 0; list-style: none; }
+.polygon-row li { display: grid; justify-items: center; align-content: start; gap: 0.4rem; flex: 1 1 8rem; max-width: 11rem; text-align: center; }
+.polygon-row b { padding: 0.1rem 0.5rem; background: var(--sun); }

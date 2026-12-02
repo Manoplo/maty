@@ -1,0 +1,2 @@
+.ruler-scene { display: grid; justify-items: center; gap: 0.6rem; width: 100%; }
+.ruler-scene b { padding: 0 0.3rem; background: var(--sun); }

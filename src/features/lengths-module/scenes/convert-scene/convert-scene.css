@@ -1,0 +1,8 @@
+.convert-scene { display: grid; justify-items: center; gap: 0.8rem; width: 100%; }
+.convert-scene .ladder { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.convert-scene li { display: flex; align-items: center; gap: 0.4rem; }
+.convert-scene li > b { min-width: 3.4rem; padding: 0.4rem 0.6rem; background: var(--water); color: var(--paper); font: 700 1.4rem/1.2 var(--text); text-align: center; border: 3px solid var(--ink); }
+.convert-scene li > span { display: grid; justify-items: center; }
+.convert-scene em { font-style: normal; font-weight: 700; color: var(--accent); }
+.convert-scene small { color: var(--ink-soft); }
+.convert-scene p b { padding: 0 0.3rem; background: var(--sun); }

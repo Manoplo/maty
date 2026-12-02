@@ -1,0 +1,3 @@
+.shapes-parts-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2.5rem; }
+.shapes-parts-scene ul { display: grid; gap: 0.8rem; padding: 0; list-style: none; }
+.shapes-parts-scene b { padding: 0 0.3rem; background: var(--sun); }

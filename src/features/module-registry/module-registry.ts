@@ -1,9 +1,11 @@
 import type { SubtractionMethod } from '../../lib/account-session'
 import { divisionsModule } from '../divisions-module/divisions-module'
+import { lengthsModule } from '../lengths-module/lengths-module'
 import { linesModule } from '../lines-module/lines-module'
 import type { ModuleContent } from '../module-player/module-content'
 import { numbersModule } from '../numbers-module/numbers-module'
 import { productsModule } from '../products-module/products-module'
+import { shapesModule } from '../shapes-module/shapes-module'
 import { sharingModule } from '../sharing-module/sharing-module'
 import { sumsModule } from '../sums-module/sums-module'
 import { tablesModule } from '../tables-module/tables-module'
@@ -21,6 +23,8 @@ const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent
   'c3-multiplicar': () => productsModule,
   'c3-repartir': () => sharingModule,
   'c3-divisiones': () => divisionsModule,
+  'c3-figuras': () => shapesModule,
+  'c3-longitud': () => lengthsModule,
 }
 
 export const hasContent = (id: string) => id in MODULE_CONTENT
