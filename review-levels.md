@@ -48,6 +48,12 @@ Tras probar los módulos 1 a 7 de 3.º, el autor considera que **algunas pregunt
 | Mitad de números de hasta 998 | `generate-divisions.ts`, tipo `half` | Con tres cifras y a veces con llevadas de decenas | Hasta 100 al principio | pendiente |
 | Problema que pide el resto | `generate-divisions.ts`, `DIVISION_PROBLEMS` | Hay que decidir si se pide el cociente o lo que sobra | Que el enunciado repita «sobran» en la pregunta | pendiente |
 
+### Módulo 11: El reloj y el dinero
+
+| Pregunta | Dónde | Por qué puede ser alta | Propuesta | Estado |
+| --- | --- | --- | --- | --- |
+| Leer el reloj de agujas | `clock.tsx`, `read-clock` y las escenas del reloj | Las rayitas que dividen la esfera (60 marcas, con las de cada cinco más gruesas) son imprecisas o confusas y cuesta ver a qué minuto apunta la aguja | Darle una vuelta al dibujo: menos marcas, o solo las de cada cinco con números de minutos en el paso de cinco en cinco | pendiente |
+
 ### Cuentas (relacionado)
 
 La sección Cuentas usa los mismos generadores (`generate-accounts.ts`). Si bajamos el nivel en los módulos, conviene ver si el nivel 4 de multiplicación (por dos cifras) y de división (dividendos de hasta 999) se mantiene o se ajusta.
