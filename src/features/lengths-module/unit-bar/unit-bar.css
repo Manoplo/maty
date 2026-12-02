@@ -1,0 +1,5 @@
+.unit-bar { display: grid; justify-items: center; gap: 0.8rem; width: min(100%, 40rem); }
+.unit-bar .parts { display: grid; width: 100%; border: 3px solid var(--ink); }
+.unit-bar .parts span { display: grid; place-items: center; min-height: 3.2rem; padding: 0.2rem 0; background: var(--water); color: var(--paper); font: 700 clamp(0.7rem, 2.2vw, 1rem) var(--text); }
+.unit-bar .parts span + span { border-left: 3px solid var(--ink); }
+.unit-bar b { padding: 0.1rem 0.8rem; background: var(--sun); font-size: 1.3em; }

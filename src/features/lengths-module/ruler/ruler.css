@@ -1,0 +1,10 @@
+.ruler { width: min(100%, 40rem); }
+.ruler .body { fill: var(--sun); stroke: var(--ink); stroke-width: 3; }
+.ruler .tick { stroke: var(--ink); stroke-width: 2; }
+.ruler .long { stroke-width: 3; }
+.ruler text { fill: var(--ink); font: 700 20px var(--text); text-anchor: middle; }
+.ruler .object { fill: var(--water); stroke: var(--ink); stroke-width: 3; }
+.ruler .guide { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 5; }
+.ruler .brace { fill: none; stroke: var(--accent); stroke-width: 4; }
+.ruler .brace-text { fill: var(--accent); font-size: 22px; }
+.ruler .pop { transform-box: fill-box; transform-origin: center; }

@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-11-30
+Última actualización: 2026-12-02
 
 ## Cómo usar este documento
 
@@ -60,13 +60,15 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 5: Multiplicar números grandes | Primera versión | Falta revisión del autor |
 | Módulo 6: Dividir es repartir | Primera versión | Falta revisión del autor |
 | Módulo 7: Practicar la división | Primera versión | Falta revisión del autor |
+| Módulo 8: Figuras planas | Primera versión | Falta revisión del autor |
+| Módulo 9: Medir longitudes | Primera versión | Falta revisión del autor |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 7, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 9, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -260,6 +262,37 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 
 - **Prueba:** 38 : 5 en caja y la mitad de 46.
 - **Practica:** cinco divisiones en caja (dos exactas y tres con resto), reconocer la exacta, la prueba, hallar el dividendo, una mitad y un problema que pide el cociente o el resto.
+
+### Módulo 8: Figuras planas
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Polígono y no polígono: cerrado y con lados rectos |
+| 2 | Triángulo, cuadrilátero, pentágono y hexágono |
+| 3 | Lados y vértices |
+| 4 | Cuadrado y rectángulo |
+| 5 | Perímetro de un rectángulo de 5 × 3, lado a lado |
+| 6 | Área de un rectángulo de 4 × 3, cuadrado a cuadrado |
+
+- **Prueba:** perímetro de un rectángulo de 4 × 2 y área de una figura en L.
+- **Practica:** dos nombres de polígono, uno de polígono o no, uno de vértices, cuadrado o rectángulo, dos perímetros en cuadrícula, un área de rectángulo, un área de figura en L y un perímetro sumando los lados en centímetros.
+- Al ver la solución de un perímetro o de un área, la figura marca el borde o numera los cuadrados.
+
+### Módulo 9: Medir longitudes
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Medir un lápiz de 7 cm con la regla, desde el cero |
+| 2 | Milímetros: un centímetro son 10 mm |
+| 3 | Un metro son 10 trozos de 10 cm |
+| 4 | Un kilómetro son 10 trozos de 100 m |
+| 5 | La escalera km, m, cm, mm: multiplicar o dividir |
+| 6 | Qué unidad elegir, con un ejemplo de cada una |
+| 7 | Comparar 2 m con 150 cm, pasando a la misma unidad |
+
+- **Prueba:** medir un objeto de 9 cm y pasar 4 m a centímetros.
+- **Practica:** dos medidas con regla, dos de elegir la unidad, dos cambios a una unidad menor, uno a una mayor, comparar metros con centímetros, metros y centímetros juntos y un problema.
+- Solo hay cambios entre unidades vecinas (km-m, m-cm, cm-mm) y las respuestas caben en el teclado de cuatro cifras.
 
 ---
 
@@ -507,8 +540,10 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [ ] Importar con validación y confirmación antes de sobrescribir
 
 ### F6 — Resto de 3.º
-- [ ] Geometría: módulos 8 y 12
-- [ ] Medida: módulos 9, 10 y 11
+- [x] Módulo 8: Figuras planas (falta revisión del autor)
+- [ ] Módulo 12: Cuerpos geométricos
+- [x] Módulo 9: Medir longitudes (falta revisión del autor)
+- [ ] Módulos 10 y 11
 - [ ] Módulos 13 y 14
 - [ ] Logros, con 3.º completo (D-31)
 
@@ -573,3 +608,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-01 | Módulos 2 y 3 de 3.º y tabla pitagórica |
 | 2026-12-01 | Módulos 4 y 5 de 3.º; Cuentas y módulo 4 suman a la tabla |
 | 2026-12-01 | Módulos 6 y 7 de 3.º; los logros pasan al final del curso |
+| 2026-12-02 | Módulos 8 y 9 de 3.º: figuras planas y medir longitudes |

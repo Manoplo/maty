@@ -1,0 +1,5 @@
+.polygon-figure { width: min(100%, 14rem); aspect-ratio: 1; }
+.polygon-figure .fill { fill: var(--page); transform-origin: 100px 100px; }
+.polygon-figure .stroke { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: miter; }
+.polygon-figure .dot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.polygon-figure .length { fill: var(--ink); font: 700 15px var(--text); text-anchor: middle; dominant-baseline: middle; }

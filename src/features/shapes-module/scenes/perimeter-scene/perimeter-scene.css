@@ -1,0 +1,2 @@
+.perimeter-scene { display: grid; justify-items: center; gap: 0.6rem; }
+.perimeter-scene b { padding: 0 0.3rem; background: var(--sun); }

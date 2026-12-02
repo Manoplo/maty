@@ -1,0 +1,3 @@
+@import '../../sums-module/sums-exercise/sums-exercise.css';
+
+.shapes-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
