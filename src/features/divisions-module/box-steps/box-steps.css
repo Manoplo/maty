@@ -1,0 +1,9 @@
+.box-steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; width: 100%; }
+.box-steps .sheet { display: grid; grid-template-columns: auto auto; font: 700 2.4rem/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.box-steps .sheet > span { min-width: 5rem; min-height: 4rem; padding: 0.5rem 1rem; }
+.box-steps .dividend { text-align: right; }
+.box-steps .divisor { text-align: left; border-left: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.box-steps .remainder { text-align: right; color: var(--accent); }
+.box-steps .quotient { display: flex; border-left: 4px solid transparent; }
+.box-steps .quotient b { display: block; }
+.box-steps ol { display: grid; gap: 0.5rem; max-width: 26rem; padding: 0; list-style: none; text-align: left; }

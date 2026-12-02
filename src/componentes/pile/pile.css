@@ -1,0 +1,2 @@
+.pile { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0.3rem; max-width: 22rem; min-height: 1.2rem; }
+.pile i { width: 1.2rem; height: 1.2rem; background: var(--water); }

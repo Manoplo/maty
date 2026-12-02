@@ -1,0 +1,2 @@
+.sharing-exercise { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; width: 100%; }
+.sharing-exercise .problem-text { margin-bottom: 0; }
