@@ -5,6 +5,7 @@ import {
   completedIds,
   EMPTY,
   isComplete,
+  markSeen,
   readSaved,
   recordAccount,
   recordFact,
@@ -12,6 +13,9 @@ import {
   saveSession,
   setSound,
   setSubtraction,
+  unlockAchievements,
+  unseenAchievements,
+  wearReward,
 } from './saved-data'
 
 const details = { name: 'Ana', gender: 'girl', color: '#5B3FD9', course: 3 } as const
@@ -42,13 +46,13 @@ describe('readSaved', () => {
     expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
   })
 
-  it.each([2, 3, 4, 5])('actualiza la versión %i sin perder nada', (version) => {
+  it.each([2, 3, 4, 5, 6])('actualiza la versión %i sin perder nada', (version) => {
     const modules = { 'c3-numeros': { completed: true, completedAt: null } }
     const raw = JSON.stringify({ version, profiles: [{ id: 'a', ...details, modules }] })
     expect(readSaved(raw).kind).toBe('ok')
     expect(dataOf(raw)).toMatchObject({
-      version: 6,
-      profiles: [{ modules, sound: true, subtraction: 'add-to-subtrahend', arithmetic: {}, facts: {} }],
+      version: 7,
+      profiles: [{ modules, sound: true, subtraction: 'add-to-subtrahend', arithmetic: {}, facts: {}, achievements: {} }],
     })
   })
 
@@ -78,7 +82,7 @@ describe('readSaved', () => {
     expect(dataOf(raw).profiles[0]).toHaveProperty('extra', 7)
   })
 
-  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":6,"profiles":{}}'])(
+  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":7,"profiles":{}}'])(
     'marca como dañado: %s',
     (raw) => {
       expect(readSaved(raw)).toEqual({ kind: 'damaged', data: EMPTY })
@@ -92,7 +96,7 @@ describe('readSaved', () => {
   })
 
   it('no interpreta datos de una versión posterior', () => {
-    expect(readSaved('{"version":7,"profiles":[]}')).toEqual({ kind: 'newer' })
+    expect(readSaved('{"version":8,"profiles":[]}')).toEqual({ kind: 'newer' })
   })
 })
 
@@ -203,5 +207,44 @@ describe('completeModule', () => {
     data = completeModule(data, 'a', 'c3-numeros', '2026-12-05')
     expect(data.profiles[0].modules['c3-numeros'].completedAt).toBe('2026-11-29')
     expect(completedIds(data.profiles[1])).toEqual([])
+  })
+})
+
+describe('logros', () => {
+  const empty = saveProfile(EMPTY, 'a', details)
+  const solved = recordAccount(empty, 'a', 'sum', { level: 3, seed: 1, results: [true] }, true)
+  const unlock = (data: typeof EMPTY, date = '2026-12-03') => unlockAchievements(data, 'a', date)
+
+  it('no cambia nada si no hay nada nuevo', () => {
+    expect(unlock(empty)).toBe(empty)
+    const data = unlock(solved)
+    expect(unlock(data, '2026-12-09')).toBe(data)
+  })
+
+  it('anota el logro por celebrar y recuerda que ya se vio', () => {
+    let data = unlock(solved)
+    expect(unseenAchievements(data.profiles[0]).map((a) => a.id)).toEqual(['sum-1'])
+    data = markSeen(data, 'a', ['sum-1'])
+    expect(unseenAchievements(data.profiles[0])).toEqual([])
+    expect(data.profiles[0].achievements['sum-1']).toEqual({ unlockedAt: '2026-12-03', seen: true })
+    expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
+  })
+
+  it('solo deja ponerse recompensas conseguidas, y se pueden quitar', () => {
+    const data = unlock(solved)
+    expect(wearReward(data, 'a', 'head-crown').profiles[0].look.head).toBeNull()
+    const worn = wearReward(data, 'a', 'background-meadow')
+    expect(worn.profiles[0].look.background).toBe('background-meadow')
+    expect(readSaved(JSON.stringify(worn))).toEqual({ kind: 'ok', data: worn })
+    expect(wearReward(worn, 'a', 'background-meadow').profiles[0].look.background).toBeNull()
+  })
+
+  it('descarta una pieza puesta en un sitio que no es el suyo', () => {
+    const raw = JSON.stringify({
+      version: 7,
+      profiles: [{ id: 'a', ...details, modules: {}, look: { head: 'color-gold', color: 'color-gold' } }],
+    })
+    expect(readSaved(raw).kind).toBe('damaged')
+    expect(dataOf(raw).profiles[0].look).toMatchObject({ head: null, color: 'color-gold' })
   })
 })

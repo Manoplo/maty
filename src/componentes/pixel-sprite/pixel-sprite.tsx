@@ -5,17 +5,20 @@ export function PixelSprite({
   rows,
   palette,
   className,
+  viewBox = `0 0 ${rows[0].length} ${rows.length}`,
   children,
 }: {
   rows: string[]
   palette: Record<string, string>
   className?: string
+  /** Para dejar sitio a lo que sobresale del dibujo. */
+  viewBox?: string
   children?: ReactNode
 }) {
   return (
     <svg
       className={className}
-      viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+      viewBox={viewBox}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >

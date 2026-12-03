@@ -1,0 +1,5 @@
+.achievements .sections { display: flex; flex-wrap: wrap; gap: 1rem; padding: 4px; margin: 1.5rem 0 2rem; }
+.achievements .sections button { min-height: 3.2rem; padding: 0 1.2rem; font: 1.6rem/1 var(--display); background: var(--paper); box-shadow: var(--frame); }
+.achievements .sections button[aria-pressed='true'] { background: var(--sun); }
+.achievements h2 { font: 2rem/1.1 var(--display); margin: 2rem 0 1rem; }
+.achievements .cards { list-style: none; padding: 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.4rem; }

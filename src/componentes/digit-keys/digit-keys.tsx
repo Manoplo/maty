@@ -30,8 +30,8 @@ export function DigitKeys({
       const keys = ref.current
       // Mientras se vuelve a ver una explicación, el teclado está oculto.
       if (!keys || keys.closest('[hidden]') || e.ctrlKey || e.metaKey || e.altKey) return
-      // Los selectores conservan sus propias teclas.
-      if (e.target instanceof HTMLInputElement) return
+      // Los selectores conservan sus propias teclas, y los diálogos abiertos encima, también.
+      if (e.target instanceof HTMLInputElement || (e.target as Element).closest?.('dialog')) return
       if (/^\d$/.test(e.key)) onDigit(e.key)
       else if (e.key === 'Backspace') onErase()
       else if (onMove && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {

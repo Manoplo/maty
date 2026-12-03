@@ -1,0 +1,3 @@
+/* Contorno para que la inicial se lea sobre fondos claros. */
+.avatar.scene { text-shadow: 2px 2px 0 var(--ink), -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink); }
+.avatar .maty { width: 100%; height: 100%; }

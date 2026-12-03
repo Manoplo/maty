@@ -1,0 +1,15 @@
+.reward-card { display: grid; }
+.reward-card.locked, .reward-card button { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem; text-align: left; }
+.reward-card.locked { border: 4px dashed var(--ink); background: rgb(255 253 244 / 0.6); }
+.reward-card button { background: var(--paper); box-shadow: var(--frame); transition: transform 0.2s var(--ease); }
+.reward-card button:active { transform: translateY(4px); }
+.reward-card button[aria-pressed='true'] { background: var(--sun); }
+.reward-card .sample { position: relative; display: grid; }
+.reward-card.locked .reward-preview { filter: grayscale(1); opacity: 0.35; }
+.reward-card .sample > svg { position: absolute; inset: 0; margin: auto; width: 2.6rem; }
+.reward-card .blank { width: 5.5rem; height: 5.5rem; }
+.reward-card .text { display: grid; gap: 0.2rem; line-height: 1.25; }
+.reward-card small { font-size: 0.95rem; color: var(--ink-soft); }
+.reward-card button[aria-pressed='true'] small { color: var(--ink); }
+.reward-card em { font-style: normal; font-weight: 700; font-size: 0.95rem; color: var(--accent); }
+.reward-card button[aria-pressed='true'] em { color: var(--ink); }

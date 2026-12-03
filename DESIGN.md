@@ -89,6 +89,10 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Tabla pitagórica:** resultado a medias con borde discontinuo, dominado en `water` y negrita; el elegido en `sun` con borde, y su fila y columna en amarillo suave.
 - **Repartos:** platos con borde `ink` y objetos cuadrados en `water`; lo que sobra va aparte, en `accent` con borde discontinuo y la palabra "Sobran".
 - **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
+- **Copa:** botón de la cabecera junto al perfil; actual en `paper` con marco.
+- **Logro:** conseguido en `paper` con marco y su recompensa a color; pendiente con borde discontinuo y la muestra en gris. Una recompensa pendiente lleva candado; una puesta va en `sun`.
+- **Celebración:** diálogo a pantalla completa, ficha en `paper` con anillo `sun`, confeti cuadrado con los tintes de cromo y la recompensa que cae girando. Se cierra a mano; sin confeti con movimiento reducido.
+- **Aspecto de Maty:** colores que sustituyen la paleta y complementos como matrices sobre el sprite (`src/data/rewards.ts`); un sombrero hace el dibujo más alto, no lo tapa.
 - **Maty:** SVG generado desde una matriz de 24 × 19 (`PixelSprite`). Estados `idle` (parpadea) y `happy`.
 
 ## Movimiento

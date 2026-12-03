@@ -29,6 +29,9 @@ const THIRD: Module[] = [
   { id: 'c3-graficos-azar', title: 'Gráficos y azar' },
 ]
 
+/** Módulos con lección hecha. Los de los demás cursos son de ejemplo. */
+export const LESSON_IDS: ReadonlySet<string> = new Set(THIRD.map((m) => m.id))
+
 // El resto de cursos siguen con módulos de ejemplo.
 export const MODULES: Record<Course, Module[]> = {
   1: make(1, ['Contar hasta 20', 'Los números hasta el 99', 'Sumar sin llevar', 'Restar con dibujos', 'Más que, menos que', 'Figuras planas', 'Las horas en punto']),

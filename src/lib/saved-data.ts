@@ -1,4 +1,6 @@
+import { ACHIEVEMENTS, isEarned } from '../data/achievements.ts'
 import { COURSES, type Course } from '../data/curriculum.ts'
+import { DEFAULT_LOOK, findReward, SLOTS, toggleLook, type Look } from '../data/rewards.ts'
 import { SWATCHES } from '../data/swatches.ts'
 import { FACT_KEYS, factKey, MASTERY, type Facts } from '../data/times-table.ts'
 import {
@@ -12,7 +14,7 @@ import {
 import { isPassed, isSession, score, SERIES, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 6
+export const VERSION = 7
 
 export type Gender = 'girl' | 'boy'
 
@@ -35,6 +37,12 @@ export interface OperationProgress {
 
 export type Arithmetic = Partial<Record<Operation, OperationProgress>>
 
+export interface Unlocked {
+  unlockedAt: string
+  /** Ya se ha celebrado y la niña o el niño lo ha cerrado. */
+  seen: boolean
+}
+
 export interface ProfileDetails {
   name: string
   gender: Gender
@@ -56,6 +64,10 @@ export interface Profile {
   arithmetic: Arithmetic
   /** Aciertos en la tabla pitagórica. */
   facts: Facts
+  /** Logros conseguidos, por id. */
+  achievements: Record<string, Unlocked>
+  /** Recompensas puestas. */
+  look: Look
 }
 
 export type CompleteProfile = Profile & ProfileDetails
@@ -131,6 +143,34 @@ function readFacts(value: unknown) {
   return { facts, lossy }
 }
 
+function readAchievements(value: unknown) {
+  const achievements: Record<string, Unlocked> = {}
+  if (value === undefined) return { achievements, lossy: false }
+  if (!isObject(value)) return { achievements, lossy: true }
+  let lossy = false
+  for (const [id, item] of Object.entries(value)) {
+    if (isObject(item) && isText(item.unlockedAt) && typeof item.seen === 'boolean') {
+      achievements[id] = { ...item, unlockedAt: item.unlockedAt, seen: item.seen }
+    } else lossy = true
+  }
+  return { achievements, lossy }
+}
+
+function readLook(value: unknown) {
+  const look: Look = { ...DEFAULT_LOOK }
+  if (value === undefined) return { look, lossy: false }
+  if (!isObject(value)) return { look, lossy: true }
+  let lossy = false
+  look.photo = value.photo === true
+  for (const slot of SLOTS) {
+    const id = value[slot]
+    if (id === null || id === undefined) continue
+    if (typeof id === 'string' && findReward(id)?.kind === slot) look[slot] = id
+    else lossy = true
+  }
+  return { look, lossy }
+}
+
 function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
   const profiles: Profile[] = []
   if (!Array.isArray(value)) return { profiles, lossy: true }
@@ -143,7 +183,9 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
     const read = readModules(modulesOf(item))
     const practice = readArithmetic(item.arithmetic)
     const table = readFacts(item.facts)
-    lossy ||= read.lossy || practice.lossy || table.lossy
+    const earned = readAchievements(item.achievements)
+    const worn = readLook(item.look)
+    lossy ||= read.lossy || practice.lossy || table.lossy || earned.lossy || worn.lossy
     profiles.push({
       // Se conservan los campos desconocidos para no borrar nada al guardar.
       ...item,
@@ -157,6 +199,8 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       subtraction: SUBTRACTION_METHODS.find((m) => m === item.subtraction) ?? SUBTRACTION_METHODS[0],
       arithmetic: practice.arithmetic,
       facts: table.facts,
+      achievements: earned.achievements,
+      look: worn.look,
     })
   }
   return { profiles, lossy }
@@ -184,7 +228,7 @@ export function readSaved(raw: string): ReadResult {
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
   // De la 2 en adelante cada versión solo añade campos con valor por defecto.
-  if (![2, 3, 4, 5, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
+  if (![2, 3, 4, 5, 6, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
   return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
@@ -208,6 +252,8 @@ export function saveProfile(data: Saved, id: string, details: ProfileDetails): S
           subtraction: SUBTRACTION_METHODS[0],
           arithmetic: {},
           facts: {},
+          achievements: {},
+          look: DEFAULT_LOOK,
         },
       ]
   return { ...data, profiles }
@@ -289,6 +335,40 @@ export function recordFact(data: Saved, profileId: string, a: number, b: number,
     ...p,
     facts: { ...p.facts, [key]: Math.min(MASTERY, (p.facts[key] ?? 0) + 1) },
   }))
+}
+
+/** Anota, sin celebrar todavía, los logros que el perfil ya se ha ganado. */
+export function unlockAchievements(data: Saved, profileId: string, date: string): Saved {
+  const profile = data.profiles.find((p) => p.id === profileId)
+  if (!profile) return data
+  const earned = ACHIEVEMENTS.filter((a) => !profile.achievements[a.id] && isEarned(profile, a))
+  if (earned.length === 0) return data
+  const added = Object.fromEntries(earned.map((a) => [a.id, { unlockedAt: date, seen: false }]))
+  return updateProfile(data, profileId, (p) => ({ ...p, achievements: { ...p.achievements, ...added } }))
+}
+
+/** Los logros que faltan por celebrar, en el orden del catálogo. */
+export const unseenAchievements = (profile: Profile) =>
+  ACHIEVEMENTS.filter((a) => profile.achievements[a.id]?.seen === false)
+
+export function markSeen(data: Saved, profileId: string, ids: string[]): Saved {
+  return updateProfile(data, profileId, (p) => {
+    const achievements = { ...p.achievements }
+    for (const id of ids) if (achievements[id]) achievements[id] = { ...achievements[id], seen: true }
+    return { ...p, achievements }
+  })
+}
+
+export const hasReward = (profile: Profile, rewardId: string) =>
+  ACHIEVEMENTS.some((a) => a.reward === rewardId && profile.achievements[a.id])
+
+/** Pone o quita una recompensa conseguida. */
+export function wearReward(data: Saved, profileId: string, rewardId: string): Saved {
+  const reward = findReward(rewardId)
+  if (!reward) return data
+  return updateProfile(data, profileId, (p) =>
+    hasReward(p, rewardId) ? { ...p, look: toggleLook(p.look, reward) } : p,
+  )
 }
 
 export const completedIds = (profile: Profile) =>

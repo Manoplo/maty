@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Avatar } from '../../componentes/avatar/avatar'
 import { Plus } from '../../componentes/icons/plus'
 import { Maty } from '../../componentes/maty/maty'
 import { isComplete, type Profile, type ProfileDetails } from '../../lib/saved-data'
@@ -29,9 +30,7 @@ export function Who({
             {profiles.map((p) => (
               <li key={p.id}>
                 <button type="button" onClick={() => (isComplete(p) ? onChoose(p.id) : setEditing(p))}>
-                  <i className="avatar lg" style={{ background: p.color }}>
-                    {p.name[0]}
-                  </i>
+                  <Avatar name={p.name} color={p.color} look={p.look} large />
                   {p.name}
                 </button>
               </li>

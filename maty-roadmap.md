@@ -71,9 +71,10 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
+| Logros y recompensas | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14, de cuentas, de la tabla y logros |
 
 ### Deuda conocida
 
@@ -93,7 +94,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
     ├── Cuentas → Suma · Resta · Multiplicación · División
     ├── Tabla → práctica de cada tabla
     ├── Reto del día (más adelante)
-    ├── Logros
+    ├── Logros (copa de la cabecera) → Logros · Recompensas
     └── Zona de mayores (exportar, importar, ajustes)
 ```
 
@@ -460,21 +461,23 @@ Tabla del 1 al 10, táctil, en la pestaña **Tabla**. Al tocar una casilla se ve
 
 ## 7. Logros
 
-Es lo siguiente que se va a construir: una primera versión del sistema de logros y recompensas. La tabla es la propuesta de partida.
+Se entra desde la **copa** de la cabecera, junto al perfil. Dos pestañas: **Logros** (a color los conseguidos, sin color los pendientes y cuánto falta) y **Recompensas** (con candado y su logro las que faltan).
 
-| Categoría | Ejemplo | Niveles propuestos |
+| Grupo | Logros | Recompensas |
 | --- | --- | --- |
-| Por operación (×4) | Reina / Rey de la multiplicación | 10 · 50 · 100 · 500 · 1000 |
-| Tablas | Dominas la tabla del 7 | Una por tabla |
-| Curso | Álbum de 3.º completo | Uno por curso |
-| Constancia | Días practicados en total | 3 · 10 · 30 · 100 |
-| Superación | Acertaste algo que antes fallabas | 1 · 10 · 50 |
+| Módulos | 1 módulo · 5 módulos · un curso entero | Maty como foto de perfil · Maty amarillo · gafas de sol |
+| Tabla pitagórica | 1 tabla · 5 tablas · la tabla entera | Gafas redondas · Maty chocolate · corona |
+| Cada operación de Cuentas (×4) | 1 · 5 · 10 · 20 · 50 · 100 · 500 (secreto) aciertos | Fondo · adorno de cuello · color · adorno · fondo · adorno · color especial |
 
-- Cuentan las respuestas correctas, aunque sea al segundo intento.
-- El texto usa reina o rey según el perfil.
-- La constancia suma días y nunca se reinicia.
-- Los logros bloqueados muestran cuánto falta.
-- Las definiciones viven en un JSON.
+- Solo cuentan los módulos con lección; los 5 se pueden sumar entre cursos. Los módulos de ejemplo no dan logros.
+- Cuenta cada cuenta acertada, aunque sea al segundo intento.
+- Cada logro entrega una recompensa distinta. El texto usa reina o rey según el perfil.
+- Cada perfil tiene **un Maty**: el color y los complementos elegidos (gafas, cabeza y cuello) se ven en toda la app y en su foto. Los fondos solo en la foto.
+- Un logro nuevo aparece en mitad de la pantalla, con confeti y sonido, hasta que se cierra. Desde ahí se puede poner la recompensa. Durante un módulo espera a la vuelta al álbum.
+- Lo practicado antes de existir los logros cuenta: se entregan al entrar y, si son más de tres, se celebran juntos.
+- Las definiciones están en `src/data/achievements.ts` y `src/data/rewards.ts`.
+
+Quedan para otra iteración: constancia (días practicados en total, sin reiniciarse) y superación (acertar algo que antes fallabas).
 
 ---
 
@@ -509,11 +512,11 @@ La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros 
 - Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
 - Datos de una versión posterior: no se tocan y se pide actualizar.
 
-Versión 6:
+Versión 7:
 
 ```json
 {
-  "version": 6,
+  "version": 7,
   "profiles": [
     {
       "id": "…",
@@ -527,6 +530,8 @@ Versión 6:
         "sum": { "attempted": 14, "correct": 12, "session": { "level": 3, "seed": 1, "results": [true] } }
       },
       "facts": { "3x7": 2, "6x8": 1 },
+      "achievements": { "sum-1": { "unlockedAt": "…", "seen": true } },
+      "look": { "photo": true, "color": "color-yellow", "face": null, "head": null, "neck": null, "background": null },
       "modules": {
         "c3-numeros": {
           "completed": true,
@@ -540,7 +545,7 @@ Versión 6:
 }
 ```
 
-Cada función añadirá sus campos cuando se construya, subiendo la versión: logros y días practicados.
+Cada función añadirá sus campos cuando se construya, subiendo la versión: por ejemplo, los días practicados.
 
 **Riesgos:** cada dispositivo guarda su progreso, borrar datos del navegador lo elimina y Safari puede borrarlo en webs no instaladas y poco visitadas. La PWA lo mitiga; exportar e importar lo resuelve.
 
@@ -582,6 +587,10 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | D-30 | 2026-12-01 | Un resultado de la tabla se domina con dos aciertos y es el mismo en los dos órdenes |
 | D-31 | 2026-12-01 | Los logros se harán al completar todo 3.º y antes de empezar otros cursos |
 | D-32 | 2026-12-03 | Con 3.º completo, lo siguiente es la primera versión de logros y recompensas, y después los módulos de 1.º |
+| D-33 | 2026-12-03 | Logros de módulos: solo cuentan los que tienen lección, sumando entre cursos |
+| D-34 | 2026-12-03 | Logros de la tabla: 1 tabla, 5 tablas y la tabla entera |
+| D-35 | 2026-12-03 | Logros de Cuentas por aciertos: 1, 5, 10, 20, 50, 100 y 500 (secreto) |
+| D-36 | 2026-12-03 | Un Maty por perfil: es su foto y el que acompaña en toda la app |
 
 ---
 
@@ -631,7 +640,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [x] Módulos 10 y 11: Capacidad y peso, El reloj y el dinero (falta revisión del autor)
 - [x] Módulo 13: Mitades y fracciones (revisado)
 - [x] Módulo 14: Gráficos y azar (revisado)
-- [ ] **Siguiente:** sistema de logros y recompensas, primera versión (D-31, D-32)
+- [x] Sistema de logros y recompensas, primera versión (D-31 a D-36; falta revisión del autor)
 
 ### F7 — 1.º
 - [ ] Definir temas y producir módulos, después de la primera versión de logros (D-32)
@@ -699,3 +708,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-03 | Módulos 12 y 13 de 3.º: cuerpos geométricos, mitades y fracciones |
 | 2026-12-03 | Módulo 14 de 3.º: gráficos y azar; el curso queda con todos sus módulos. La cuenta de la fracción de una cantidad se explica en el 13 |
 | 2026-12-03 | Módulo 14 revisado. Siguiente: logros y recompensas, y después 1.º |
+| 2026-12-03 | Logros y recompensas, primera versión |
