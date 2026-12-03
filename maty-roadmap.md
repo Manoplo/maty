@@ -64,15 +64,16 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 9: Medir longitudes | Primera versión | Falta revisión del autor |
 | Módulo 10: Capacidad y peso | Primera versión | Falta revisión del autor |
 | Módulo 11: El reloj y el dinero | Primera versión | Falta revisión del autor |
-| Módulo 12: Cuerpos geométricos | Primera versión | Falta revisión del autor |
-| Módulo 13: Mitades y fracciones | Primera versión | Falta revisión del autor |
+| Módulo 12: Cuerpos geométricos | Revisada | |
+| Módulo 13: Mitades y fracciones | Revisada | |
+| Módulo 14: Gráficos y azar | Revisada | |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
-| Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
+| Módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 13, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -354,10 +355,26 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 | 4 | Cuatro cuartos son la pizza entera |
 | 5 | Un medio es mayor que un cuarto |
 | 6 | Un tercio y dos tercios de 12, repartiendo en platos |
+| 7 | La cuenta de cabeza: 2/3 de 9 es 9 : 3 = 3 y 3 × 2 = 6 |
 
 - **Prueba:** leer tres cuartos en la pizza y hallar un tercio de 12.
 - **Practica:** leer una pizza, pintarla tocando los trozos, decir lo que falta, una fracción en palabras, dos comparaciones, tres fracciones de una cantidad y un problema.
 - Solo medios, tercios, cuartos y quintos. Al agotar los intentos, las cantidades muestran el reparto.
+
+### Módulo 14: Gráficos y azar
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Una encuesta de frutas en una tabla |
+| 2 | La misma idea en un pictograma, donde cada dibujo vale 2 |
+| 3 | Las barras crecen |
+| 4 | Cuántos votos más: leer dos barras y restar |
+| 5 | Tres bolsas: seguro, posible e imposible |
+| 6 | Más probable: 5 bolas rojas y 2 azules |
+
+- **Prueba:** leer una barra y reconocer un suceso seguro.
+- **Practica:** leer una tabla, un pictograma (cada dibujo vale 2, 5 o 10) y una barra, cuál tiene más o menos, cuántos más, un total, dos bolsas, el color más probable y una frase cotidiana.
+- Las barras llegan hasta 10, con una raya por voto. Las bolas llevan la inicial del color además del color.
 
 ---
 
@@ -399,7 +416,7 @@ Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir 
 
 ### 1.º
 
-Se definirá al cerrar los primeros módulos de 3.º. Lo que hay en el código es de ejemplo.
+Sus módulos empiezan después de la primera versión de logros (D-32). Los temas están por definir; lo que hay en el código es de ejemplo.
 
 ---
 
@@ -442,6 +459,8 @@ Tabla del 1 al 10, táctil, en la pestaña **Tabla**. Al tocar una casilla se ve
 ---
 
 ## 7. Logros
+
+Es lo siguiente que se va a construir: una primera versión del sistema de logros y recompensas. La tabla es la propuesta de partida.
 
 | Categoría | Ejemplo | Niveles propuestos |
 | --- | --- | --- |
@@ -562,6 +581,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | D-29 | 2026-11-30 | La división se escribe en caja, sin pedir las restas |
 | D-30 | 2026-12-01 | Un resultado de la tabla se domina con dos aciertos y es el mismo en los dos órdenes |
 | D-31 | 2026-12-01 | Los logros se harán al completar todo 3.º y antes de empezar otros cursos |
+| D-32 | 2026-12-03 | Con 3.º completo, lo siguiente es la primera versión de logros y recompensas, y después los módulos de 1.º |
 
 ---
 
@@ -606,15 +626,15 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 
 ### F6 — Resto de 3.º
 - [x] Módulo 8: Figuras planas (falta revisión del autor)
-- [x] Módulo 12: Cuerpos geométricos (falta revisión del autor)
+- [x] Módulo 12: Cuerpos geométricos (revisado)
 - [x] Módulo 9: Medir longitudes (falta revisión del autor)
 - [x] Módulos 10 y 11: Capacidad y peso, El reloj y el dinero (falta revisión del autor)
-- [x] Módulo 13: Mitades y fracciones (falta revisión del autor)
-- [ ] Módulo 14: Gráficos y azar
-- [ ] Logros, con 3.º completo (D-31)
+- [x] Módulo 13: Mitades y fracciones (revisado)
+- [x] Módulo 14: Gráficos y azar (revisado)
+- [ ] **Siguiente:** sistema de logros y recompensas, primera versión (D-31, D-32)
 
 ### F7 — 1.º
-- [ ] Definir temas y producir módulos (antes, si el calendario escolar lo pide)
+- [ ] Definir temas y producir módulos, después de la primera versión de logros (D-32)
 
 **MVP:** F1 a F5. Los logros pasan al final de F6.
 
@@ -677,3 +697,5 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-02 | Módulos 8 y 9 de 3.º: figuras planas y medir longitudes |
 | 2026-12-02 | Módulos 10 y 11 de 3.º: capacidad y peso, el reloj y el dinero |
 | 2026-12-03 | Módulos 12 y 13 de 3.º: cuerpos geométricos, mitades y fracciones |
+| 2026-12-03 | Módulo 14 de 3.º: gráficos y azar; el curso queda con todos sus módulos. La cuenta de la fracción de una cantidad se explica en el 13 |
+| 2026-12-03 | Módulo 14 revisado. Siguiente: logros y recompensas, y después 1.º |

@@ -11,6 +11,7 @@ import { FractionsExercise } from './fractions-exercise/fractions-exercise'
 import { CompareScene } from './scenes/compare-scene/compare-scene'
 import { HalvesScene } from './scenes/halves-scene/halves-scene'
 import { NamesScene } from './scenes/names-scene/names-scene'
+import { OperationScene } from './scenes/operation-scene/operation-scene'
 import { QuantityScene } from './scenes/quantity-scene/quantity-scene'
 import { TermsScene } from './scenes/terms-scene/terms-scene'
 import { WholeScene } from './scenes/whole-scene/whole-scene'
@@ -24,6 +25,7 @@ export const fractionsModule = defineModule({
     { say: FRACTIONS_SAY.whole, Scene: WholeScene },
     { say: FRACTIONS_SAY.compare, Scene: CompareScene },
     { say: FRACTIONS_SAY.quantity, Scene: QuantityScene },
+    { say: FRACTIONS_SAY.operation, Scene: OperationScene },
   ],
   guided: FRACTIONS_GUIDED,
   series: fractionsSeries,
