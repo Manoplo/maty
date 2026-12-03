@@ -12,16 +12,20 @@
   font: 1.6rem/1 var(--display); background: var(--water-deep);
   transition: background 0.2s, transform 0.2s var(--ease);
 }
-.tabs button:hover { background: #072c4c; }
+.tabs button:hover { background: var(--water-hover); }
 .tabs button:active { transform: scale(0.95); }
 .tabs button[aria-current] { background: var(--sun); color: var(--ink); box-shadow: var(--frame); }
 .bar :focus-visible { outline-color: #fff; }
-.trophy { margin-left: auto; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; background: var(--water-deep); transition: background 0.2s, transform 0.2s var(--ease); }
-.trophy svg { width: 2.2rem; }
-.trophy:hover { background: #072c4c; }
-.trophy:active { transform: scale(0.95); }
-.trophy[aria-current] { background: var(--paper); box-shadow: var(--frame); }
-.me { margin-left: -1rem; display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0.2rem 0.4rem 0.2rem 1rem; text-align: right; }
+.tool { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; background: var(--water-deep); transition: background 0.2s, transform 0.2s var(--ease); }
+.tool.first { margin-left: auto; }
+.tool + .tool, .tool + .me { margin-left: -1rem; }
+.tool svg { width: 2.2rem; }
+.tool:hover { background: var(--water-hover); }
+.tool:active { transform: scale(0.95); }
+.tool[aria-current] { background: var(--sun); box-shadow: var(--frame); }
+.tool[aria-current] svg path[fill='#fffdf4'] { fill: var(--ink); }
+.tool.first[aria-current] { background: var(--paper); }
+.me { display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0.2rem 0.4rem 0.2rem 1rem; text-align: right; }
 .me:hover { background: rgb(255 255 255 / 0.18); }
 .me span { display: grid; line-height: 1.15; }
-.me small { font-size: 0.95rem; color: #dff3ff; }
+.me small { font-size: 0.95rem; color: var(--water-soft); }

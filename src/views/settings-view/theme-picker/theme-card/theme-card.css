@@ -1,0 +1,9 @@
+.theme-card button { display: grid; gap: 0.7rem; width: 100%; padding: 0.6rem; font-weight: 700; background: var(--paper); box-shadow: var(--frame); transition: transform 0.2s var(--ease); }
+.theme-card button:enabled:active { transform: translateY(4px); }
+.theme-card button[aria-pressed='true'] { background: var(--sun); outline: 4px solid var(--ink); outline-offset: 7px; }
+.theme-card button:disabled { cursor: default; }
+.theme-card .mini { display: grid; grid-template: 1.2rem 1fr / 1fr 1fr; gap: 0.5rem; height: 6rem; overflow: hidden; }
+.theme-card .mini i { grid-column: 1 / -1; }
+.theme-card .mini b { margin: 0 0 0.7rem; width: 2.4rem; justify-self: center; box-shadow: 0 0 0 3px #fff; }
+.theme-card .secret { display: grid; grid-template: none; place-items: center; border: 4px dashed var(--ink); }
+.theme-card .secret svg { width: 2.6rem; }

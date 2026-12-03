@@ -4,8 +4,8 @@
 .folding-cube i { position: absolute; display: block; left: -3px; top: -3px; }
 .folding-cube .north { top: auto; bottom: 100%; background: var(--page); transform-origin: bottom; transform: rotateX(-90deg); }
 .folding-cube .south { top: 100%; background: var(--page); transform-origin: top; transform: rotateX(90deg); }
-.folding-cube .west { left: auto; right: 100%; background: #e4f6f7; transform-origin: right; transform: rotateY(90deg); }
-.folding-cube .east { left: 100%; background: #e4f6f7; transform-origin: left; transform: rotateY(-90deg); }
+.folding-cube .west { left: auto; right: 100%; background: var(--page-soft); transform-origin: right; transform: rotateY(90deg); }
+.folding-cube .east { left: 100%; background: var(--page-soft); transform-origin: left; transform: rotateY(-90deg); }
 .folding-cube .lid { top: auto; bottom: 100%; background: var(--sun); transform-origin: bottom; transform: rotateX(-90deg); }
 @media (prefers-reduced-motion: no-preference) {
   .folding-cube .floor > i { animation: cube-fold 1.8s var(--ease) var(--at, 0s) both; }

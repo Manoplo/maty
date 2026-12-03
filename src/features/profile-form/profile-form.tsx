@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ChoiceGroup } from '../../../componentes/choice-group/choice-group'
-import { COURSES } from '../../../data/curriculum'
-import { SWATCH_NAMES, SWATCHES } from '../../../data/swatches'
-import { ordinal } from '../../../lib/ordinal'
-import { cleanName, isNameTaken } from '../../../lib/profile-name'
-import type { Gender, Profile, ProfileDetails } from '../../../lib/saved-data'
+import { ChoiceGroup } from '../../componentes/choice-group/choice-group'
+import { COURSES } from '../../data/curriculum'
+import { SWATCH_NAMES, SWATCHES } from '../../data/swatches'
+import { ordinal } from '../../lib/ordinal'
+import { cleanName, isNameTaken } from '../../lib/profile-name'
+import type { Gender, Profile, ProfileDetails } from '../../lib/saved-data'
 import './profile-form.css'
 
 const GENDERS: { value: Gender; label: string }[] = [
@@ -15,12 +15,17 @@ const GENDERS: { value: Gender; label: string }[] = [
 export function ProfileForm({
   profile,
   profiles,
+  title,
+  submitLabel,
   onSubmit,
   onBack,
 }: {
-  /** Perfil que falta por completar; sin él se crea uno nuevo. */
+  /** Perfil que se completa o se edita; sin él se crea uno nuevo. */
   profile?: Profile
   profiles: Profile[]
+  /** Encabezado propio, si la pantalla no tiene ya uno. */
+  title?: string
+  submitLabel: string
   onSubmit: (details: ProfileDetails) => void
   onBack?: () => void
 }) {
@@ -41,7 +46,7 @@ export function ProfileForm({
         if (ready) onSubmit({ name: clean, gender, course, color })
       }}
     >
-      <h1>{profile ? `¡Hola, ${profile.name}! Termina tu perfil` : '¡Hola! ¿Cómo te llamas?'}</h1>
+      {title && <h1>{title}</h1>}
       <label className="sr" htmlFor="profile-name">
         Tu nombre
       </label>
@@ -58,7 +63,7 @@ export function ProfileForm({
       />
       {taken && (
         <p id="profile-name-error" className="error" role="alert">
-          Ese nombre ya está. Vuelve y tócalo, o añade una letra.
+          Ese nombre ya está. Prueba con otro o añade una letra.
         </p>
       )}
       <ChoiceGroup legend="¿Eres chica o chico?" name="gender" options={GENDERS} value={gender} onChange={setGender} />
@@ -79,7 +84,7 @@ export function ProfileForm({
       </fieldset>
       <div className="actions">
         <button type="submit" className="primary" disabled={!ready}>
-          Empezar
+          {submitLabel}
         </button>
         {onBack && (
           <button type="button" className="ghost" onClick={onBack}>

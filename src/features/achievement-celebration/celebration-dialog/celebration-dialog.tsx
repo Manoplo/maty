@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { RewardPreview } from '../../../componentes/reward-preview/reward-preview'
 import type { Achievement } from '../../../data/achievements'
 import { findReward } from '../../../data/rewards'
+import { themeOf } from '../../../data/themes'
 import type { Gender } from '../../../lib/saved-data'
 import { playSound } from '../../../lib/sound'
 import { Confetti } from './confetti/confetti'
@@ -13,7 +14,7 @@ export function CelebrationDialog({
   gender,
   sound,
   onDismiss,
-  onWear,
+  onAdopt,
 }: {
   achievements: Achievement[]
   /** Logros que se verán después. */
@@ -21,7 +22,7 @@ export function CelebrationDialog({
   gender: Gender
   sound: boolean
   onDismiss: () => void
-  onWear: () => void
+  onAdopt: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -37,6 +38,7 @@ export function CelebrationDialog({
 
   const single = achievements.length === 1 ? achievements[0] : null
   const reward = single && findReward(single.reward)
+  const theme = single && themeOf(single.id)
 
   return (
     <dialog ref={ref} className="celebration" aria-labelledby="celebration-title" onClose={onDismiss}>
@@ -54,6 +56,12 @@ export function CelebrationDialog({
             <p>{single.description}</p>
             <p className="gift">
               Has ganado: <b>{reward.name}</b>
+              {theme && (
+                <>
+                  {' '}
+                  y el tema <b>{theme.name}</b>
+                </>
+              )}
             </p>
           </>
         ) : (
@@ -64,7 +72,10 @@ export function CelebrationDialog({
                 <li key={a.id}>
                   {gift && <RewardPreview reward={gift} />}
                   <b>{a.title[gender]}</b>
-                  <small>{gift?.name}</small>
+                  <small>
+                    {gift?.name}
+                    {themeOf(a.id) && ` y tema ${themeOf(a.id)?.name}`}
+                  </small>
                 </li>
               )
             })}
@@ -75,7 +86,7 @@ export function CelebrationDialog({
             {waiting > 0 ? 'Ver el siguiente' : '¡Genial!'}
           </button>
           {single && (
-            <button type="button" className="ghost" onClick={onWear}>
+            <button type="button" className="ghost" onClick={onAdopt}>
               Ponérmelo
             </button>
           )}

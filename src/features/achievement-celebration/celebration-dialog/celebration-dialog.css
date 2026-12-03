@@ -4,7 +4,7 @@
   background: transparent; color: var(--ink); overflow: auto;
 }
 .celebration[open] { display: grid; }
-.celebration::backdrop { background: rgb(11 61 102 / 0.82); }
+.celebration::backdrop { background: color-mix(in srgb, var(--water-deep, #0b3d66) 82%, transparent); }
 .celebration .card {
   position: relative; margin: auto; width: min(100%, 34rem); padding: 2rem 1.5rem; text-align: center;
   background: var(--paper); box-shadow: var(--frame), 0 0 0 10px var(--sun);

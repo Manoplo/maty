@@ -1,7 +1,8 @@
 import { ACHIEVEMENTS, isEarned } from '../data/achievements.ts'
 import { COURSES, type Course } from '../data/curriculum.ts'
-import { DEFAULT_LOOK, findReward, SLOTS, toggleLook, type Look } from '../data/rewards.ts'
+import { DEFAULT_LOOK, findReward, isEquipped, SLOTS, toggleLook, type Look } from '../data/rewards.ts'
 import { SWATCHES } from '../data/swatches.ts'
+import { DEFAULT_THEME, findTheme, isThemeUnlocked, themeOf } from '../data/themes.ts'
 import { FACT_KEYS, factKey, MASTERY, type Facts } from '../data/times-table.ts'
 import {
   isAccountSession,
@@ -14,7 +15,7 @@ import {
 import { isPassed, isSession, score, SERIES, type Session } from './module-session.ts'
 
 /** Súbela al cambiar la forma de los datos y añade la migración en `readSaved`. */
-export const VERSION = 7
+export const VERSION = 8
 
 export type Gender = 'girl' | 'boy'
 
@@ -68,16 +69,27 @@ export interface Profile {
   achievements: Record<string, Unlocked>
   /** Recompensas puestas. */
   look: Look
+  /** Id del tema de colores. */
+  theme: string
 }
 
 export type CompleteProfile = Profile & ProfileDetails
 
+/** Ajustes del dispositivo, comunes a todos los perfiles. */
+export interface Settings {
+  /** Sin animaciones, aunque el sistema las permita. */
+  calm: boolean
+}
+
 export interface Saved {
   version: typeof VERSION
   profiles: Profile[]
+  settings: Settings
 }
 
-export const EMPTY: Saved = { version: VERSION, profiles: [] }
+const DEFAULT_SETTINGS: Settings = { calm: false }
+
+export const EMPTY: Saved = { version: VERSION, profiles: [], settings: DEFAULT_SETTINGS }
 
 export type ReadResult =
   | { kind: 'ok'; data: Saved }
@@ -171,6 +183,13 @@ function readLook(value: unknown) {
   return { look, lossy }
 }
 
+function readSettings(value: unknown) {
+  if (value === undefined) return { settings: DEFAULT_SETTINGS, lossy: false }
+  if (!isObject(value)) return { settings: DEFAULT_SETTINGS, lossy: true }
+  const settings: Settings = { ...value, calm: value.calm === true }
+  return { settings, lossy: false }
+}
+
 function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
   const profiles: Profile[] = []
   if (!Array.isArray(value)) return { profiles, lossy: true }
@@ -201,6 +220,7 @@ function readProfiles(value: unknown, modulesOf: (profile: Json) => unknown) {
       facts: table.facts,
       achievements: earned.achievements,
       look: worn.look,
+      theme: findTheme(item.theme)?.id ?? DEFAULT_THEME.id,
     })
   }
   return { profiles, lossy }
@@ -214,7 +234,7 @@ function migrateV1(value: Json): ReadResult {
     if (!Array.isArray(ids)) return null
     return Object.fromEntries(ids.map((id) => [String(id), { completed: true, completedAt: null }]))
   })
-  return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
+  return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles, settings: DEFAULT_SETTINGS } }
 }
 
 export function readSaved(raw: string): ReadResult {
@@ -228,11 +248,15 @@ export function readSaved(raw: string): ReadResult {
   if (value.version === undefined) return migrateV1(value)
   if (typeof value.version === 'number' && value.version > VERSION) return { kind: 'newer' }
   // De la 2 en adelante cada versión solo añade campos con valor por defecto.
-  if (![2, 3, 4, 5, 6, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
+  if (![2, 3, 4, 5, 6, 7, VERSION].includes(value.version as number)) return { kind: 'damaged', data: EMPTY }
 
   const { profiles, lossy } = readProfiles(value.profiles, (profile) => profile.modules)
-  return { kind: lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles } }
+  const device = readSettings(value.settings)
+  return { kind: lossy || device.lossy ? 'damaged' : 'ok', data: { version: VERSION, profiles, settings: device.settings } }
 }
+
+/** Un perfil sin nada practicado. */
+const blankProgress = () => ({ modules: {}, arithmetic: {}, facts: {}, achievements: {}, look: DEFAULT_LOOK })
 
 export const isComplete = (profile: Profile): profile is CompleteProfile =>
   profile.gender !== null && profile.course !== null
@@ -247,13 +271,10 @@ export function saveProfile(data: Saved, id: string, details: ProfileDetails): S
         {
           id,
           ...details,
-          modules: {},
           sound: true,
           subtraction: SUBTRACTION_METHODS[0],
-          arithmetic: {},
-          facts: {},
-          achievements: {},
-          look: DEFAULT_LOOK,
+          theme: DEFAULT_THEME.id,
+          ...blankProgress(),
         },
       ]
   return { ...data, profiles }
@@ -297,6 +318,21 @@ const updateProfile = (data: Saved, profileId: string, change: (p: Profile) => P
   ...data,
   profiles: data.profiles.map((p) => (p.id === profileId ? change(p) : p)),
 })
+
+/** Empieza de cero conservando el perfil y sus preferencias. */
+export const resetProgress = (data: Saved, profileId: string) =>
+  updateProfile(data, profileId, (p) => {
+    // Un tema secreto se pierde con su logro.
+    const theme = findTheme(p.theme)?.achievement ? DEFAULT_THEME.id : p.theme
+    return { ...p, ...blankProgress(), theme }
+  })
+
+export const deleteProfile = (data: Saved, profileId: string): Saved => ({
+  ...data,
+  profiles: data.profiles.filter((p) => p.id !== profileId),
+})
+
+export const setCalm = (data: Saved, calm: boolean): Saved => ({ ...data, settings: { ...data.settings, calm } })
 
 export const setSound = (data: Saved, profileId: string, sound: boolean) =>
   updateProfile(data, profileId, (p) => ({ ...p, sound }))
@@ -369,6 +405,26 @@ export function wearReward(data: Saved, profileId: string, rewardId: string): Sa
   return updateProfile(data, profileId, (p) =>
     hasReward(p, rewardId) ? { ...p, look: toggleLook(p.look, reward) } : p,
   )
+}
+
+export function setTheme(data: Saved, profileId: string, themeId: string): Saved {
+  const theme = findTheme(themeId)
+  if (!theme) return data
+  return updateProfile(data, profileId, (p) =>
+    isThemeUnlocked(theme, p.achievements) ? { ...p, theme: theme.id } : p,
+  )
+}
+
+/** Cierra la celebración de un logro y estrena lo que trae: recompensa y, si lo hay, tema. */
+export function adoptAchievement(data: Saved, profileId: string, achievementId: string): Saved {
+  const achievement = ACHIEVEMENTS.find((a) => a.id === achievementId)
+  const reward = achievement && findReward(achievement.reward)
+  if (!reward) return data
+  const worn = updateProfile(markSeen(data, profileId, [achievementId]), profileId, (p) =>
+    hasReward(p, reward.id) && !isEquipped(p.look, reward) ? { ...p, look: toggleLook(p.look, reward) } : p,
+  )
+  const theme = themeOf(achievementId)
+  return theme ? setTheme(worn, profileId, theme.id) : worn
 }
 
 export const completedIds = (profile: Profile) =>

@@ -1,0 +1,4 @@
+.profiles-panel ul { list-style: none; padding: 4px; display: grid; gap: 1.2rem; margin-top: 1rem; }
+.profiles-panel li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.profiles-panel li > span { display: grid; flex: 1 1 10rem; line-height: 1.25; margin-left: 0.4rem; }
+.profiles-panel small { font-size: 0.95rem; color: var(--ink-soft); }

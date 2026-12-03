@@ -6,7 +6,7 @@
 .sticker b { font: 2.4rem/1 var(--display); }
 .sticker em { font-style: normal; font-weight: 700; font-size: 1.1rem; line-height: 1.2; text-wrap: balance; max-width: 13ch; }
 .sticker .motif { position: absolute; right: 0.8rem; top: 0.8rem; width: 4.5rem; }
-.c0 { --tint: #cf3322; } .c1 { --tint: #a96a00; } .c2 { --tint: #167f45; } .c3 { --tint: #5b3fd9; } .c4 { --tint: #0a6aa8; } .c5 { --tint: #c7307e; }
+.c0 { --tint: var(--tint-0); } .c1 { --tint: var(--tint-1); } .c2 { --tint: var(--tint-2); } .c3 { --tint: var(--tint-3); } .c4 { --tint: var(--tint-4); } .c5 { --tint: var(--tint-5); }
 .sticker.peel { animation: peel 0.7s var(--ease); }
 @keyframes peel {
   from { translate: 14px -26px; scale: 1.22; rotate: -9deg; opacity: 0.2; }

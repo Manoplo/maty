@@ -46,6 +46,8 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 
 ## Color
 
+Los colores que siguen son los de **Invierno**, el tema predeterminado. Cada perfil puede elegir otro (`src/data/themes.ts`): cambian `page`, el dibujo del fondo, la barra (`water`), `accent`, `sun` y los tintes de los cromos. `ink` y `paper` no cambian nunca, y todos los temas tienen fondo claro y contraste AA, comprobado en los tests.
+
 - **Page** `#c4ecef`: fondo, con burbujas blancas tenues.
 - **Paper** `#fffdf4`: superficies (hueco activo, bocadillo, diálogo, campos).
 - **Ink** `#12284a`: texto, marcos y foco. **Ink soft** `#2c466b`: texto secundario.
@@ -89,7 +91,8 @@ El píxel está en **el dibujo**: marcos, sprites, motivos y tipografía de tít
 - **Tabla pitagórica:** resultado a medias con borde discontinuo, dominado en `water` y negrita; el elegido en `sun` con borde, y su fila y columna en amarillo suave.
 - **Repartos:** platos con borde `ink` y objetos cuadrados en `water`; lo que sobra va aparte, en `accent` con borde discontinuo y la palabra "Sobran".
 - **Base diez:** millar violeta, centena roja, decena azul, unidad verde; el color nunca es la única pista.
-- **Copa:** botón de la cabecera junto al perfil; actual en `paper` con marco.
+- **Copa y engranaje:** botones de la cabecera junto al perfil; la copa actual va en `paper` y el engranaje en `sun`.
+- **Ficha de ajustes** (`.panel`): `paper` con marco, título pixel. Lo que no se puede deshacer pide confirmación en un diálogo, con el foco en «Cancelar».
 - **Logro:** conseguido en `paper` con marco y su recompensa a color; pendiente con borde discontinuo y la muestra en gris. Una recompensa pendiente lleva candado; una puesta va en `sun`.
 - **Celebración:** diálogo a pantalla completa, ficha en `paper` con anillo `sun`, confeti cuadrado con los tintes de cromo y la recompensa que cae girando. Se cierra a mano; sin confeti con movimiento reducido.
 - **Aspecto de Maty:** colores que sustituyen la paleta y complementos como matrices sobre el sprite (`src/data/rewards.ts`); un sombrero hace el dibujo más alto, no lo tapa.
