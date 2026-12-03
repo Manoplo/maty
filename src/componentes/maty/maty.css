@@ -1,10 +1,14 @@
 .maty { width: 8rem; height: auto; flex: none; }
 .maty-blink { opacity: 0; }
 
+/* En fotos y muestras Maty se queda quieto. */
+.maty.still, .maty.still .maty-blink { animation: none; }
+
 @keyframes maty-blink { 0%, 94% { opacity: 0; } 95%, 98% { opacity: 1; } }
 @keyframes maty-float { 50% { translate: 0 -6px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .maty { animation: maty-float 3.2s ease-in-out infinite; }
   .maty-blink { animation: maty-blink 4.5s step-end infinite; }
+  .maty.still, .maty.still .maty-blink { animation: none; }
 }

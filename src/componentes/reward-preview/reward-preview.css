@@ -1,0 +1,4 @@
+.reward-preview { display: grid; place-items: center; flex: none; width: 5.5rem; height: 5.5rem; }
+.reward-preview .maty { width: 100%; height: 100%; }
+.reward-preview .swatch, .reward-preview .photo { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; box-shadow: var(--frame); }
+.reward-preview .photo { background: var(--page); }

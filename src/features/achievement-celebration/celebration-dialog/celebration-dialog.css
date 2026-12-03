@@ -1,0 +1,29 @@
+/* Ocupa la pantalla entera para que el confeti caiga alrededor de la ficha. */
+.celebration {
+  width: 100%; height: 100%; max-width: none; max-height: none; padding: 1.5rem; border: 0;
+  background: transparent; color: var(--ink); overflow: auto;
+}
+.celebration[open] { display: grid; }
+.celebration::backdrop { background: rgb(11 61 102 / 0.82); }
+.celebration .card {
+  position: relative; margin: auto; width: min(100%, 34rem); padding: 2rem 1.5rem; text-align: center;
+  background: var(--paper); box-shadow: var(--frame), 0 0 0 10px var(--sun);
+}
+.celebration h2 { font: clamp(2.2rem, 7vw, 3rem)/1.05 var(--display); text-wrap: balance; }
+.celebration h2:focus { outline: none; }
+.celebration .prize { display: grid; justify-content: center; margin: 1.2rem 0; }
+.celebration .prize .reward-preview { width: 11rem; height: 11rem; }
+.celebration .prize .swatch, .celebration .prize .photo { width: 9rem; height: 9rem; }
+.celebration .name { font: 1.9rem/1.1 var(--display); color: var(--accent); margin-bottom: 0.4rem; }
+.celebration .gift { margin-top: 0.8rem; }
+.celebration ul { list-style: none; padding: 4px; margin-top: 1.2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1rem; max-height: 45dvh; overflow-y: auto; }
+.celebration li { display: grid; justify-items: center; align-content: start; gap: 0.2rem; line-height: 1.2; }
+.celebration small { font-size: 0.95rem; color: var(--ink-soft); }
+.celebration .actions { justify-content: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .celebration .card { animation: celebration-in 0.4s var(--ease); }
+  .celebration .prize { animation: celebration-prize 0.7s 0.2s var(--ease) backwards; }
+}
+@keyframes celebration-in { from { opacity: 0; scale: 0.8; } }
+@keyframes celebration-prize { from { opacity: 0; scale: 1.8; rotate: -25deg; } }

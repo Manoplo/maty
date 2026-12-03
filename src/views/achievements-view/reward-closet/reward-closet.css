@@ -1,0 +1,4 @@
+.reward-closet .mirror { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2.5rem; padding: 1.5rem; margin: 4px; background: var(--paper); box-shadow: var(--frame); }
+.reward-closet figure { display: grid; justify-items: center; gap: 0.8rem; }
+.reward-closet figcaption { font-weight: 700; }
+.reward-closet .mirror p { flex: 1 1 14rem; align-self: center; }

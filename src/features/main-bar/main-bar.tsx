@@ -1,9 +1,11 @@
+import { Avatar } from '../../componentes/avatar/avatar'
+import { Trophy } from '../../componentes/icons/trophy'
 import { COURSES, type Course } from '../../data/curriculum'
 import { ordinal } from '../../lib/ordinal'
 import type { CompleteProfile } from '../../lib/saved-data'
 import './main-bar.css'
 
-export type Tab = Course | 'accounts' | 'table'
+export type Tab = Course | 'accounts' | 'table' | 'achievements'
 
 export function MainBar({
   profile,
@@ -37,6 +39,15 @@ export function MainBar({
       </nav>
       <button
         type="button"
+        className="trophy"
+        aria-current={tab === 'achievements' ? 'page' : undefined}
+        aria-label="Logros y recompensas"
+        onClick={() => onTab('achievements')}
+      >
+        <Trophy />
+      </button>
+      <button
+        type="button"
         className="me"
         onClick={onLeave}
         aria-label={`${profile.name}, ${total} cromos. Cambiar de perfil`}
@@ -47,9 +58,7 @@ export function MainBar({
             {total} {total === 1 ? 'cromo' : 'cromos'}
           </small>
         </span>
-        <i className="avatar" style={{ background: profile.color }}>
-          {profile.name[0]}
-        </i>
+        <Avatar name={profile.name} color={profile.color} look={profile.look} />
       </button>
     </header>
   )
