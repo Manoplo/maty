@@ -1,0 +1,9 @@
+@import '../../../lesson-steps/beats.css';
+
+.fractions-operation-scene { display: grid; justify-items: center; gap: 1rem; width: 100%; text-align: center; }
+.fractions-operation-scene p { margin: 0; font-size: 2rem; font-weight: 700; }
+.fractions-operation-scene ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; padding: 4px; list-style: none; counter-reset: paso; }
+.fractions-operation-scene li { display: grid; justify-items: center; gap: 0.3rem; min-width: 14rem; padding: 0.8rem 1rem; background: var(--paper); box-shadow: var(--frame); counter-increment: paso; }
+.fractions-operation-scene li span::before { content: counter(paso) '. '; }
+.fractions-operation-scene li b { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.fractions-operation-scene mark { padding: 0 0.4rem; background: var(--sun); color: var(--ink); }

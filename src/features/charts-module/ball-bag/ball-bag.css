@@ -1,0 +1,7 @@
+@import '../../lesson-steps/beats.css';
+
+.ball-bag { display: flex; flex-wrap: wrap; align-content: end; justify-content: center; gap: 0.4rem; width: 11.5rem; min-height: 8rem; padding: 0.9rem; border: 5px solid var(--ink); border-top: 0; border-radius: 0 0 2.5rem 2.5rem; background: var(--paper); }
+.ball-bag i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 3px solid var(--ink); border-radius: 50%; font-size: 0.8rem; font-style: normal; font-weight: 700; text-transform: uppercase; }
+.ball-bag .red { background: #e4402f; color: #fff; }
+.ball-bag .blue { background: #0b5f99; color: #fff; }
+.ball-bag .yellow { background: #ffd23f; color: var(--ink); }

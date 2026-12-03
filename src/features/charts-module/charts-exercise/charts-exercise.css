@@ -1,0 +1,4 @@
+@import '../../sums-module/sums-exercise/sums-exercise.css';
+
+.charts-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.charts-answers b { font-size: 1.4rem; }

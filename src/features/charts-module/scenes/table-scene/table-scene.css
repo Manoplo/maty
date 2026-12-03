@@ -1,0 +1,6 @@
+/* Lo comparten todas las escenas del módulo 14. */
+.charts-scene { display: grid; justify-items: center; gap: 0.9rem; width: 100%; text-align: center; }
+.charts-scene p { margin: 0; }
+.charts-scene b { padding: 0 0.3rem; background: var(--sun); }
+.charts-scene .bags { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; }
+.charts-scene figure.bag { display: grid; justify-items: center; align-content: start; gap: 0.5rem; margin: 0; }

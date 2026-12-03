@@ -1,5 +1,6 @@
 import type { SubtractionMethod } from '../../lib/account-session'
 import { capacityModule } from '../capacity-module/capacity-module'
+import { chartsModule } from '../charts-module/charts-module'
 import { divisionsModule } from '../divisions-module/divisions-module'
 import { fractionsModule } from '../fractions-module/fractions-module'
 import { lengthsModule } from '../lengths-module/lengths-module'
@@ -33,6 +34,7 @@ const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent
   'c3-tiempo-dinero': () => timeMoneyModule,
   'c3-cuerpos': () => solidsModule,
   'c3-fracciones': () => fractionsModule,
+  'c3-graficos-azar': () => chartsModule,
 }
 
 export const hasContent = (id: string) => id in MODULE_CONTENT

@@ -6,4 +6,5 @@ export const FRACTIONS_SAY = {
   whole: 'Cuando coges todas las partes, tienes la pizza entera. Cuatro cuartos son uno.',
   compare: 'Cuantos más trozos cortas, más pequeño es cada uno. Un medio es más que un cuarto.',
   quantity: 'También se hallan fracciones de una cantidad: se reparte en partes iguales y se cogen las que hagan falta.',
+  operation: 'De cabeza no hacen falta platos: divide la cantidad entre el número de abajo y multiplica lo que salga por el de arriba.',
 }
