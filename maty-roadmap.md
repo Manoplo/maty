@@ -66,7 +66,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 11: El reloj y el dinero | Primera versión | Falta revisión del autor |
 | Módulo 12: Cuerpos geométricos | Revisada | |
 | Módulo 13: Mitades y fracciones | Revisada | |
-| Módulo 14: Gráficos y azar | Primera versión | Falta revisión del autor |
+| Módulo 14: Gráficos y azar | Revisada | |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
@@ -416,7 +416,7 @@ Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir 
 
 ### 1.º
 
-Se definirá al cerrar los primeros módulos de 3.º. Lo que hay en el código es de ejemplo.
+Sus módulos empiezan después de la primera versión de logros (D-32). Los temas están por definir; lo que hay en el código es de ejemplo.
 
 ---
 
@@ -459,6 +459,8 @@ Tabla del 1 al 10, táctil, en la pestaña **Tabla**. Al tocar una casilla se ve
 ---
 
 ## 7. Logros
+
+Es lo siguiente que se va a construir: una primera versión del sistema de logros y recompensas. La tabla es la propuesta de partida.
 
 | Categoría | Ejemplo | Niveles propuestos |
 | --- | --- | --- |
@@ -579,6 +581,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | D-29 | 2026-11-30 | La división se escribe en caja, sin pedir las restas |
 | D-30 | 2026-12-01 | Un resultado de la tabla se domina con dos aciertos y es el mismo en los dos órdenes |
 | D-31 | 2026-12-01 | Los logros se harán al completar todo 3.º y antes de empezar otros cursos |
+| D-32 | 2026-12-03 | Con 3.º completo, lo siguiente es la primera versión de logros y recompensas, y después los módulos de 1.º |
 
 ---
 
@@ -627,11 +630,11 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 - [x] Módulo 9: Medir longitudes (falta revisión del autor)
 - [x] Módulos 10 y 11: Capacidad y peso, El reloj y el dinero (falta revisión del autor)
 - [x] Módulo 13: Mitades y fracciones (revisado)
-- [x] Módulo 14: Gráficos y azar (falta revisión del autor)
-- [ ] Logros, con 3.º completo (D-31)
+- [x] Módulo 14: Gráficos y azar (revisado)
+- [ ] **Siguiente:** sistema de logros y recompensas, primera versión (D-31, D-32)
 
 ### F7 — 1.º
-- [ ] Definir temas y producir módulos (antes, si el calendario escolar lo pide)
+- [ ] Definir temas y producir módulos, después de la primera versión de logros (D-32)
 
 **MVP:** F1 a F5. Los logros pasan al final de F6.
 
@@ -695,3 +698,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-02 | Módulos 10 y 11 de 3.º: capacidad y peso, el reloj y el dinero |
 | 2026-12-03 | Módulos 12 y 13 de 3.º: cuerpos geométricos, mitades y fracciones |
 | 2026-12-03 | Módulo 14 de 3.º: gráficos y azar; el curso queda con todos sus módulos. La cuenta de la fracción de una cantidad se explica en el 13 |
+| 2026-12-03 | Módulo 14 revisado. Siguiente: logros y recompensas, y después 1.º |
