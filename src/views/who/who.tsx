@@ -3,18 +3,20 @@ import { Avatar } from '../../componentes/avatar/avatar'
 import { Plus } from '../../componentes/icons/plus'
 import { Maty } from '../../componentes/maty/maty'
 import { isComplete, type Profile, type ProfileDetails } from '../../lib/saved-data'
-import { ProfileForm } from './profile-form/profile-form'
+import { ProfileForm } from '../../features/profile-form/profile-form'
 import './who.css'
 
 export function Who({
   profiles,
   onChoose,
   onSave,
+  onAdults,
 }: {
   profiles: Profile[]
   onChoose: (id: string) => void
   /** Sin `id` crea un perfil nuevo. */
   onSave: (details: ProfileDetails, id?: string) => void
+  onAdults: () => void
 }) {
   const [editing, setEditing] = useState<Profile | 'new' | null>(profiles.length === 0 ? 'new' : null)
   const current = editing === 'new' ? undefined : (editing ?? undefined)
@@ -50,10 +52,15 @@ export function Who({
           key={current?.id ?? 'new'}
           profile={current}
           profiles={profiles}
+          title={current ? `¡Hola, ${current.name}! Termina tu perfil` : '¡Hola! ¿Cómo te llamas?'}
+          submitLabel="Empezar"
           onSubmit={(details) => onSave(details, current?.id)}
           onBack={profiles.length > 0 ? () => setEditing(null) : undefined}
         />
       )}
+      <button type="button" className="ghost adults" onClick={onAdults}>
+        Zona de mayores
+      </button>
     </main>
   )
 }

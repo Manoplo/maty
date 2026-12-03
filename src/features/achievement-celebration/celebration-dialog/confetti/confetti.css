@@ -8,4 +8,5 @@
 @media (prefers-reduced-motion: reduce) {
   .confetti { display: none; }
 }
+:root[data-calm] .confetti { display: none; }
 @keyframes confetti-fall { to { translate: var(--drift) 110dvh; rotate: 720deg; } }

@@ -1,0 +1,3 @@
+.adult-gate { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.adult-gate input { width: 10rem; min-height: 3.6rem; text-align: center; font: 700 1.5rem var(--text); color: var(--ink); background: #fff; border: 0; box-shadow: var(--frame); }
+.adult-gate .error { min-height: 1.5em; font-weight: 700; color: var(--accent); }

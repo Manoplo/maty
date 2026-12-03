@@ -1,0 +1,4 @@
+.adults-view { display: grid; gap: 2rem; width: min(100%, 52rem); }
+.adults-view .back { justify-self: start; }
+.adults-view .panel p { margin-top: 0.6rem; max-width: 60ch; }
+.adults-view .panel .actions { margin-top: 1rem; }

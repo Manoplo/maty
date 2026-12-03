@@ -1,11 +1,12 @@
 import { Avatar } from '../../componentes/avatar/avatar'
+import { Gear } from '../../componentes/icons/gear'
 import { Trophy } from '../../componentes/icons/trophy'
 import { COURSES, type Course } from '../../data/curriculum'
 import { ordinal } from '../../lib/ordinal'
 import type { CompleteProfile } from '../../lib/saved-data'
 import './main-bar.css'
 
-export type Tab = Course | 'accounts' | 'table' | 'achievements'
+export type Tab = Course | 'accounts' | 'table' | 'achievements' | 'settings'
 
 export function MainBar({
   profile,
@@ -39,12 +40,21 @@ export function MainBar({
       </nav>
       <button
         type="button"
-        className="trophy"
+        className="tool first"
         aria-current={tab === 'achievements' ? 'page' : undefined}
         aria-label="Logros y recompensas"
         onClick={() => onTab('achievements')}
       >
         <Trophy />
+      </button>
+      <button
+        type="button"
+        className="tool"
+        aria-current={tab === 'settings' ? 'page' : undefined}
+        aria-label="Mis ajustes"
+        onClick={() => onTab('settings')}
+      >
+        <Gear />
       </button>
       <button
         type="button"

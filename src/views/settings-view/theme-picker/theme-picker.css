@@ -1,0 +1,1 @@
+.theme-picker { list-style: none; width: 100%; padding: 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.4rem; }

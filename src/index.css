@@ -1,5 +1,12 @@
 :root {
+  /* Colores de invierno; los demás temas los sustituyen (ver data/themes.ts). */
   --page: #c4ecef;
+  --page-soft: #e4f6f7;
+  --water-hover: #072c4c;
+  --water-soft: #dff3ff;
+  --water-tint: #cfe3f1;
+  --sun-soft: #ffecaa;
+  --tint-0: #cf3322; --tint-1: #8f5a00; --tint-2: #167f45; --tint-3: #5b3fd9; --tint-4: #0a6aa8; --tint-5: #c7307e;
   --paper: #fffdf4;
   --ink: #12284a;
   --ink-soft: #2c466b;
@@ -21,8 +28,8 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   min-height: 100dvh;
-  /* Agua con burbujas cuadradas, muy tenue para no competir con el contenido. */
-  background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Cpath d='M16 20h8v4h-8zM12 24h4v8h-4zM24 24h4v8h-4zM16 32h8v4h-8zM84 88h4v4h-4zM80 92h4v4h-4zM88 92h4v4h-4zM84 96h4v4h-4zM104 36h4v4h-4zM40 108h4v4h-4z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Los dibujos del tema van muy tenues para no competir con el contenido. */
+  background: var(--page) var(--pattern, none);
   color: var(--ink);
   font: 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem) / 1.45 var(--text);
 }
@@ -59,8 +66,18 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 main { padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem) 4rem; max-width: 96rem; margin-inline: auto; }
 h1 { font: clamp(2.4rem, 5vw, 3.75rem)/1.05 var(--display); text-wrap: balance; }
 
+/* Una ficha de ajustes. */
+.panel { padding: 1.5rem clamp(1rem, 3vw, 2rem); margin: 4px; background: var(--paper); box-shadow: var(--frame); }
+.panel h2 { font: 400 2rem/1.1 var(--display); }
+
 /* La pizarra donde ocurre una explicación o un ejercicio. */
 .stage-board { display: grid; justify-items: center; align-content: center; width: min(100% - 8px, 52rem); min-height: 22rem; padding: 1.5rem 1rem; background: var(--paper); box-shadow: var(--frame); text-align: center; }
+
+/* «Menos movimiento» elegido dentro de la app: todo salta a su imagen final. */
+:root[data-calm] *, :root[data-calm] *::before, :root[data-calm] *::after {
+  animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

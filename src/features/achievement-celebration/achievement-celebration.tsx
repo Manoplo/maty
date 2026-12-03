@@ -13,15 +13,15 @@ export function AchievementCelebration({
   gender,
   sound,
   onSeen,
-  onWear,
+  onAdopt,
 }: {
   /** Logros por celebrar; al menos uno. */
   pending: Achievement[]
   gender: Gender
   sound: boolean
   onSeen: (ids: string[]) => void
-  /** Cierra el logro y se pone su recompensa. */
-  onWear: (achievement: Achievement) => void
+  /** Cierra el logro estrenando lo que trae. */
+  onAdopt: (achievementId: string) => void
 }) {
   const [ready, setReady] = useState(false)
 
@@ -41,7 +41,7 @@ export function AchievementCelebration({
       gender={gender}
       sound={sound}
       onDismiss={() => onSeen(shown.map((a) => a.id))}
-      onWear={() => onWear(shown[0])}
+      onAdopt={() => onAdopt(shown[0].id)}
     />
   )
 }

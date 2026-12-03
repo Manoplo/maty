@@ -1,18 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { record, startSession, toStage } from './module-session'
 import {
+  adoptAchievement,
   completeModule,
   completedIds,
+  deleteProfile,
   EMPTY,
   isComplete,
   markSeen,
   readSaved,
   recordAccount,
   recordFact,
+  resetProgress,
   saveProfile,
   saveSession,
+  setCalm,
   setSound,
   setSubtraction,
+  setTheme,
   unlockAchievements,
   unseenAchievements,
   wearReward,
@@ -46,12 +51,13 @@ describe('readSaved', () => {
     expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
   })
 
-  it.each([2, 3, 4, 5, 6])('actualiza la versión %i sin perder nada', (version) => {
+  it.each([2, 3, 4, 5, 6, 7])('actualiza la versión %i sin perder nada', (version) => {
     const modules = { 'c3-numeros': { completed: true, completedAt: null } }
     const raw = JSON.stringify({ version, profiles: [{ id: 'a', ...details, modules }] })
     expect(readSaved(raw).kind).toBe('ok')
     expect(dataOf(raw)).toMatchObject({
-      version: 7,
+      version: 8,
+      settings: { calm: false },
       profiles: [{ modules, sound: true, subtraction: 'add-to-subtrahend', arithmetic: {}, facts: {}, achievements: {} }],
     })
   })
@@ -82,7 +88,7 @@ describe('readSaved', () => {
     expect(dataOf(raw).profiles[0]).toHaveProperty('extra', 7)
   })
 
-  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":7,"profiles":{}}'])(
+  it.each(['{roto', 'null', '[]', '"hola"', '{}', '{"version":"2"}', '{"version":8,"profiles":{}}'])(
     'marca como dañado: %s',
     (raw) => {
       expect(readSaved(raw)).toEqual({ kind: 'damaged', data: EMPTY })
@@ -96,7 +102,7 @@ describe('readSaved', () => {
   })
 
   it('no interpreta datos de una versión posterior', () => {
-    expect(readSaved('{"version":8,"profiles":[]}')).toEqual({ kind: 'newer' })
+    expect(readSaved('{"version":9,"profiles":[]}')).toEqual({ kind: 'newer' })
   })
 })
 
@@ -246,5 +252,64 @@ describe('logros', () => {
     })
     expect(readSaved(raw).kind).toBe('damaged')
     expect(dataOf(raw).profiles[0].look).toMatchObject({ head: null, color: 'color-gold' })
+  })
+})
+
+describe('gestión de perfiles', () => {
+  let data = saveProfile(saveProfile(EMPTY, 'a', details), 'b', { ...details, name: 'Leo' })
+  data = setSound(completeModule(data, 'a', 'c3-numeros', '2026-12-03'), 'a', false)
+  data = unlockAchievements(recordFact(data, 'a', 2, 2, true), 'a', '2026-12-03')
+
+  it('reiniciar borra lo practicado y conserva el perfil y sus preferencias', () => {
+    const [ana] = resetProgress(data, 'a').profiles
+    expect(ana).toMatchObject({ ...details, sound: false, modules: {}, facts: {}, achievements: {} })
+    expect(resetProgress(data, 'a').profiles[1]).toBe(data.profiles[1])
+  })
+
+  it('borrar quita solo ese perfil', () => {
+    expect(deleteProfile(data, 'a').profiles.map((p) => p.id)).toEqual(['b'])
+  })
+
+  it('recuerda el ajuste de movimiento del dispositivo', () => {
+    const calm = setCalm(data, true)
+    expect(calm.settings.calm).toBe(true)
+    expect(readSaved(JSON.stringify(calm))).toEqual({ kind: 'ok', data: calm })
+  })
+})
+
+describe('temas', () => {
+  const empty = saveProfile(EMPTY, 'a', details)
+  const legend = unlockAchievements(
+    { ...empty, profiles: [{ ...empty.profiles[0], arithmetic: { sum: { attempted: 500, correct: 500 } } }] },
+    'a',
+    '2026-12-03',
+  )
+
+  it('empieza en invierno y se puede cambiar de estación', () => {
+    expect(empty.profiles[0].theme).toBe('winter')
+    const data = setTheme(empty, 'a', 'autumn')
+    expect(readSaved(JSON.stringify(data))).toEqual({ kind: 'ok', data })
+    expect(data.profiles[0].theme).toBe('autumn')
+  })
+
+  it('un tema secreto pide su logro', () => {
+    expect(setTheme(empty, 'a', 'treasure').profiles[0].theme).toBe('winter')
+    expect(setTheme(legend, 'a', 'treasure').profiles[0].theme).toBe('treasure')
+  })
+
+  it('estrenar un logro secreto pone la recompensa y el tema, y lo da por visto', () => {
+    const [ana] = adoptAchievement(legend, 'a', 'sum-500').profiles
+    expect(ana).toMatchObject({ theme: 'treasure', look: { color: 'color-gold' } })
+    expect(ana.achievements['sum-500'].seen).toBe(true)
+  })
+
+  it('estrenar un logro sin ganar no regala nada', () => {
+    const [ana] = adoptAchievement(empty, 'a', 'sum-500').profiles
+    expect(ana).toMatchObject({ theme: 'winter', look: { color: null } })
+  })
+
+  it('al reiniciar se pierde el tema secreto, no la estación', () => {
+    expect(resetProgress(setTheme(legend, 'a', 'treasure'), 'a').profiles[0].theme).toBe('winter')
+    expect(resetProgress(setTheme(legend, 'a', 'spring'), 'a').profiles[0].theme).toBe('spring')
   })
 })

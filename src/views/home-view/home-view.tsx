@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { Achievement } from '../../data/achievements'
 import { MODULES, type Module } from '../../data/curriculum'
 import { AchievementCelebration } from '../../features/achievement-celebration/achievement-celebration'
 import { AccountsMenu } from '../../features/accounts-menu/accounts-menu'
@@ -9,16 +8,25 @@ import { moduleContent } from '../../features/module-registry/module-registry'
 import { TimesTable, type Cell } from '../../features/times-table/times-table'
 import type { AccountSession, Operation, SubtractionMethod } from '../../lib/account-session'
 import type { Session } from '../../lib/module-session'
-import { completedIds, unseenAchievements, type CompleteProfile } from '../../lib/saved-data'
+import {
+  completedIds,
+  unseenAchievements,
+  type CompleteProfile,
+  type Profile,
+  type ProfileDetails,
+} from '../../lib/saved-data'
 import { AccountsView } from '../accounts-view/accounts-view'
 import { AchievementsView } from '../achievements-view/achievements-view'
 import { ModuleView } from '../module-view/module-view'
+import { SettingsView } from '../settings-view/settings-view'
 import { TablePractice } from '../table-practice/table-practice'
 
 /** Inicio de un perfil: álbumes por curso, cuentas y tabla pitagórica, y las sesiones que abren. */
 export function HomeView({
   profile,
+  profiles,
   onLeave,
+  onEdit,
   onMaster,
   onSaveSession,
   onAccount,
@@ -26,18 +34,25 @@ export function HomeView({
   onFact,
   onSound,
   onSeen,
+  onAdopt,
+  onTheme,
   onWear,
 }: {
   profile: CompleteProfile
+  profiles: Profile[]
   onLeave: () => void
+  onEdit: (details: ProfileDetails) => void
   onMaster: (m: Module) => void
   onSaveSession: (m: Module, session: Session | null, fact?: [number, number] | null) => void
   onAccount: (op: Operation, session: AccountSession, correct: boolean, fact: [number, number] | null) => void
   onMethod: (method: SubtractionMethod) => void
   onFact: (a: number, b: number, correct: boolean) => void
   onSound: (sound: boolean) => void
-  /** Cierra la celebración de unos logros y, si se pide, pone una recompensa. */
-  onSeen: (ids: string[], wear?: string) => void
+  /** Cierra la celebración de unos logros. */
+  onSeen: (ids: string[]) => void
+  /** La cierra estrenando lo que trae el logro. */
+  onAdopt: (achievementId: string) => void
+  onTheme: (themeId: string) => void
   /** Pone o quita una recompensa. */
   onWear: (rewardId: string) => void
 }) {
@@ -54,7 +69,6 @@ export function HomeView({
     .filter((m) => done.includes(m.id)).length
 
   const pending = unseenAchievements(profile)
-  const wearNew = (achievement: Achievement) => onSeen([achievement.id], achievement.reward)
 
   const screen = () => {
     if (account) {
@@ -113,7 +127,16 @@ export function HomeView({
       <>
         <MainBar profile={profile} total={total} tab={tab} onTab={setTab} onLeave={onLeave} />
         <main>
-          {tab === 'achievements' ? (
+          {tab === 'settings' ? (
+            <SettingsView
+              profile={profile}
+              profiles={profiles}
+              onSave={onEdit}
+              onSound={onSound}
+              onMethod={onMethod}
+              onTheme={onTheme}
+            />
+          ) : tab === 'achievements' ? (
             <AchievementsView profile={profile} onWear={onWear} />
           ) : tab === 'accounts' ? (
             <AccountsMenu
@@ -156,7 +179,7 @@ export function HomeView({
           gender={profile.gender}
           sound={profile.sound}
           onSeen={onSeen}
-          onWear={wearNew}
+          onAdopt={onAdopt}
         />
       )}
     </>

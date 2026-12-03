@@ -1,0 +1,6 @@
+.confirm {
+  margin: auto; width: min(88vw, 30rem); padding: 1.8rem; border: 0;
+  background: var(--paper); color: var(--ink); box-shadow: var(--frame), 0 0 0 10px var(--water);
+}
+.confirm::backdrop { background: color-mix(in srgb, var(--water-deep, #0b3d66) 75%, transparent); }
+.confirm h2 { font: 400 2rem/1.1 var(--display); margin-bottom: 0.8rem; }

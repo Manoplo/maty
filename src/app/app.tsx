@@ -1,23 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MatyLookContext } from '../componentes/maty/maty-look-context'
 import { AppUpdate } from '../features/app-update/app-update'
 import { StorageNotice } from '../features/storage-notice/storage-notice'
+import { DEFAULT_THEME, findTheme } from '../data/themes'
+import { applyTheme } from '../lib/apply-theme'
 import {
+  adoptAchievement,
   completeModule,
+  deleteProfile,
   isComplete,
   markSeen,
   recordAccount,
   recordFact,
+  resetProgress,
   saveProfile,
   saveSession,
+  setCalm,
   setSound,
   setSubtraction,
+  setTheme,
   unlockAchievements,
   wearReward,
   type ProfileDetails,
   type Saved,
 } from '../lib/saved-data'
 import { commit, load } from '../lib/storage'
+import { AdultsView } from '../views/adults-view/adults-view'
 import { HomeView } from '../views/home-view/home-view'
 import { UpdateNeeded } from '../views/update-needed/update-needed'
 import { Who } from '../views/who/who'
@@ -31,6 +39,7 @@ export function App() {
   const [{ data, status }, setLoaded] = useState(load)
   // No se guarda: en cada acceso se pregunta quién juega.
   const [currentId, setCurrentId] = useState<string | null>(null)
+  const [adults, setAdults] = useState(false)
 
   // Tras cada cambio se anotan los logros que se acaban de ganar.
   const change = (apply: (data: Saved) => Saved, profileId = currentId) =>
@@ -42,6 +51,17 @@ export function App() {
     )
 
   const profile = data.profiles.filter(isComplete).find((p) => p.id === currentId)
+
+  const { calm } = data.settings
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-calm', calm)
+  }, [calm])
+
+  // Hasta saber quién juega se ve el tema de siempre.
+  const theme = findTheme(profile?.theme) ?? DEFAULT_THEME
+  useEffect(() => {
+    applyTheme(theme)
+  }, [theme])
 
   // Al entrar también se revisan: lo practicado antes de que hubiera logros cuenta.
   const choose = (id: string) => {
@@ -63,6 +83,8 @@ export function App() {
           <HomeView
             key={profile.id}
             profile={profile}
+            profiles={data.profiles}
+            onEdit={(details) => change((d) => saveProfile(d, profile.id, details))}
             onLeave={() => setCurrentId(null)}
             onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
             onSaveSession={(m, session, fact) =>
@@ -76,17 +98,23 @@ export function App() {
             onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
             onFact={(a, b, correct) => change((d) => recordFact(d, profile.id, a, b, correct))}
             onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
-            onSeen={(ids, wear) =>
-              change((d) => {
-                const seen = markSeen(d, profile.id, ids)
-                return wear ? wearReward(seen, profile.id, wear) : seen
-              })
-            }
+            onSeen={(ids) => change((d) => markSeen(d, profile.id, ids))}
+            onAdopt={(achievement) => change((d) => adoptAchievement(d, profile.id, achievement))}
+            onTheme={(id) => change((d) => setTheme(d, profile.id, id))}
             onWear={(reward) => change((d) => wearReward(d, profile.id, reward))}
           />
         </MatyLookContext>
+      ) : adults ? (
+        <AdultsView
+          data={data}
+          onReset={(id) => change((d) => resetProgress(d, id))}
+          onDelete={(id) => change((d) => deleteProfile(d, id))}
+          onImport={(backup) => change(() => backup)}
+          onCalm={(value) => change((d) => setCalm(d, value))}
+          onExit={() => setAdults(false)}
+        />
       ) : (
-        <Who profiles={data.profiles} onChoose={choose} onSave={saveAndChoose} />
+        <Who profiles={data.profiles} onChoose={choose} onSave={saveAndChoose} onAdults={() => setAdults(true)} />
       )}
       <div className="notices">
         {(status === 'recovered' || status === 'unsaved') && <StorageNotice status={status} />}

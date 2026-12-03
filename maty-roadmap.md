@@ -72,14 +72,13 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Logros y recompensas | Primera versión | Falta revisión del autor |
+| Ajustes y zona de mayores | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
 | Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14, de cuentas, de la tabla y logros |
 
 ### Deuda conocida
 
-- [ ] Un perfil no se puede editar ni borrar (por ejemplo, para cambiar de curso al pasar de año).
-- [ ] Falta invitar a instalar la app desde dentro; de momento se instala con las opciones del navegador.
 - [ ] `.impeccable/design.json` describe el estilo anterior.
 - [ ] Revisar el nivel de algunas preguntas de multiplicar y dividir de 3.º (ver `review-levels.md`).
 
@@ -95,8 +94,35 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
     ├── Tabla → práctica de cada tabla
     ├── Reto del día (más adelante)
     ├── Logros (copa de la cabecera) → Logros · Recompensas
-    └── Zona de mayores (exportar, importar, ajustes)
+    └── Mis ajustes (engranaje de la cabecera)
+¿Quién va a jugar? → Zona de mayores
 ```
+
+### Ajustes
+
+| Dónde | Qué | Protección |
+| --- | --- | --- |
+| **Mis ajustes** | Tema de colores, sonido, forma de restar, nombre, chica o chico, curso y color | Ninguna |
+| **Zona de mayores** | Reiniciar o borrar perfiles, guardar y recuperar la copia de seguridad, instalar la app, menos movimiento, privacidad y versión | Una multiplicación de dos cifras por dos cifras en cada visita |
+
+- Recuperar una copia sustituye todo lo guardado, tras confirmar. Una copia dañada o de una versión posterior no se importa.
+- Reiniciar el progreso conserva el perfil y sus preferencias.
+- «Menos movimiento» vale para todo el dispositivo.
+
+### Temas
+
+Cada perfil elige el suyo; cambia el fondo y sus dibujos, la barra, los botones y los cromos. «¿Quién va a jugar?» usa siempre invierno.
+
+| Tema | Dibujos | Se consigue |
+| --- | --- | --- |
+| Invierno (predeterminado) | Copos | Siempre |
+| Primavera · Verano · Otoño | Hojas verdes · soles · hojas secas | Siempre |
+| Tesoro | Monedas | Logro secreto de sumas |
+| Galaxia | Estrellas | Logro secreto de restas |
+| Volcán | Ascuas | Logro secreto de multiplicaciones |
+| Fantasmas | Fantasmas | Logro secreto de divisiones |
+
+Un tema nuevo se añade en `src/data/themes.ts`; los tests comprueban su contraste.
 
 | Cromo de módulo | Cromo de logro |
 | --- | --- |
@@ -467,11 +493,11 @@ Se entra desde la **copa** de la cabecera, junto al perfil. Dos pestañas: **Log
 | --- | --- | --- |
 | Módulos | 1 módulo · 5 módulos · un curso entero | Maty como foto de perfil · Maty amarillo · gafas de sol |
 | Tabla pitagórica | 1 tabla · 5 tablas · la tabla entera | Gafas redondas · Maty chocolate · corona |
-| Cada operación de Cuentas (×4) | 1 · 5 · 10 · 20 · 50 · 100 · 500 (secreto) aciertos | Fondo · adorno de cuello · color · adorno · fondo · adorno · color especial |
+| Cada operación de Cuentas (×4) | 1 · 5 · 10 · 20 · 50 · 100 · 500 (secreto) aciertos | Fondo · adorno de cuello · color · adorno · fondo · adorno · color especial y tema |
 
 - Solo cuentan los módulos con lección; los 5 se pueden sumar entre cursos. Los módulos de ejemplo no dan logros.
 - Cuenta cada cuenta acertada, aunque sea al segundo intento.
-- Cada logro entrega una recompensa distinta. El texto usa reina o rey según el perfil.
+- Cada logro entrega una recompensa distinta; los secretos, además, un tema. El texto usa reina o rey según el perfil.
 - Cada perfil tiene **un Maty**: el color y los complementos elegidos (gafas, cabeza y cuello) se ven en toda la app y en su foto. Los fondos solo en la foto.
 - Un logro nuevo aparece en mitad de la pantalla, con confeti y sonido, hasta que se cierra. Desde ahí se puede poner la recompensa. Durante un módulo espera a la vuelta al álbum.
 - Lo practicado antes de existir los logros cuenta: se entregan al entrar y, si son más de tres, se celebran juntos.
@@ -497,7 +523,7 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 - [x] Todos los recursos en caché para usarla sin conexión.
 - [x] Aviso cuando hay versión nueva; se actualiza solo si se acepta.
 - [x] Petición de almacenamiento persistente, solo con la app instalada.
-- [ ] Invitación a instalarla, dirigida a las personas adultas.
+- [x] Invitación a instalarla, en la zona de mayores.
 
 La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros dispositivos se podrán probar cuando esté publicada.
 
@@ -512,11 +538,12 @@ La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros 
 - Datos dañados: se guarda una copia (`maty:backup-N`), se rescata lo legible y se avisa. Si no se puede copiar, no se escribe.
 - Datos de una versión posterior: no se tocan y se pide actualizar.
 
-Versión 7:
+Versión 8:
 
 ```json
 {
-  "version": 7,
+  "version": 8,
+  "settings": { "calm": false },
   "profiles": [
     {
       "id": "…",
@@ -591,6 +618,9 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | D-34 | 2026-12-03 | Logros de la tabla: 1 tabla, 5 tablas y la tabla entera |
 | D-35 | 2026-12-03 | Logros de Cuentas por aciertos: 1, 5, 10, 20, 50, 100 y 500 (secreto) |
 | D-36 | 2026-12-03 | Un Maty por perfil: es su foto y el que acompaña en toda la app |
+| D-37 | 2026-12-03 | Ajustes en dos sitios: el engranaje de cada perfil y la zona de mayores en «¿Quién va a jugar?» |
+| D-38 | 2026-12-03 | La zona de mayores se protege con una multiplicación difícil, sin contraseñas |
+| D-39 | 2026-12-03 | Temas de colores por perfil: cuatro estaciones libres y uno más por cada logro secreto |
 
 ---
 
@@ -630,8 +660,8 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 - [x] Módulos 6 y 7 (falta revisión del autor)
 
 ### F5 — Copias de seguridad
-- [ ] Exportar el JSON
-- [ ] Importar con validación y confirmación antes de sobrescribir
+- [x] Exportar el JSON (falta revisión del autor)
+- [x] Importar con validación y confirmación antes de sobrescribir (falta revisión del autor)
 
 ### F6 — Resto de 3.º
 - [x] Módulo 8: Figuras planas (falta revisión del autor)
@@ -709,3 +739,5 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | 2026-12-03 | Módulo 14 de 3.º: gráficos y azar; el curso queda con todos sus módulos. La cuenta de la fracción de una cantidad se explica en el 13 |
 | 2026-12-03 | Módulo 14 revisado. Siguiente: logros y recompensas, y después 1.º |
 | 2026-12-03 | Logros y recompensas, primera versión |
+| 2026-12-03 | Ajustes del perfil y zona de mayores: copias de seguridad, borrados, instalación y movimiento |
+| 2026-12-03 | Temas de colores: estaciones y temas secretos |
