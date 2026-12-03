@@ -1,0 +1,4 @@
+@import '../../sums-module/sums-exercise/sums-exercise.css';
+
+.solids-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.solid-answers b { font-size: 1.3rem; }

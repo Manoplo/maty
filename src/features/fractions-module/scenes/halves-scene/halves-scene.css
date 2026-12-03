@@ -1,0 +1,5 @@
+.fractions-halves-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; text-align: center; }
+.fractions-halves-scene figure { display: grid; justify-items: center; align-content: start; gap: 0.6rem; width: 12rem; margin: 0; }
+.fractions-halves-scene .uneven { width: 100%; aspect-ratio: 1; }
+.fractions-halves-scene .uneven path { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.fractions-halves-scene b { padding: 0 0.3rem; background: var(--sun); }

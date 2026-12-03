@@ -1,0 +1,2 @@
+.solid-net { width: min(100%, 14rem); }
+.solid-net path { fill: var(--paper); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }

@@ -1,0 +1,2 @@
+.solids-bodies-scene { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; }
+.solids-bodies-scene p b { padding: 0 0.3rem; background: var(--sun); }

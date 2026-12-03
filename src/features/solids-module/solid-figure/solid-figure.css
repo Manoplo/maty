@@ -1,0 +1,12 @@
+@import '../../lesson-steps/beats.css';
+
+.solid-figure { width: min(100%, 13rem); aspect-ratio: 1; transform-origin: center; }
+.solid-figure .face { fill: var(--paper); stroke: none; }
+.solid-figure .shade-1 { fill: var(--page); }
+.solid-figure .shade-2 { fill: #e4f6f7; }
+.solid-figure .top { fill: var(--page); }
+.solid-figure .edge { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.solid-figure .hidden { stroke-width: 2.5; stroke-dasharray: 6 8; }
+.solid-figure .base { stroke: var(--accent); stroke-width: 5; }
+.solid-figure .base.hidden { stroke-width: 3.5; }
+.solid-figure .dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center; }

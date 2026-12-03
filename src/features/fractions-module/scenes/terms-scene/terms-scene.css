@@ -1,0 +1,7 @@
+@import '../../../lesson-steps/beats.css';
+
+.fractions-terms-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; text-align: center; }
+.fractions-terms-scene p { margin: 0; }
+.fractions-terms-scene .big { font-size: 3rem; }
+.fractions-terms-scene ul { display: grid; gap: 0.7rem; padding: 0; list-style: none; }
+.fractions-terms-scene b { padding: 0 0.3rem; background: var(--sun); }

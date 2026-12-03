@@ -1,0 +1,4 @@
+@import '../../../lesson-steps/beats.css';
+
+.fractions-names-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; padding: 0; list-style: none; }
+.fractions-names-scene li { display: grid; justify-items: center; gap: 0.4rem; width: 7rem; font-size: 1.1rem; }

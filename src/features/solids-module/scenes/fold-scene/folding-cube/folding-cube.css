@@ -1,0 +1,14 @@
+.folding-cube { --side: clamp(3rem, 12vw, 4.2rem); display: flex; justify-content: center; width: calc(var(--side) * 4); height: calc(var(--side) * 4.4); perspective: 50rem; }
+.folding-cube .floor, .folding-cube i { width: var(--side); height: var(--side); border: 3px solid var(--ink); transform-style: preserve-3d; }
+.folding-cube .floor { position: relative; margin-top: calc(var(--side) * 2.1); background: var(--paper); transform: rotateX(48deg) rotateZ(32deg); }
+.folding-cube i { position: absolute; display: block; left: -3px; top: -3px; }
+.folding-cube .north { top: auto; bottom: 100%; background: var(--page); transform-origin: bottom; transform: rotateX(-90deg); }
+.folding-cube .south { top: 100%; background: var(--page); transform-origin: top; transform: rotateX(90deg); }
+.folding-cube .west { left: auto; right: 100%; background: #e4f6f7; transform-origin: right; transform: rotateY(90deg); }
+.folding-cube .east { left: 100%; background: #e4f6f7; transform-origin: left; transform: rotateY(-90deg); }
+.folding-cube .lid { top: auto; bottom: 100%; background: var(--sun); transform-origin: bottom; transform: rotateX(-90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .folding-cube .floor > i { animation: cube-fold 1.8s var(--ease) var(--at, 0s) both; }
+  .folding-cube .lid { animation: cube-fold 1.4s var(--ease) calc(var(--at, 0s) + 1.6s) both; }
+}
+@keyframes cube-fold { from { transform: none; } }
