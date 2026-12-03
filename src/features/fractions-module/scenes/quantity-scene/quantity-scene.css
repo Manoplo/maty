@@ -1,0 +1,3 @@
+.fractions-quantity-scene { display: grid; justify-items: center; gap: 0.7rem; width: 100%; text-align: center; }
+.fractions-quantity-scene p { margin: 0; }
+.fractions-quantity-scene b { padding: 0 0.3rem; background: var(--sun); }

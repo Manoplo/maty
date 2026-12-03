@@ -1,6 +1,7 @@
 import type { SubtractionMethod } from '../../lib/account-session'
 import { capacityModule } from '../capacity-module/capacity-module'
 import { divisionsModule } from '../divisions-module/divisions-module'
+import { fractionsModule } from '../fractions-module/fractions-module'
 import { lengthsModule } from '../lengths-module/lengths-module'
 import { linesModule } from '../lines-module/lines-module'
 import type { ModuleContent } from '../module-player/module-content'
@@ -8,6 +9,7 @@ import { numbersModule } from '../numbers-module/numbers-module'
 import { productsModule } from '../products-module/products-module'
 import { shapesModule } from '../shapes-module/shapes-module'
 import { sharingModule } from '../sharing-module/sharing-module'
+import { solidsModule } from '../solids-module/solids-module'
 import { sumsModule } from '../sums-module/sums-module'
 import { tablesModule } from '../tables-module/tables-module'
 import { timeMoneyModule } from '../time-money-module/time-money-module'
@@ -29,6 +31,8 @@ const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent
   'c3-longitud': () => lengthsModule,
   'c3-capacidad-masa': () => capacityModule,
   'c3-tiempo-dinero': () => timeMoneyModule,
+  'c3-cuerpos': () => solidsModule,
+  'c3-fracciones': () => fractionsModule,
 }
 
 export const hasContent = (id: string) => id in MODULE_CONTENT

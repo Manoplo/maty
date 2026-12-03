@@ -1,0 +1,9 @@
+.pizza { width: min(100%, 12rem); aspect-ratio: 1; }
+.pizza .slice { fill: var(--paper); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.pizza .on { fill: var(--sun); }
+.pizza .touch { cursor: pointer; }
+.pizza .touch:focus-visible { outline: none; stroke: var(--accent); stroke-width: 9; }
+@media (prefers-reduced-motion: no-preference) {
+  .pizza .mark-slice { animation: pizza-paint 0.5s var(--ease) var(--at, 0s) both; }
+}
+@keyframes pizza-paint { from { fill: var(--paper); } }

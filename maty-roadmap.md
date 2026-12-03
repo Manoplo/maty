@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-12-02
+Última actualización: 2026-12-03
 
 ## Cómo usar este documento
 
@@ -64,13 +64,15 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 9: Medir longitudes | Primera versión | Falta revisión del autor |
 | Módulo 10: Capacidad y peso | Primera versión | Falta revisión del autor |
 | Módulo 11: El reloj y el dinero | Primera versión | Falta revisión del autor |
+| Módulo 12: Cuerpos geométricos | Primera versión | Falta revisión del autor |
+| Módulo 13: Mitades y fracciones | Primera versión | Falta revisión del autor |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Resto de módulos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 11, de cuentas y de la tabla |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 13, de cuentas y de la tabla |
 
 ### Deuda conocida
 
@@ -327,6 +329,36 @@ Piezas visuales disponibles: bloques de base diez, tabla de posiciones, recta nu
 - **Practica:** tres relojes (en punto o y media, y cuarto o menos cuarto, de cinco en cinco), decir la hora con palabras, un cambio de unidad de tiempo, sumar monedas de céntimos, sumar billetes y monedas de euro, dos vueltas (en euros y en céntimos) y una compra de varios cuadernos.
 - Las horas se leen eligiendo entre cuatro (la correcta y tres que se confunden, como las agujas cambiadas). No hay decimales: el dinero va en euros enteros o en céntimos (D-28).
 
+### Módulo 12: Cuerpos geométricos
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Cubo, pirámide y esfera: cuerpos con largo, ancho y alto |
+| 2 | Caras, aristas y vértices en un cubo |
+| 3 | Prismas, con sus bases marcadas |
+| 4 | Pirámides, con su base marcada |
+| 5 | Cuerpos redondos: cilindro, cono y esfera |
+| 6 | El desarrollo del cubo se pliega |
+
+- **Prueba:** contar las caras de un cubo y reconocer una pirámide cuadrangular.
+- **Practica:** nombrar un poliedro y un cuerpo redondo, distinguir entre ambos, prisma o pirámide, contar caras, vértices y aristas, la forma de la base, un objeto cotidiano y un desarrollo.
+- Los poliedros se dibujan a partir de sus vértices, con las aristas de detrás a rayitas.
+
+### Módulo 13: Mitades y fracciones
+
+| Paso de "Mira" | Escena |
+| --- | --- |
+| 1 | Mitades: dos trozos iguales, frente a dos distintos |
+| 2 | Un medio, un tercio, un cuarto y un quinto |
+| 3 | Número de abajo y de arriba en tres cuartos |
+| 4 | Cuatro cuartos son la pizza entera |
+| 5 | Un medio es mayor que un cuarto |
+| 6 | Un tercio y dos tercios de 12, repartiendo en platos |
+
+- **Prueba:** leer tres cuartos en la pizza y hallar un tercio de 12.
+- **Practica:** leer una pizza, pintarla tocando los trozos, decir lo que falta, una fracción en palabras, dos comparaciones, tres fracciones de una cantidad y un problema.
+- Solo medios, tercios, cuartos y quintos. Al agotar los intentos, las cantidades muestran el reparto.
+
 ---
 
 ## 5. Módulos de 3.º
@@ -574,10 +606,11 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 
 ### F6 — Resto de 3.º
 - [x] Módulo 8: Figuras planas (falta revisión del autor)
-- [ ] Módulo 12: Cuerpos geométricos
+- [x] Módulo 12: Cuerpos geométricos (falta revisión del autor)
 - [x] Módulo 9: Medir longitudes (falta revisión del autor)
 - [x] Módulos 10 y 11: Capacidad y peso, El reloj y el dinero (falta revisión del autor)
-- [ ] Módulos 13 y 14
+- [x] Módulo 13: Mitades y fracciones (falta revisión del autor)
+- [ ] Módulo 14: Gráficos y azar
 - [ ] Logros, con 3.º completo (D-31)
 
 ### F7 — 1.º
@@ -643,3 +676,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: lo
 | 2026-12-01 | Módulos 6 y 7 de 3.º; los logros pasan al final del curso |
 | 2026-12-02 | Módulos 8 y 9 de 3.º: figuras planas y medir longitudes |
 | 2026-12-02 | Módulos 10 y 11 de 3.º: capacidad y peso, el reloj y el dinero |
+| 2026-12-03 | Módulos 12 y 13 de 3.º: cuerpos geométricos, mitades y fracciones |
