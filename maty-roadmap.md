@@ -524,6 +524,7 @@ El estilo pixel es el único (detalle en `DESIGN.md`). El píxel está en el dib
 - [x] Aviso cuando hay versión nueva; se actualiza solo si se acepta.
 - [x] Petición de almacenamiento persistente, solo con la app instalada.
 - [x] Invitación a instalarla, en la zona de mayores.
+- [x] Aviso al abrir "¿Quién va a jugar?" en navegadores que dejan instalar con un botón: instalar, no ahora o no volver a preguntar (la última se guarda en el navegador).
 
 La instalación y el modo sin conexión necesitan HTTPS o `localhost`: en otros dispositivos se podrán probar cuando esté publicada.
 

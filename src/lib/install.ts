@@ -50,3 +50,33 @@ export async function install() {
   await prompt?.prompt()
   notify()
 }
+
+const DECLINED_KEY = 'maty:install-declined'
+/** "No, gracias": hasta que se vuelva a abrir Maty. */
+let declinedThisOpen = false
+
+/** "No volver a preguntar" se guarda en este navegador, no en el perfil. */
+function declinedForever() {
+  try {
+    return localStorage.getItem(DECLINED_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+export function declineInstall(forever: boolean) {
+  declinedThisOpen = true
+  if (forever) {
+    try {
+      localStorage.setItem(DECLINED_KEY, 'true')
+    } catch {
+      // Sin almacenamiento, solo vale para esta apertura.
+    }
+  }
+  notify()
+}
+
+/** Solo se ofrece donde el navegador deja instalar con un botón y no se ha dicho que no. */
+export function installOffered() {
+  return installState() === 'ready' && !declinedThisOpen && !declinedForever()
+}
