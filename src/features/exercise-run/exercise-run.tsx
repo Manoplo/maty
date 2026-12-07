@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { MatySays } from '../../componentes/maty-says/maty-says'
+import { ReadAloud } from '../../componentes/read-aloud/read-aloud'
+import { useWrittenText } from '../../componentes/read-aloud/read-aloud.utils'
 import { ProgressSteps } from '../../componentes/progress-steps/progress-steps'
 import { MATY_LINES } from '../../data/maty-lines'
 import type { Session } from '../../lib/module-session'
@@ -35,6 +37,9 @@ export function ExerciseRun({
   const [failures, setFailures] = useState(0)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [greet, setGreet] = useState(resumed)
+  const board = useRef<HTMLDivElement>(null)
+  // El enunciado completo: la pregunta y, si los hay, el problema o la cuenta.
+  const statement = useWrittenText(board, 'h2, .problem-text, .shown, .words')
 
   const exercise = exercises[index]
   const resolved = feedback?.kind === 'correct' || feedback?.kind === 'solution'
@@ -101,8 +106,11 @@ export function ExerciseRun({
   return (
     <section className="exercise-run" aria-label={guided ? 'Prueba' : 'Practica'}>
       <ProgressSteps label="Ejercicio" total={exercises.length} current={index} results={session.results} />
-      <div className="stage-board">
-        <h2>{content.prompt(exercise)}</h2>
+      <div className="stage-board" ref={board}>
+        <div className="statement">
+          <h2>{content.prompt(exercise)}</h2>
+          <ReadAloud text={statement} />
+        </div>
         <Exercise
           key={index}
           exercise={exercise}

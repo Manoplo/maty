@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-12-03
+Última actualización: 2026-12-07
 
 ## Cómo usar este documento
 
@@ -35,6 +35,7 @@ Maty es una aplicación web para que niñas y niños de primaria aprendan y prac
 - Publicada en internet y abierta a cualquiera: sin cuentas, sin backend, sin analítica ni peticiones a terceros.
 - Interfaz y contenido en español (es-ES), con textos adaptados a chica o chico.
 - Escritorio y tablet, con uso táctil (controles de 48 px como mínimo).
+- Lectura en voz alta de lo que dice Maty y de los enunciados, solo al tocar el altavoz y con las voces del dispositivo.
 - Accesibilidad WCAG AA y respeto a `prefers-reduced-motion`.
 
 ### Orden de cursos
@@ -178,6 +179,13 @@ Reglas generales:
 | Serie sin superar | Anima a repetir | Ninguno |
 
 Los sonidos se generan en el navegador y se silencian por perfil. Las frases comunes están en `src/data/maty-lines.ts`.
+
+### Lectura en voz alta
+
+- Un botón de altavoz junto al bocadillo de Maty y junto al enunciado. Solo lee al tocarlo.
+- Del enunciado se leen la pregunta y, si los hay, el problema, la cuenta o el número en letras. No se leen las opciones ni las cuentas en vertical.
+- Usa una voz en español instalada en el dispositivo, de España si la hay. Sin ella, o con el sonido quitado, el botón no aparece.
+- Los signos y las unidades se dicen con palabras (`src/lib/speech-text.ts`, con tests).
 
 ### Cómo se construye un módulo
 
@@ -622,6 +630,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | D-37 | 2026-12-03 | Ajustes en dos sitios: el engranaje de cada perfil y la zona de mayores en «¿Quién va a jugar?» |
 | D-38 | 2026-12-03 | La zona de mayores se protege con una multiplicación difícil, sin contraseñas |
 | D-39 | 2026-12-03 | Temas de colores por perfil: cuatro estaciones libres y uno más por cada logro secreto |
+| D-40 | 2026-12-07 | Lectura en voz alta con las voces locales del dispositivo (nunca las que envían el texto a un servidor), antes de los módulos de 1.º |
 
 ---
 
@@ -701,7 +710,7 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | I-02 | Zona de mayores con progreso y errores frecuentes | En espera |
 | I-03 | Repaso de fallos | En espera |
 | I-04 | Dificultad que se ajusta sola | En espera |
-| I-06 | Leer en voz alta (importante para 1.º) | En espera |
+| I-06 | Leer en voz alta (importante para 1.º) | **Validada** (D-40) |
 | I-07 | Pistas visuales de Maty | En espera |
 | I-08 | Problemas con enunciado generados | En espera |
 | I-09 | Accesorios para Maty | En espera |
@@ -742,3 +751,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | 2026-12-03 | Logros y recompensas, primera versión |
 | 2026-12-03 | Ajustes del perfil y zona de mayores: copias de seguridad, borrados, instalación y movimiento |
 | 2026-12-03 | Temas de colores: estaciones y temas secretos |
+| 2026-12-07 | Lectura en voz alta, primera versión (falta revisión del autor y probarla en tablet) |
