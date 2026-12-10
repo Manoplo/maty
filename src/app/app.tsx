@@ -25,6 +25,7 @@ import {
   type Saved,
 } from '../lib/saved-data'
 import { commit, load } from '../lib/storage'
+import { SoundContext } from '../lib/sound-context'
 import { AdultsView } from '../views/adults-view/adults-view'
 import { HomeView } from '../views/home-view/home-view'
 import { UpdateNeeded } from '../views/update-needed/update-needed'
@@ -80,29 +81,31 @@ export function App() {
         <UpdateNeeded />
       ) : profile ? (
         <MatyLookContext value={profile.look}>
-          <HomeView
-            key={profile.id}
-            profile={profile}
-            profiles={data.profiles}
-            onEdit={(details) => change((d) => saveProfile(d, profile.id, details))}
-            onLeave={() => setCurrentId(null)}
-            onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
-            onSaveSession={(m, session, fact) =>
-              change((d) =>
-                withFact(saveSession(d, profile.id, m.id, session, new Date().toISOString()), profile.id, fact),
-              )
-            }
-            onAccount={(op, session, correct, fact) =>
-              change((d) => withFact(recordAccount(d, profile.id, op, session, correct), profile.id, fact))
-            }
-            onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
-            onFact={(a, b, correct) => change((d) => recordFact(d, profile.id, a, b, correct))}
-            onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
-            onSeen={(ids) => change((d) => markSeen(d, profile.id, ids))}
-            onAdopt={(achievement) => change((d) => adoptAchievement(d, profile.id, achievement))}
-            onTheme={(id) => change((d) => setTheme(d, profile.id, id))}
-            onWear={(reward) => change((d) => wearReward(d, profile.id, reward))}
-          />
+          <SoundContext value={profile.sound}>
+            <HomeView
+              key={profile.id}
+              profile={profile}
+              profiles={data.profiles}
+              onEdit={(details) => change((d) => saveProfile(d, profile.id, details))}
+              onLeave={() => setCurrentId(null)}
+              onMaster={(m) => change((d) => completeModule(d, profile.id, m.id, new Date().toISOString()))}
+              onSaveSession={(m, session, fact) =>
+                change((d) =>
+                  withFact(saveSession(d, profile.id, m.id, session, new Date().toISOString()), profile.id, fact),
+                )
+              }
+              onAccount={(op, session, correct, fact) =>
+                change((d) => withFact(recordAccount(d, profile.id, op, session, correct), profile.id, fact))
+              }
+              onMethod={(method) => change((d) => setSubtraction(d, profile.id, method))}
+              onFact={(a, b, correct) => change((d) => recordFact(d, profile.id, a, b, correct))}
+              onSound={(sound) => change((d) => setSound(d, profile.id, sound))}
+              onSeen={(ids) => change((d) => markSeen(d, profile.id, ids))}
+              onAdopt={(achievement) => change((d) => adoptAchievement(d, profile.id, achievement))}
+              onTheme={(id) => change((d) => setTheme(d, profile.id, id))}
+              onWear={(reward) => change((d) => wearReward(d, profile.id, reward))}
+            />
+          </SoundContext>
         </MatyLookContext>
       ) : adults ? (
         <AdultsView

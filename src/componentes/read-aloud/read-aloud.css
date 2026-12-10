@@ -1,0 +1,2 @@
+.read-aloud { flex: none; display: grid; place-items: center; width: 3.4rem; padding: 0; }
+.read-aloud svg { width: 1.8rem; fill: currentColor; }
