@@ -1,0 +1,2 @@
+.remove-scene { --thing: 3rem; display: grid; justify-items: center; gap: 2rem; }
+.remove-scene > b { font-size: 2rem; }

@@ -1,0 +1,3 @@
+.minus-sign-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+.minus-sign-scene span { display: grid; justify-items: center; }
+.minus-sign-scene b { font-size: 3.4rem; }

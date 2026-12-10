@@ -1,0 +1,2 @@
+.digit-options .answer-options { display: grid; grid-template-columns: repeat(5, 1fr); }
+.digit-options .answer-options button { min-width: 3.5rem; min-height: 3.5rem; }

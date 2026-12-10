@@ -1,0 +1,2 @@
+.count-scene { --thing: 3.4rem; display: grid; justify-items: center; gap: 2rem; }
+.count-scene > b { font-size: 2rem; }

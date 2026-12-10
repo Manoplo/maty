@@ -1,0 +1,8 @@
+@import '../../features/lesson-steps/beats.css';
+
+.counters { display: inline-grid; grid-template-columns: repeat(5, var(--thing, 2.4rem)); justify-content: center; gap: 0.5rem; vertical-align: middle; }
+.counters > span { position: relative; display: grid; justify-items: center; align-content: center; min-height: var(--thing, 2.4rem); }
+.counters svg { width: 100%; }
+.counters b { font-size: 1.1rem; }
+.counters .crossed svg { opacity: 0.4; }
+.counters .crossed::after { content: ''; position: absolute; inset: 45% -5% auto; height: 5px; background: var(--ink); rotate: -35deg; }

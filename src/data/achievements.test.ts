@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { achievementProgress, ACHIEVEMENTS, isEarned, type Practice } from './achievements'
-import { LESSON_IDS, MODULES } from './curriculum'
+import { MODULES } from './curriculum'
 import { DEFAULT_LOOK, isEquipped, REWARDS, toggleLook } from './rewards'
 import { FACT_KEYS, FACTORS, factKey, MASTERY } from './times-table'
 
@@ -48,12 +48,12 @@ describe('logros de módulos', () => {
   })
 
   it('no cuentan los módulos de ejemplo', () => {
-    expect(earned({ ...nothing, modules: done(MODULES[1].map((m) => m.id)) })).toEqual([])
+    expect(earned({ ...nothing, modules: done(MODULES[4].map((m) => m.id)) })).toEqual([])
   })
 
   it('dice cuánto falta para el curso', () => {
     const practice = { ...nothing, modules: done(third.slice(0, 3)) }
-    expect(achievementProgress(practice, find('modules-course'))).toEqual({ current: 3, goal: LESSON_IDS.size })
+    expect(achievementProgress(practice, find('modules-course'))).toEqual({ current: 3, goal: third.length })
   })
 })
 

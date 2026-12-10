@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-12-07
+Última actualización: 2026-12-10
 
 ## Cómo usar este documento
 
@@ -69,14 +69,16 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 13: Mitades y fracciones | Revisada | |
 | Módulo 14: Gráficos y azar | Revisada | |
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
-| Módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
+| Módulo 1 de 1.º: Los números hasta el 9 | Primera versión | Falta revisión del autor |
+| Módulo 2 de 1.º: Sumar y restar hasta 9 | Primera versión | Falta revisión del autor |
+| Resto de módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
 | Logros y recompensas | Primera versión | Falta revisión del autor |
 | Ajustes y zona de mayores | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14, de cuentas, de la tabla y logros |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14 de 3.º y 1 y 2 de 1.º, de cuentas, de la tabla y logros |
 
 ### Deuda conocida
 
@@ -451,7 +453,14 @@ Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir 
 
 ### 1.º
 
-Sus módulos empiezan después de la primera versión de logros (D-32). Los temas están por definir; lo que hay en el código es de ejemplo.
+Sigue el currículo de la Comunidad de Madrid (Decreto 89/2014, modificado por el 17/2018), tomado de la [programación de 1.º](https://site.educa.madrid.org/cp.sanjuanbautista.madrid//wp-content/uploads/cp.sanjuanbautista.madrid/2021/12/1o-MATEMATICAS-21-22.pdf). La programación da los contenidos del curso entero y solo los títulos de sus 12 unidades, así que el reparto en módulos es propuesta propia. Los módulos 3 en adelante siguen siendo de ejemplo.
+
+| N.º | Módulo | Contenidos del currículo | Mira | Practica |
+| --- | --- | --- | --- | --- |
+| 1 | Los números hasta el 9 | Recuento, grafía y nombre, anterior y posterior, mayor, menor e igual, orden, ordinales hasta décimo | Contar peces, cifras y nombres, recta, comparar, escalera, fila | Contar, elegir grupo, leer el nombre, anterior o posterior, mayor o menor, dónde hay más, ordenar y puestos |
+| 2 | Sumar y restar hasta 9 | Adición y sustracción, propiedad conmutativa de la suma, series, problemas de una sola operación | Juntar, quitar, signos, cambiar el orden, recta, problema | Con dibujos, en cifras, conmutativa, serie y dos problemas |
+
+Se responde tocando (cifras del 0 al 9, sin teclado ni «Comprobar», salvo al ordenar) y los enunciados son cortos y se pueden escuchar.
 
 ---
 
@@ -683,7 +692,9 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 - [x] Sistema de logros y recompensas, primera versión (D-31 a D-36; falta revisión del autor)
 
 ### F7 — 1.º
-- [ ] Definir temas y producir módulos, después de la primera versión de logros (D-32)
+- [x] Módulo 1: Los números hasta el 9 (falta revisión del autor)
+- [x] Módulo 2: Sumar y restar hasta 9 (falta revisión del autor)
+- [ ] Definir y producir el resto de módulos
 
 **MVP:** F1 a F5. Los logros pasan al final de F6.
 
@@ -752,3 +763,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | 2026-12-03 | Ajustes del perfil y zona de mayores: copias de seguridad, borrados, instalación y movimiento |
 | 2026-12-03 | Temas de colores: estaciones y temas secretos |
 | 2026-12-07 | Lectura en voz alta, primera versión (falta revisión del autor y probarla en tablet) |
+| 2026-12-10 | Módulos 1 y 2 de 1.º: los números hasta el 9, sumar y restar hasta 9 |

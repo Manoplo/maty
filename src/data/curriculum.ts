@@ -29,12 +29,28 @@ const THIRD: Module[] = [
   { id: 'c3-graficos-azar', title: 'Gráficos y azar' },
 ]
 
-/** Módulos con lección hecha. Los de los demás cursos son de ejemplo. */
-export const LESSON_IDS: ReadonlySet<string> = new Set(THIRD.map((m) => m.id))
+// 1.º sigue el currículo de la Comunidad de Madrid. Los dos primeros tienen lección;
+// el resto son de ejemplo y conservan sus ids.
+const FIRST_LESSONS: Module[] = [
+  { id: 'c1-numeros-9', title: 'Los números hasta el 9' },
+  { id: 'c1-sumas-restas-9', title: 'Sumar y restar hasta 9' },
+]
 
-// El resto de cursos siguen con módulos de ejemplo.
+const FIRST: Module[] = [
+  ...FIRST_LESSONS,
+  { id: 'c1-m3', title: 'Los números hasta el 99' },
+  { id: 'c1-m4', title: 'Delante, detrás, cerca y lejos' },
+  { id: 'c1-m5', title: 'Largo, corto y ancho' },
+  { id: 'c1-m6', title: 'Figuras planas' },
+  { id: 'c1-m7', title: 'Los días y las horas' },
+]
+
+/** Módulos con lección hecha. Los demás son de ejemplo. */
+export const LESSON_IDS: ReadonlySet<string> = new Set([...FIRST_LESSONS, ...THIRD].map((m) => m.id))
+
+// Los cursos sin empezar siguen con módulos de ejemplo.
 export const MODULES: Record<Course, Module[]> = {
-  1: make(1, ['Contar hasta 20', 'Los números hasta el 99', 'Sumar sin llevar', 'Restar con dibujos', 'Más que, menos que', 'Figuras planas', 'Las horas en punto']),
+  1: FIRST,
   2: make(2, ['Decenas y unidades', 'Sumas con llevadas', 'Restas con llevadas', 'Las tablas del 2, 5 y 10', 'Medir con la regla', 'Monedas y euros', 'Figuras y cuerpos']),
   3: THIRD,
   4: make(4, ['Números hasta 100.000', 'Multiplicar por dos cifras', 'Dividir entre una cifra', 'Fracciones', 'Decimales y euros', 'Ángulos', 'Perímetro']),
