@@ -69,3 +69,7 @@ Solo testear funciones de utilidad con lógica que importe (generadores de cuent
 
 No escribir tests de React Testing Library ni de renderizado. Si no hay lógica útil que cubrir, no crear tests.
 
+
+## Agentes
+
+@AGENTS.md
