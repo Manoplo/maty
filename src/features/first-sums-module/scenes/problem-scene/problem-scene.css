@@ -1,0 +1,4 @@
+.first-problem { display: grid; justify-items: center; gap: 1.8rem; }
+.first-problem > p { max-width: 28ch; font-size: clamp(1.2rem, 3.5vw, 1.5rem); font-weight: 700; }
+.first-problem ol { display: grid; gap: 0.8rem; padding: 0; list-style: none; }
+.first-problem li { padding: 0.3rem 0.8rem; background: var(--sun); }

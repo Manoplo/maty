@@ -3,7 +3,7 @@ import { NumberPad } from '../../../componentes/number-pad/number-pad'
 import type { NumbersAnswer, NumbersExercise as Exercise, Sign } from '../../../data/generate-numbers'
 import { formatNumber, numberToWords, partsOf } from '../../../lib/format-number'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { OrderPicker } from '../order-picker/order-picker'
+import { OrderPicker } from '../../../componentes/order-picker/order-picker'
 import { PlaceBuilder } from '../place-builder/place-builder'
 import './numbers-exercise.css'
 

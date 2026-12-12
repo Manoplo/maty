@@ -1,0 +1,5 @@
+.first-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-block: 1rem; }
+.first-groups > .counters { padding: 0.8rem; border: 4px dashed var(--ink); }
+.first-queue { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.first-queue button { display: grid; place-items: center; width: 4rem; padding: 0 0.5rem; }
+.first-queue svg { width: 100%; }

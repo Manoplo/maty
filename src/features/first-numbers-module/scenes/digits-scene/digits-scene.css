@@ -1,0 +1,3 @@
+.digits-scene { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; padding: 0; list-style: none; }
+.digits-scene li { display: grid; padding: 0.5rem; background: var(--water-soft); }
+.digits-scene b { font-size: 2.6rem; }

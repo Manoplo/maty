@@ -1,0 +1,2 @@
+.first-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-block: 1rem; }
+.first-sum > b { font-size: 2.4rem; }

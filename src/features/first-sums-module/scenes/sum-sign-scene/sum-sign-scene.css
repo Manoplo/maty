@@ -1,0 +1,3 @@
+.sum-sign-scene { --thing: 1.5rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 1.2rem; }
+.sum-sign-scene span { display: grid; justify-items: center; gap: 0.8rem; }
+.sum-sign-scene b { font-size: 3rem; }

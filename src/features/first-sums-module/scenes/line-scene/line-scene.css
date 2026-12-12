@@ -1,0 +1,2 @@
+.line-scene { display: grid; justify-items: center; gap: 0.5rem; width: 100%; }
+.line-scene > b { font-size: 1.8rem; }

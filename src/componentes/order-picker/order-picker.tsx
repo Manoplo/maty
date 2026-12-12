@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatNumber } from '../../../lib/format-number'
+import { formatNumber } from '../../lib/format-number'
 import './order-picker.css'
 
 /** Se tocan los números en orden; tocar uno colocado lo devuelve. */

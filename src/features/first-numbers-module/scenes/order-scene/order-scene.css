@@ -1,0 +1,4 @@
+.first-order { display: flex; align-items: flex-end; justify-content: center; gap: 0.8rem; }
+.first-order span { display: grid; justify-items: center; gap: 0.4rem; }
+.first-order i { width: 3.5rem; background: var(--water); }
+.first-order b { font-size: 2rem; }

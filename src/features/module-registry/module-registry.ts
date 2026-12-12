@@ -2,6 +2,8 @@ import type { SubtractionMethod } from '../../lib/account-session'
 import { capacityModule } from '../capacity-module/capacity-module'
 import { chartsModule } from '../charts-module/charts-module'
 import { divisionsModule } from '../divisions-module/divisions-module'
+import { firstNumbersModule } from '../first-numbers-module/first-numbers-module'
+import { firstSumsModule } from '../first-sums-module/first-sums-module'
 import { fractionsModule } from '../fractions-module/fractions-module'
 import { lengthsModule } from '../lengths-module/lengths-module'
 import { linesModule } from '../lines-module/lines-module'
@@ -21,6 +23,8 @@ interface Options {
 
 /** Los módulos con contenido, por su id en `curriculum.ts`. */
 const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent>> = {
+  'c1-numeros-9': () => firstNumbersModule,
+  'c1-sumas-restas-9': () => firstSumsModule,
   'c3-numeros': () => numbersModule,
   'c3-sumas-restas': ({ method }) => sumsModule(method),
   'c3-rectas-angulos': () => linesModule,
