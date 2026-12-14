@@ -1,0 +1,8 @@
+.around-box { display: grid; grid-template-columns: repeat(3, 5.5rem); grid-template-rows: repeat(3, 5.5rem); gap: 0.5rem; place-items: center; }
+.around-box .box { grid-area: 2 / 2; width: 100%; height: 100%; background: var(--sun); border: 4px solid var(--ink); }
+.around-box .encima { grid-area: 1 / 2; }
+.around-box .debajo { grid-area: 3 / 2; }
+.around-box .izquierda { grid-area: 2 / 1; }
+.around-box .derecha { grid-area: 2 / 3; }
+.around-box button { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; padding: 0.5rem; }
+.around-box svg { width: 4rem; }

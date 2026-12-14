@@ -1,0 +1,4 @@
+.first-half { display: flex; gap: 2.5rem; }
+.first-half figure { display: grid; justify-items: center; gap: 0.6rem; margin: 0; }
+.first-half .part-square { width: 7rem; }
+.first-half figcaption { font-size: 1.5rem; font-weight: 700; }

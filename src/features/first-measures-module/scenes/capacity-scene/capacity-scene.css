@@ -1,0 +1,5 @@
+.first-capacity { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.first-capacity .glass { width: 6rem; }
+.first-capacity ol { display: flex; gap: 0.8rem; padding: 0; list-style: none; }
+.first-capacity li { display: grid; justify-items: center; }
+.first-capacity p { flex-basis: 100%; font-size: 1.6rem; font-weight: 700; }

@@ -2,8 +2,13 @@ import type { SubtractionMethod } from '../../lib/account-session'
 import { capacityModule } from '../capacity-module/capacity-module'
 import { chartsModule } from '../charts-module/charts-module'
 import { divisionsModule } from '../divisions-module/divisions-module'
+import { firstColumnsModule } from '../first-columns-module/first-columns-module'
+import { firstGroupsModule } from '../first-groups-module/first-groups-module'
+import { firstMeasuresModule } from '../first-measures-module/first-measures-module'
 import { firstNumbersModule } from '../first-numbers-module/first-numbers-module'
+import { firstSpaceModule } from '../first-space-module/first-space-module'
 import { firstSumsModule } from '../first-sums-module/first-sums-module'
+import { firstTensModule } from '../first-tens-module/first-tens-module'
 import { fractionsModule } from '../fractions-module/fractions-module'
 import { lengthsModule } from '../lengths-module/lengths-module'
 import { linesModule } from '../lines-module/lines-module'
@@ -25,6 +30,11 @@ interface Options {
 const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent>> = {
   'c1-numeros-9': () => firstNumbersModule,
   'c1-sumas-restas-9': () => firstSumsModule,
+  'c1-decenas': () => firstTensModule,
+  'c1-sumas-restas-99': ({ method }) => firstColumnsModule(method),
+  'c1-grupos-iguales': () => firstGroupsModule,
+  'c1-medir': () => firstMeasuresModule,
+  'c1-orientacion': () => firstSpaceModule,
   'c3-numeros': () => numbersModule,
   'c3-sumas-restas': ({ method }) => sumsModule(method),
   'c3-rectas-angulos': () => linesModule,

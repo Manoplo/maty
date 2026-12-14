@@ -1,0 +1,3 @@
+.first-tracks { display: grid; gap: 0.8rem; justify-items: center; }
+.first-tracks button { display: grid; place-items: center; min-height: 4rem; padding: 0.4rem 0.8rem; }
+.first-tracks button:disabled { opacity: 0.5; cursor: default; }

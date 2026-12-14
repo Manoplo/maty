@@ -1,0 +1,4 @@
+.first-group-scene { --u: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.first-group-scene .cubes { display: flex; flex-wrap: wrap; gap: 0.3rem; max-width: 12rem; }
+.first-group-scene b { font-size: 2.6rem; }
+.first-group-scene p { flex-basis: 100%; font-weight: 700; font-size: 1.5rem; }

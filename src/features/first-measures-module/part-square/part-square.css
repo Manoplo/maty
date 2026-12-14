@@ -1,0 +1,4 @@
+.part-square { width: 5rem; }
+.part-square .paint { fill: var(--sun); }
+.part-square .frame { fill: none; stroke: var(--ink); stroke-width: 4; }
+.part-square .cut { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 8 4; }

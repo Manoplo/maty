@@ -1,0 +1,3 @@
+.first-depth { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+.first-depth figure { display: grid; justify-items: center; gap: 1.2rem; margin: 0; }
+.first-depth figcaption { font-size: 1.5rem; font-weight: 700; }

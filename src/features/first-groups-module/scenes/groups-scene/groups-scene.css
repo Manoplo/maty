@@ -1,0 +1,5 @@
+.first-groups-scene { --thing: 2.6rem; display: grid; justify-items: center; gap: 1.6rem; }
+.first-groups-scene .plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.first-groups-scene .plate { padding: 0.8rem; border: 4px dashed var(--ink); }
+.first-groups-scene .plate .counters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--thing); }
+.first-groups-scene b { font-size: 2rem; }

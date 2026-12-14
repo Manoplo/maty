@@ -1,0 +1,2 @@
+.first-region { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 0; list-style: none; }
+.first-region li { display: grid; justify-items: center; gap: 0.6rem; font-size: 1.4rem; }

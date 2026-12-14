@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-12-10
+Última actualización: 2026-12-14
 
 ## Cómo usar este documento
 
@@ -71,6 +71,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Tabla pitagórica | Primera versión | Falta revisión del autor |
 | Módulo 1 de 1.º: Los números hasta el 9 | Primera versión | Falta revisión del autor |
 | Módulo 2 de 1.º: Sumar y restar hasta 9 | Primera versión | Falta revisión del autor |
+| Módulos 3 a 7 de 1.º: Números hasta el 99, Sumas y restas hasta 99, Sumar igual y repartir, Medir y comparar, Delante, detrás, cerca y lejos | Primera versión | Falta revisión del autor |
 | Resto de módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
@@ -78,7 +79,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Ajustes y zona de mayores | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14 de 3.º y 1 y 2 de 1.º, de cuentas, de la tabla y logros |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14 de 3.º y 1 a 7 de 1.º, de cuentas, de la tabla y logros |
 
 ### Deuda conocida
 
@@ -453,12 +454,17 @@ Todavía no se ha dado en clase. Se explica de la forma más sencilla: repartir 
 
 ### 1.º
 
-Sigue el currículo de la Comunidad de Madrid (Decreto 89/2014, modificado por el 17/2018), tomado de la [programación de 1.º](https://site.educa.madrid.org/cp.sanjuanbautista.madrid//wp-content/uploads/cp.sanjuanbautista.madrid/2021/12/1o-MATEMATICAS-21-22.pdf). La programación da los contenidos del curso entero y solo los títulos de sus 12 unidades, así que el reparto en módulos es propuesta propia. Los módulos 3 en adelante siguen siendo de ejemplo.
+Sigue el currículo de la Comunidad de Madrid (Decreto 89/2014, modificado por el 17/2018), tomado de la [programación de 1.º](https://site.educa.madrid.org/cp.sanjuanbautista.madrid//wp-content/uploads/cp.sanjuanbautista.madrid/2021/12/1o-MATEMATICAS-21-22.pdf). La programación da los contenidos del curso entero y solo los títulos de sus 12 unidades, así que el reparto en módulos es propuesta propia. Los módulos 8 en adelante siguen siendo de ejemplo.
 
 | N.º | Módulo | Contenidos del currículo | Mira | Practica |
 | --- | --- | --- | --- | --- |
 | 1 | Los números hasta el 9 | Recuento, grafía y nombre, anterior y posterior, mayor, menor e igual, orden, ordinales hasta décimo | Contar peces, cifras y nombres, recta, comparar, escalera, fila | Contar, elegir grupo, leer el nombre, anterior o posterior, mayor o menor, dónde hay más, ordenar y puestos |
 | 2 | Sumar y restar hasta 9 | Adición y sustracción, propiedad conmutativa de la suma, series, problemas de una sola operación | Juntar, quitar, signos, cambiar el orden, recta, problema | Con dibujos, en cifras, conmutativa, serie y dos problemas |
+| 3 | Los números hasta el 99 | Unidad y decena, valor posicional, descomposición aditiva, anterior y posterior, orden, pares e impares, contar de diez en diez | Cubos que forman una barra, 34 en decenas y unidades, recta de diez en diez, anterior y posterior, comparar decenas, parejas | Construir con barras, leer barras, cifra de cada posición, componer y descomponer, nombre del número, anterior o posterior, mayor o menor, de diez en diez, par o impar, ordenar (diez de los once tipos) |
+| 4 | Sumas y restas hasta 99 | Algoritmos de suma y resta, propiedad conmutativa, cálculo mental, problemas de una sola orden | Barras y cubos, cuenta en vertical, llevada, resta, desagrupar una decena, sumar decenas de cabeza, problema | Cuatro cuentas en vertical (con y sin llevadas), dos de cabeza, completar la decena, conmutativa y dos problemas |
+| 5 | Sumar igual y repartir | Multiplicación como suma de sumandos iguales y viceversa, propiedad conmutativa, inicio de las tablas del 2, 5 y 10, lenguaje del reparto | Grupos iguales, de la suma a la multiplicación, filas y columnas, tabla del 2, del 5 y del 10, repartir, hacer grupos | Total de grupos, suma a multiplicación, productos, cuadrícula, conmutativa, seguir una tabla, repartir en platos y dos problemas |
+| 6 | Medir y comparar | Grande, mediano y pequeño; largo y corto; ancho y estrecho; entero y mitad; medidas con unidades no convencionales; capacidad por trasvases; peso | Peces de tres tamaños, cintas y rectángulos, entero y mitad, cinta sobre cubos, vasos en una jarra, balanza | Un ejercicio de cada tipo: tamaño, cinta, ancho, mitad, entero o mitad, medir en cubos, comparar palmos, vaso con más agua, vasos en la jarra y qué pesa más |
+| 7 | Delante, detrás, cerca y lejos | Delante y detrás, encima y debajo, cerca y lejos, izquierda y derecha, interior, exterior y frontera, recorridos | Encima y debajo, delante y detrás, izquierda y derecha, cerca y lejos, círculo, camino en cuadrícula | Encima o debajo, a un lado, delante o detrás, lo más cercano o lejano, dentro o fuera, dónde está, seguir un camino y hacia dónde ir |
 
 Se responde tocando (cifras del 0 al 9, sin teclado ni «Comprobar», salvo al ordenar) y los enunciados son cortos y se pueden escuchar.
 
@@ -694,7 +700,12 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 ### F7 — 1.º
 - [x] Módulo 1: Los números hasta el 9 (falta revisión del autor)
 - [x] Módulo 2: Sumar y restar hasta 9 (falta revisión del autor)
-- [ ] Definir y producir el resto de módulos
+- [x] Módulo 3: Los números hasta el 99 (falta revisión del autor)
+- [x] Módulo 4: Sumas y restas hasta 99 (falta revisión del autor)
+- [x] Módulo 5: Sumar igual y repartir (falta revisión del autor)
+- [x] Módulo 6: Medir y comparar (falta revisión del autor)
+- [x] Módulo 7: Delante, detrás, cerca y lejos (falta revisión del autor)
+- [ ] Definir y producir el resto de módulos: figuras y cuerpos, el tiempo y el dinero, recuento y gráficos
 
 **MVP:** F1 a F5. Los logros pasan al final de F6.
 
@@ -764,3 +775,5 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | 2026-12-03 | Temas de colores: estaciones y temas secretos |
 | 2026-12-07 | Lectura en voz alta, primera versión (falta revisión del autor y probarla en tablet) |
 | 2026-12-10 | Módulos 1 y 2 de 1.º: los números hasta el 9, sumar y restar hasta 9 |
+| 2026-12-13 | Módulos 3 a 6 de 1.º: números hasta el 99, sumas y restas hasta 99, sumar igual y repartir, medir y comparar |
+| 2026-12-14 | Módulo 7 de 1.º: delante, detrás, cerca y lejos |

@@ -1,0 +1,4 @@
+.first-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1.5rem; padding: 0; list-style: none; }
+.first-sizes li { display: grid; justify-items: center; gap: 0.5rem; }
+.first-sizes svg { width: 100%; }
+.first-sizes b { font-size: 1.4rem; }
