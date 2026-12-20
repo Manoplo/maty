@@ -1,0 +1,7 @@
+@import '../../lesson-steps/beats.css';
+
+.measure-row { --cell: 2.4rem; position: relative; display: grid; gap: 0.3rem; width: calc(var(--cell) * 10); max-width: 100%; }
+.measure-row .ribbon { width: calc(var(--cell) * var(--cells)); height: 1.4rem; background: var(--accent); box-shadow: var(--frame); }
+.measure-row .cells { display: grid; grid-template-columns: repeat(10, 1fr); }
+.measure-row .cells i { aspect-ratio: 1; background: var(--water); border: 2px solid var(--paper); }
+.measure-row b { justify-self: start; }

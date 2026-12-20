@@ -1,0 +1,4 @@
+.first-carry { --u: 0.9rem; display: grid; justify-items: center; gap: 1.4rem; }
+.first-carry .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1rem; }
+.first-carry .cubes { display: flex; flex-wrap: wrap; gap: 0.3rem; max-width: 9rem; }
+.first-carry .row > b { font-size: 2.2rem; }

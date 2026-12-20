@@ -1,0 +1,4 @@
+.grid-board { --cell: clamp(3.2rem, 14vw, 4.5rem); display: grid; justify-content: center; gap: 4px; padding: 4px; background: var(--ink); width: max-content; max-width: 100%; }
+.grid-board > * { display: grid; place-items: center; height: var(--cell); margin: 0; padding: 0.3rem; border: 0; background: var(--paper); font: 700 1.6rem/1 var(--text); color: var(--ink); }
+.grid-board button:enabled:hover { background: var(--water-soft); }
+.grid-board svg { width: 100%; }

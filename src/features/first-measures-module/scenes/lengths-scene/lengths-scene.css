@@ -1,0 +1,5 @@
+.first-lengths { display: grid; gap: 1rem; justify-items: start; }
+.first-lengths p { display: flex; align-items: center; gap: 1rem; }
+.first-lengths .bar { display: block; height: 1.3rem; background: var(--accent); }
+.first-lengths .rect { display: block; height: 2.6rem; background: var(--water); }
+.first-lengths b { font-size: 1.4rem; }

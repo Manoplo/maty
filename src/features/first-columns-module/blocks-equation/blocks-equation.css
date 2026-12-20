@@ -1,0 +1,5 @@
+.blocks-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.2rem; }
+.blocks-equation .tens-units { --u: 0.45rem; gap: 0.6rem; }
+.blocks-equation .tens-units li { min-width: 4rem; padding: 0.4rem; }
+.blocks-equation .tens-units b { font-size: 1.6rem; }
+.blocks-equation > b { font-size: 2.4rem; }

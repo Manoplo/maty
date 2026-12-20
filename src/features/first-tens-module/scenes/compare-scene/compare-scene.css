@@ -1,0 +1,3 @@
+.first-tens-compare { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 1.5rem 2.5rem; }
+.first-tens-compare .tens-units { --u: 0.55rem; }
+.first-tens-compare p { flex-basis: 100%; font-size: 1.3rem; }

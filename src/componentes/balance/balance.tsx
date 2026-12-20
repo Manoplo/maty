@@ -1,4 +1,4 @@
-import { at } from '../../../lib/at'
+import { at } from '../../lib/at'
 import './balance.css'
 
 const PIVOT = { x: 200, y: 60 }

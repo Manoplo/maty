@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Balance } from '../../balance/balance'
+import { Balance } from '../../../../componentes/balance/balance'
 import '../jug-scene/jug-scene.css'
 
 export function CompareScene() {

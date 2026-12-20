@@ -1,0 +1,3 @@
+.first-decompose { display: grid; justify-items: center; gap: 1.2rem; }
+.first-decompose b { font-size: 4rem; line-height: 1; }
+.first-decompose p { padding: 0.2rem 0.8rem; background: var(--sun); font-size: 1.8rem; font-weight: 700; }

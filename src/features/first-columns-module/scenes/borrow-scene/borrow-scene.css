@@ -1,0 +1,4 @@
+.first-borrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 0; list-style: none; }
+.first-borrow li { display: grid; justify-items: center; gap: 0.6rem; max-width: 11rem; }
+.first-borrow .tens-units { --u: 0.45rem; gap: 0.5rem; }
+.first-borrow .tens-units li { min-width: 3.4rem; padding: 0.3rem; }

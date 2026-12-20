@@ -1,0 +1,3 @@
+.first-times { display: grid; gap: 1rem; padding: 0; list-style: none; }
+.first-times li { padding: 0.3rem 1.2rem; background: var(--sun); font-size: 2.2rem; font-weight: 700; }
+.first-times li:last-child { background: var(--water-soft); }

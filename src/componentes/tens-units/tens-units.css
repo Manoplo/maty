@@ -1,0 +1,9 @@
+@import '../../features/lesson-steps/beats.css';
+
+.tens-units { --u: 0.8rem; display: flex; justify-content: center; gap: clamp(1rem, 5vw, 2.5rem); padding: 0; list-style: none; }
+.tens-units li { display: grid; justify-items: center; align-content: start; gap: 0.6rem; min-width: 7rem; padding: 0.6rem; background: var(--water-soft); }
+.tens-units .name { font-weight: 700; }
+.tens-units .pieces { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0.3rem; min-height: calc(var(--u) * 10); }
+.tens-units .units .pieces { max-width: calc(var(--u) * 7); }
+.tens-units b { font-size: 2.4rem; line-height: 1; }
+.tens-units .steppers { display: flex; gap: 0.5rem; }

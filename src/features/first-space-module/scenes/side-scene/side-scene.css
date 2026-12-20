@@ -1,0 +1,2 @@
+.first-side { display: grid; justify-items: center; font-size: 1.5rem; }
+.first-side p { display: flex; justify-content: space-between; gap: 3rem; }

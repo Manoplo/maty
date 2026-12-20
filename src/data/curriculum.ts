@@ -29,20 +29,23 @@ const THIRD: Module[] = [
   { id: 'c3-graficos-azar', title: 'Gráficos y azar' },
 ]
 
-// 1.º sigue el currículo de la Comunidad de Madrid. Los dos primeros tienen lección;
+// 1.º sigue el currículo de la Comunidad de Madrid. Los siete primeros tienen lección;
 // el resto son de ejemplo y conservan sus ids.
 const FIRST_LESSONS: Module[] = [
   { id: 'c1-numeros-9', title: 'Los números hasta el 9' },
   { id: 'c1-sumas-restas-9', title: 'Sumar y restar hasta 9' },
+  { id: 'c1-decenas', title: 'Los números hasta el 99' },
+  { id: 'c1-sumas-restas-99', title: 'Sumas y restas hasta 99' },
+  { id: 'c1-grupos-iguales', title: 'Sumar igual y repartir' },
+  { id: 'c1-medir', title: 'Medir y comparar' },
+  { id: 'c1-orientacion', title: 'Delante, detrás, cerca y lejos' },
 ]
 
 const FIRST: Module[] = [
   ...FIRST_LESSONS,
-  { id: 'c1-m3', title: 'Los números hasta el 99' },
-  { id: 'c1-m4', title: 'Delante, detrás, cerca y lejos' },
-  { id: 'c1-m5', title: 'Largo, corto y ancho' },
   { id: 'c1-m6', title: 'Figuras planas' },
   { id: 'c1-m7', title: 'Los días y las horas' },
+  { id: 'c1-m8', title: 'Recuento y gráficos' },
 ]
 
 /** Módulos con lección hecha. Los demás son de ejemplo. */

@@ -1,0 +1,6 @@
+.region-circle { position: relative; width: 14rem; height: 10rem; }
+.region-circle .circle { position: absolute; left: 0; top: 0; width: 10rem; height: 10rem; border: 6px solid var(--ink); border-radius: 50%; background: var(--water-soft); }
+.region-circle svg { position: absolute; top: 3.7rem; width: 3rem; }
+.region-circle.dentro svg { left: 3.5rem; }
+.region-circle.borde svg { left: 8.2rem; }
+.region-circle.fuera svg { left: 11rem; }
