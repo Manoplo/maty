@@ -70,6 +70,10 @@ Solo testear funciones de utilidad con lógica que importe (generadores de cuent
 No escribir tests de React Testing Library ni de renderizado. Si no hay lógica útil que cubrir, no crear tests.
 
 
+## Contribuir
+
+El flujo de issues y pull requests está en `CONTRIBUTING.md`.
+
 ## Agentes
 
 @AGENTS.md

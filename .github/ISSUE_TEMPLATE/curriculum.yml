@@ -1,0 +1,40 @@
+name: Contenido o dificultad
+description: Un enunciado, un rango, una explicación o un nivel que no encaja.
+title: "contenido: "
+labels: ["curriculum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Maty sigue el currículo de Primaria. Cuenta el curso, el módulo y por qué la pregunta o la explicación no encaja.
+        Si una niña o un niño lo ha probado, basta con el curso y la fecha: no hace falta su nombre.
+  - type: input
+    id: donde
+    attributes:
+      label: Dónde
+      description: Curso, módulo y, si puedes, el archivo o el tipo de ejercicio.
+      placeholder: 3.º · Las tablas de multiplicar · generate-tables.ts
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué no encaja
+      description: Enunciado confuso, rango demasiado alto, explicación que se salta un paso…
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propones
+      description: Opcional. El cambio de nivel se anota también en review-levels.md.
+  - type: dropdown
+    id: quien
+    attributes:
+      label: Quién lo ha visto
+      options:
+        - Yo, revisando la app
+        - Una niña o un niño (indica curso en el detalle)
+        - En clase o en casa, con varias personas
+    validations:
+      required: true

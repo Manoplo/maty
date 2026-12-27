@@ -1,0 +1,36 @@
+name: Idea o mejora
+description: Una propuesta de módulo, de flujo o de mejora que aún no es un fallo.
+title: "idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de un cambio grande (curso nuevo, módulo, rumbo), conviene hablarlo aquí.
+        El orden de trabajo vive en `maty-roadmap.md`.
+  - type: textarea
+    id: idea
+    attributes:
+      label: La idea
+      description: Qué propones y a quién ayuda.
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por qué ahora
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options:
+        - Módulo o curso
+        - Cuentas o práctica
+        - Accesibilidad o lectura
+        - Diseño o Maty
+        - Desarrollo o documentación
+        - Otra
+    validations:
+      required: true
