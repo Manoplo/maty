@@ -41,6 +41,25 @@ const FIRST_LESSONS: Module[] = [
   { id: 'c1-orientacion', title: 'Delante, detrás, cerca y lejos' },
 ]
 
+// 4.º sigue la programación de la Comunidad de Madrid (ver maty-roadmap.md): sus doce
+// unidades, con la 7 y la 12 partidas en dos módulos.
+const FOURTH: Module[] = [
+  { id: 'c4-numeros', title: 'Números de cinco cifras' },
+  { id: 'c4-sumas-restas', title: 'Sumas y restas grandes' },
+  { id: 'c4-multiplicacion', title: 'La multiplicación' },
+  { id: 'c4-estadistica', title: 'Tablas y gráficos' },
+  { id: 'c4-division', title: 'La división' },
+  { id: 'c4-fracciones', title: 'Fracciones' },
+  { id: 'c4-decimales', title: 'Décimas y centésimas' },
+  { id: 'c4-dinero', title: 'Euros y céntimos' },
+  { id: 'c4-rectas-circunferencia', title: 'Rectas, polígonos y circunferencia' },
+  { id: 'c4-tiempo', title: 'La medida del tiempo' },
+  { id: 'c4-longitud', title: 'Medir longitudes' },
+  { id: 'c4-capacidad-masa', title: 'Capacidad y masa' },
+  { id: 'c4-areas', title: 'Triángulos, cuadriláteros y áreas' },
+  { id: 'c4-cuerpos', title: 'Cuerpos geométricos' },
+]
+
 const FIRST: Module[] = [
   ...FIRST_LESSONS,
   { id: 'c1-m6', title: 'Figuras planas' },
@@ -49,14 +68,14 @@ const FIRST: Module[] = [
 ]
 
 /** Módulos con lección hecha. Los demás son de ejemplo. */
-export const LESSON_IDS: ReadonlySet<string> = new Set([...FIRST_LESSONS, ...THIRD].map((m) => m.id))
+export const LESSON_IDS: ReadonlySet<string> = new Set([...FIRST_LESSONS, ...THIRD, ...FOURTH].map((m) => m.id))
 
 // Los cursos sin empezar siguen con módulos de ejemplo.
 export const MODULES: Record<Course, Module[]> = {
   1: FIRST,
   2: make(2, ['Decenas y unidades', 'Sumas con llevadas', 'Restas con llevadas', 'Las tablas del 2, 5 y 10', 'Medir con la regla', 'Monedas y euros', 'Figuras y cuerpos']),
   3: THIRD,
-  4: make(4, ['Números hasta 100.000', 'Multiplicar por dos cifras', 'Dividir entre una cifra', 'Fracciones', 'Decimales y euros', 'Ángulos', 'Perímetro']),
+  4: FOURTH,
   5: make(5, ['Números decimales', 'Operar con decimales', 'Fracciones equivalentes', 'Porcentajes', 'Superficie y área', 'Proporcionalidad', 'Gráficos y estadística']),
   6: make(6, ['Números negativos', 'Divisibilidad', 'Potencias y raíces', 'Fracciones y decimales', 'Volumen', 'Escalas y mapas', 'Media y moda']),
 }

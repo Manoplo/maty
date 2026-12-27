@@ -1,8 +1,0 @@
-@import '../../lesson-steps/beats.css';
-
-.data-table { min-width: min(100%, 16rem); border-collapse: collapse; background: var(--paper); font-variant-numeric: tabular-nums; }
-.data-table caption { margin-bottom: 0.6rem; font-weight: 700; }
-.data-table th, .data-table td { padding: 0.35rem 1rem; border: 3px solid var(--ink); text-align: left; }
-.data-table thead th { background: var(--page); }
-.data-table tbody th { font-weight: 400; }
-.data-table td { text-align: right; font-weight: 700; }

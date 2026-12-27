@@ -1,0 +1,9 @@
+@import '../../features/lesson-steps/beats.css';
+
+.tally-table { width: min(100%, 26rem); border-collapse: collapse; background: var(--paper); box-shadow: var(--frame); }
+.tally-table caption { padding: 0.4rem; font-weight: 700; }
+.tally-table th, .tally-table td { padding: 0.4rem 0.6rem; border: 2px solid var(--ink); text-align: left; }
+.tally-table thead th { background: var(--sun-soft); }
+.tally-table .frequency { text-align: center; font: 700 1.3rem var(--text); }
+.tally-table .marks { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; min-height: 1.7rem; }
+.tally-table .marks svg { width: 2rem; height: 1.7rem; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: square; }

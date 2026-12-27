@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { GeometryFigure } from '../../geometry-figure/geometry-figure'
+import { GeometryFigure } from '../../../../componentes/geometry-figure/geometry-figure'
 import './parts-scene.css'
 
 export function PartsScene() {

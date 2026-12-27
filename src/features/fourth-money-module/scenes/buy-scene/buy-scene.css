@@ -1,0 +1,6 @@
+.fourth-buy-scene { display: grid; justify-items: center; gap: 1.2rem; }
+.fourth-buy-scene .sheet { display: grid; gap: 0.2rem; font: 700 2.6rem/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-buy-scene .row { display: grid; grid-template-columns: 2rem 2.2rem 1.2rem 2.2rem 2.2rem 3rem; text-align: center; }
+.fourth-buy-scene .zero { background: var(--sun); }
+.fourth-buy-scene hr { border: 0; border-top: 4px solid var(--ink); margin: 0; }
+.fourth-buy-scene p { font: 700 1.2rem var(--text); }

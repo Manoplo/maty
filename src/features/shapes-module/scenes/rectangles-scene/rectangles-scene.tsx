@@ -1,6 +1,6 @@
 import { rectangle } from '../../../../data/generate-shapes'
 import { at } from '../../../../lib/at'
-import { GridShape } from '../../grid-shape/grid-shape'
+import { GridShape } from '../../../../componentes/grid-shape/grid-shape'
 import './rectangles-scene.css'
 
 export function RectanglesScene() {

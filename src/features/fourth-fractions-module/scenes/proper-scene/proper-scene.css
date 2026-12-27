@@ -1,0 +1,6 @@
+.fourth-proper-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 36rem); }
+.fourth-proper-scene section { display: grid; align-content: start; justify-items: center; gap: 0.6rem; text-align: center; }
+.fourth-proper-scene h3 { padding: 0.3rem 0.8rem; background: var(--sun); font: 700 1.2rem var(--text); }
+.fourth-proper-scene p { font-size: 0.95rem; }
+.fourth-proper-scene ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.fourth-proper-scene li { padding: 0.5rem 0.9rem; background: var(--paper); box-shadow: var(--frame); font-size: 1.6rem; }

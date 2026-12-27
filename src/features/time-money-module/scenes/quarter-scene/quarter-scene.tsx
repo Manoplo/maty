@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Clock } from '../../clock/clock'
+import { Clock } from '../../../../componentes/clock/clock'
 import '../clock-scene/clock-scene.css'
 
 export function QuarterScene() {

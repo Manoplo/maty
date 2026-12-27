@@ -1,0 +1,5 @@
+.fourth-triangles-scene { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1.2rem; width: 100%; }
+.fourth-triangles-scene li { display: grid; justify-items: center; gap: 0.2rem; }
+.fourth-triangles-scene .flat-shape { width: 9.5rem; }
+.fourth-triangles-scene b { font: 700 1.1rem var(--text); }
+.fourth-triangles-scene small { font-size: 0.9rem; }

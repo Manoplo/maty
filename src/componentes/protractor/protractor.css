@@ -1,0 +1,11 @@
+.protractor { width: min(100%, 22rem); }
+.protractor .body { fill: rgb(255 255 255 / 0.7); stroke: var(--ink); stroke-width: 3; }
+.protractor .tick { stroke: var(--ink); stroke-width: 2; }
+.protractor .base { stroke: var(--ink); stroke-width: 3; }
+.protractor text { fill: var(--ink); font: 700 9px var(--text); text-anchor: middle; dominant-baseline: central; }
+.protractor .ray { stroke: var(--accent); stroke-width: 5; transform-origin: 100px 100px; }
+.protractor .pin { fill: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .protractor .swing { animation: protractor-swing 1.2s var(--ease) var(--at, 0s) both; rotate: var(--to); }
+}
+@keyframes protractor-swing { from { rotate: 0deg; } }

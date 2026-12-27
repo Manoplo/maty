@@ -1,0 +1,3 @@
+.scene-lines { display: grid; justify-items: center; gap: 1rem; width: 100%; text-align: center; font: 700 clamp(1.5rem, 5.5vw, 2.4rem)/1.3 var(--text); font-variant-numeric: tabular-nums; }
+.scene-lines .note { max-width: 34ch; font: 700 clamp(1rem, 3.4vw, 1.25rem)/1.4 var(--text); text-wrap: balance; }
+.scene-lines mark { display: inline-block; padding: 0 0.3rem; background: var(--sun); color: var(--ink); }

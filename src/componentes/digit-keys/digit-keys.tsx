@@ -6,6 +6,7 @@ const KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '0']
 /** Teclas numéricas en pantalla; también atiende al teclado físico. */
 export function DigitKeys({
   locked,
+  comma = false,
   canErase,
   canSubmit,
   onDigit,
@@ -14,6 +15,8 @@ export function DigitKeys({
   onMove,
 }: {
   locked: boolean
+  /** Añade la tecla de la coma decimal: se envía como `,` por `onDigit`. */
+  comma?: boolean
   canErase: boolean
   canSubmit: boolean
   onDigit: (digit: string) => void
@@ -33,6 +36,7 @@ export function DigitKeys({
       // Los selectores conservan sus propias teclas, y los diálogos abiertos encima, también.
       if (e.target instanceof HTMLInputElement || (e.target as Element).closest?.('dialog')) return
       if (/^\d$/.test(e.key)) onDigit(e.key)
+      else if (comma && (e.key === ',' || e.key === '.')) onDigit(',')
       else if (e.key === 'Backspace') onErase()
       else if (onMove && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         e.preventDefault()
@@ -57,7 +61,17 @@ export function DigitKeys({
             {digit}
           </button>
         ))}
-        <button type="button" className="ghost erase" disabled={locked || !canErase} onClick={onErase}>
+        {comma && (
+          <button type="button" className="ghost" disabled={locked} aria-label="coma" onClick={() => onDigit(',')}>
+            ,
+          </button>
+        )}
+        <button
+          type="button"
+          className={`ghost erase${comma ? ' wide' : ''}`}
+          disabled={locked || !canErase}
+          onClick={onErase}
+        >
           Borrar
         </button>
       </div>

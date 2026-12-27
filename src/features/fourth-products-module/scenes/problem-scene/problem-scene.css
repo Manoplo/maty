@@ -1,0 +1,5 @@
+.fourth-products-problem { display: grid; justify-items: center; gap: 1.8rem; }
+.fourth-products-problem > p { max-width: 34ch; font-size: clamp(1.2rem, 3.5vw, 1.5rem); }
+.fourth-products-problem dl { display: grid; gap: 0.9rem; text-align: left; }
+.fourth-products-problem dl div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+.fourth-products-problem dt { min-width: 6.5rem; padding: 0.1rem 0.5rem; background: var(--sun); font-weight: 700; }

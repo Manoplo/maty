@@ -9,6 +9,8 @@ describe('format-number', () => {
   it('separa cifras y sumandos', () => {
     expect(digitsOf(45)).toEqual([0, 0, 4, 5])
     expect(partsOf(3045)).toEqual([3000, 40, 5])
+    expect(digitsOf(45045, 5)).toEqual([4, 5, 0, 4, 5])
+    expect(partsOf(45045, 5)).toEqual([40000, 5000, 40, 5])
   })
 
   it.each([
@@ -26,6 +28,12 @@ describe('format-number', () => {
     [2100, 'dos mil cien'],
     [3425, 'tres mil cuatrocientos veinticinco'],
     [9999, 'nueve mil novecientos noventa y nueve'],
+    [10000, 'diez mil'],
+    [21000, 'veintiún mil'],
+    [31001, 'treinta y un mil uno'],
+    [45678, 'cuarenta y cinco mil seiscientos setenta y ocho'],
+    [100000, 'cien mil'],
+    [99999, 'noventa y nueve mil novecientos noventa y nueve'],
   ])('lee %i', (n, words) => {
     expect(numberToWords(n)).toBe(words)
   })

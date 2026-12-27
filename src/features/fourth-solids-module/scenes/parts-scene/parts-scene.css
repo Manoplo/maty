@@ -1,0 +1,6 @@
+.fourth-solid-parts-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; width: 100%; }
+.fourth-solid-parts-scene .solid-figure { width: 10rem; }
+.fourth-solid-parts-scene ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.fourth-solid-parts-scene li { display: flex; align-items: center; gap: 0.8rem; padding: 0.4rem 0.8rem; background: var(--paper); box-shadow: var(--frame); }
+.fourth-solid-parts-scene b { min-width: 2.2rem; font: 700 1.8rem/1 var(--text); text-align: center; }
+.fourth-solid-parts-scene span { font-size: clamp(0.9rem, 3vw, 1.05rem); }

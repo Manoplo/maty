@@ -1,0 +1,5 @@
+@import '../../features/lesson-steps/beats.css';
+
+.hundred-grid { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); grid-auto-flow: column; gap: 2px; width: min(100%, 12rem); aspect-ratio: 1; padding: 3px; background: var(--ink); box-shadow: var(--frame); }
+.hundred-grid i { background: var(--paper); }
+.hundred-grid i.on { background: var(--sun); }

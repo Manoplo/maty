@@ -1,0 +1,3 @@
+.fourth-geometry-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-geometry-exercise .answer-options .regular-polygon,
+.fourth-geometry-exercise .answer-options .polygon-figure { width: 7rem; }

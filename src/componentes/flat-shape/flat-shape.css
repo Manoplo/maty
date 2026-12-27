@@ -1,0 +1,8 @@
+@import '../../features/lesson-steps/beats.css';
+
+.flat-shape { width: min(100%, 17rem); height: auto; }
+.flat-shape .fill { fill: var(--sun-soft); }
+.flat-shape .edge { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: miter; }
+.flat-shape .dash { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 6; }
+.flat-shape .right { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.flat-shape .measure { fill: var(--ink); font: 700 15px var(--text); text-anchor: middle; dominant-baseline: central; transform-box: fill-box; transform-origin: center; }

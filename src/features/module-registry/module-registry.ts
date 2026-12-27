@@ -9,6 +9,20 @@ import { firstNumbersModule } from '../first-numbers-module/first-numbers-module
 import { firstSpaceModule } from '../first-space-module/first-space-module'
 import { firstSumsModule } from '../first-sums-module/first-sums-module'
 import { firstTensModule } from '../first-tens-module/first-tens-module'
+import { fourthNumbersModule } from '../fourth-numbers-module/fourth-numbers-module'
+import { fourthSumsModule } from '../fourth-sums-module/fourth-sums-module'
+import { fourthProductsModule } from '../fourth-products-module/fourth-products-module'
+import { fourthStatsModule } from '../fourth-stats-module/fourth-stats-module'
+import { fourthDivisionModule } from '../fourth-division-module/fourth-division-module'
+import { fourthFractionsModule } from '../fourth-fractions-module/fourth-fractions-module'
+import { fourthDecimalsModule } from '../fourth-decimals-module/fourth-decimals-module'
+import { fourthMoneyModule } from '../fourth-money-module/fourth-money-module'
+import { fourthGeometryModule } from '../fourth-geometry-module/fourth-geometry-module'
+import { fourthTimeModule } from '../fourth-time-module/fourth-time-module'
+import { fourthLengthsModule } from '../fourth-lengths-module/fourth-lengths-module'
+import { fourthCapacityModule } from '../fourth-capacity-module/fourth-capacity-module'
+import { fourthAreasModule } from '../fourth-areas-module/fourth-areas-module'
+import { fourthSolidsModule } from '../fourth-solids-module/fourth-solids-module'
 import { fractionsModule } from '../fractions-module/fractions-module'
 import { lengthsModule } from '../lengths-module/lengths-module'
 import { linesModule } from '../lines-module/lines-module'
@@ -35,6 +49,20 @@ const MODULE_CONTENT: Partial<Record<string, (options: Options) => ModuleContent
   'c1-grupos-iguales': () => firstGroupsModule,
   'c1-medir': () => firstMeasuresModule,
   'c1-orientacion': () => firstSpaceModule,
+  'c4-numeros': () => fourthNumbersModule,
+  'c4-sumas-restas': ({ method }) => fourthSumsModule(method),
+  'c4-multiplicacion': () => fourthProductsModule,
+  'c4-estadistica': () => fourthStatsModule,
+  'c4-division': () => fourthDivisionModule,
+  'c4-fracciones': () => fourthFractionsModule,
+  'c4-decimales': () => fourthDecimalsModule,
+  'c4-dinero': () => fourthMoneyModule,
+  'c4-rectas-circunferencia': () => fourthGeometryModule,
+  'c4-tiempo': () => fourthTimeModule,
+  'c4-longitud': () => fourthLengthsModule,
+  'c4-capacidad-masa': () => fourthCapacityModule,
+  'c4-areas': () => fourthAreasModule,
+  'c4-cuerpos': () => fourthSolidsModule,
   'c3-numeros': () => numbersModule,
   'c3-sumas-restas': ({ method }) => sumsModule(method),
   'c3-rectas-angulos': () => linesModule,

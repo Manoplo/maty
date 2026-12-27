@@ -11,10 +11,12 @@ export const THEMES = [
 export interface Survey {
   theme: number
   values: number[]
+  /** Un tema propio, para las encuestas que no son de los temas de 3.º. */
+  custom?: { title: string; labels: string[] }
 }
 
-export const labelsOf = (survey: Survey) => THEMES[survey.theme].labels
-export const titleOf = (survey: Survey) => THEMES[survey.theme].title
+export const labelsOf = (survey: Survey) => (survey.custom ?? THEMES[survey.theme]).labels
+export const titleOf = (survey: Survey) => (survey.custom ?? THEMES[survey.theme]).title
 const totalOf = ({ values }: Survey) => values.reduce((sum, n) => sum + n, 0)
 
 export const BALL_NAMES = { red: 'rojo', blue: 'azul', yellow: 'amarillo' } as const

@@ -11,8 +11,8 @@ import {
   type FractionsExercise as Exercise,
 } from '../../../data/generate-fractions'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { Pizza } from '../pizza/pizza'
-import { PaintPizza } from './paint-pizza/paint-pizza'
+import { Pizza } from '../../../componentes/pizza/pizza'
+import { PaintPizza } from '../../../componentes/paint-pizza/paint-pizza'
 import './fractions-exercise.css'
 
 const slices = ({ top, bottom }: Value) => Array.from({ length: bottom }, (_, i) => i < top)

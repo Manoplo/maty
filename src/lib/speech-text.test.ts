@@ -36,3 +36,28 @@ describe('joinSentences', () => {
     expect(joinSentences(['¿Cuánto es?', ' 3 + 2 ', '', 'Toca el número'])).toBe('¿Cuánto es? 3 + 2. Toca el número.')
   })
 })
+
+describe('toSpeech en 4.º', () => {
+  it('dice las unidades nuevas y las horas', () => {
+    expect(toSpeech('3 hm y 1 dam')).toBe('3 hectómetros y un decámetro')
+    expect(toSpeech('2 kl, 5 dl y 7 mg')).toBe('2 kilolitros, 5 decilitros y 7 miligramos')
+    expect(toSpeech('2 h 30 min')).toBe('2 horas 30 minutos')
+  })
+
+  it('dice los decimales con su unidad sin confundir las décimas con un uno', () => {
+    expect(toSpeech('Pagas 2,1 €')).toBe('Pagas 2,1 euros')
+    expect(toSpeech('Cuesta 3,45 €')).toBe('Cuesta 3,45 euros')
+    expect(toSpeech('1 €')).toBe('un euro')
+  })
+
+  it('dice las áreas y las horas de 12 horas', () => {
+    expect(toSpeech('40 cm²')).toBe('40 centímetros cuadrados')
+    expect(toSpeech('1 cm²')).toBe('un centímetro cuadrado')
+    expect(toSpeech('Las 3:20 p. m.')).toBe('Las 3:20 de la tarde')
+    expect(toSpeech('9:05 a. m.')).toBe('9:05 de la mañana')
+  })
+
+  it('lee el hueco de una cuenta', () => {
+    expect(toSpeech('3 días = ▢ horas')).toBe('3 días es igual a un hueco horas')
+  })
+})

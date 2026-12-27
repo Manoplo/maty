@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { MoneyPieces } from '../../money-pieces/money-pieces'
+import { MoneyPieces } from '../../../../componentes/money-pieces/money-pieces'
 import './coins-scene.css'
 
 export function CoinsScene() {

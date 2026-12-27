@@ -1,0 +1,4 @@
+.shown { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; font: 700 clamp(2rem, 7vw, 3.2rem)/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.shown .blank { width: 3.5rem; height: 3.5rem; border: 4px dashed var(--ink); }
+.words { max-width: 24ch; font: 700 clamp(1.5rem, 5vw, 2.2rem)/1.3 var(--text); text-wrap: balance; }
+.problem-text { max-width: 34ch; margin-bottom: 1.2rem; font-size: clamp(1.2rem, 3.5vw, 1.5rem); line-height: 1.5; text-wrap: pretty; }

@@ -1,0 +1,6 @@
+.fourth-ladder-scene { list-style: none; padding: 0; display: grid; gap: 0.35rem; width: min(100%, 22rem); }
+.fourth-ladder-scene li { position: relative; display: flex; align-items: baseline; gap: 0.8rem; padding: 0.3rem 0.8rem; background: var(--paper); box-shadow: var(--frame); }
+.fourth-ladder-scene li.base { background: var(--sun); }
+.fourth-ladder-scene b { min-width: 3rem; font: 700 1.3rem var(--text); }
+.fourth-ladder-scene span { font-size: 1rem; }
+.fourth-ladder-scene i { margin-left: auto; font: 700 0.85rem var(--text); font-style: normal; color: var(--ink-soft); }

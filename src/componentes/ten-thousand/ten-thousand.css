@@ -1,0 +1,3 @@
+/* Hecha de diez cubos de millar; --u es el lado de una unidad, como en los bloques. */
+.ten-thousand { display: block; flex: none; width: calc(var(--u, 0.4rem) * 5); height: calc(var(--u, 0.4rem) * 50); fill: #4a33b8; }
+.ten-thousand .edge { fill: var(--ink); }

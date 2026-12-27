@@ -1,0 +1,5 @@
+.fourth-types-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 36rem); }
+.fourth-types-scene section { display: grid; align-content: start; gap: 0.6rem; }
+.fourth-types-scene h3 { padding: 0.3rem 0.6rem; background: var(--sun); font: 700 clamp(1rem, 3.4vw, 1.3rem) var(--text); text-align: center; }
+.fourth-types-scene ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.fourth-types-scene li { padding: 0.5rem 0.7rem; background: var(--paper); box-shadow: var(--frame); font-size: clamp(0.9rem, 3vw, 1.05rem); }

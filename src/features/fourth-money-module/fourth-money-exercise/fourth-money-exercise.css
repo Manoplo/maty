@@ -1,0 +1,5 @@
+.fourth-money-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-money-exercise.pay .answer-options { display: grid; grid-template-columns: 1fr; width: 100%; }
+.fourth-money-exercise.pay .money-pieces { gap: 0.3rem; }
+.fourth-money-exercise.pay .money-pieces .coin { width: 2.6rem; height: 2.6rem; font-size: 0.8rem; }
+.fourth-money-exercise.pay .money-pieces .note { width: 4.2rem; height: 2.2rem; font-size: 0.85rem; }

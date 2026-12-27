@@ -7,8 +7,8 @@ import {
   type ShapesExercise as Exercise,
 } from '../../../data/generate-shapes'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { GridShape } from '../grid-shape/grid-shape'
-import { PolygonFigure } from '../polygon-figure/polygon-figure'
+import { GridShape } from '../../../componentes/grid-shape/grid-shape'
+import { PolygonFigure } from '../../../componentes/polygon-figure/polygon-figure'
 import './shapes-exercise.css'
 
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1)

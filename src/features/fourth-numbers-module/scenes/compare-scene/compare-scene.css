@@ -1,0 +1,6 @@
+.fourth-compare-scene { display: grid; justify-items: center; gap: 0.5rem; }
+.fourth-compare-scene p { display: flex; gap: 0.4rem; font: 700 clamp(2rem, 8vw, 3rem)/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-compare-scene b { display: grid; place-items: center; min-width: 2.2rem; padding: 0.1rem 0.3rem; font-weight: 700; }
+.fourth-compare-scene b.same { color: var(--ink-soft); }
+.fourth-compare-scene b.mark { background: var(--sun); color: var(--ink); }
+.fourth-compare-scene .verdict { margin-top: 0.8rem; font-size: clamp(1.6rem, 6vw, 2.2rem); }

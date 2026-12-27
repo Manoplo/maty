@@ -1,5 +1,0 @@
-.money-pieces { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.money-pieces li { display: grid; place-items: center; border: 3px solid var(--ink); color: var(--ink); font: 700 1.1rem/1 var(--text); }
-.money-pieces .coin { width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--sun); }
-.money-pieces .euro { background: var(--paper); box-shadow: inset 0 0 0 4px var(--sun); }
-.money-pieces .note { width: 5.6rem; height: 3rem; background: var(--water); color: var(--paper); }

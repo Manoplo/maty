@@ -1,0 +1,2 @@
+.fourth-time-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-time-exercise .clock { width: min(100%, 13rem); }

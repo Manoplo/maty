@@ -1,0 +1,5 @@
+.fourth-read-scene { display: grid; justify-items: center; gap: 1rem; width: 100%; text-align: center; }
+.fourth-read-scene .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.8rem; font: 700 clamp(1.4rem, 5vw, 2.2rem)/1.3 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-read-scene .parts span { display: inline-block; }
+.fourth-read-scene .parts i { font-style: normal; }
+.fourth-read-scene .whole { font: 700 clamp(2.2rem, 8vw, 3.4rem)/1 var(--text); font-variant-numeric: tabular-nums; }

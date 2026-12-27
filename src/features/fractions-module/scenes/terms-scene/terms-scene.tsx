@@ -1,6 +1,6 @@
 import { Fraction } from '../../../../componentes/fraction/fraction'
 import { at } from '../../../../lib/at'
-import { Pizza } from '../../pizza/pizza'
+import { Pizza } from '../../../../componentes/pizza/pizza'
 import './terms-scene.css'
 
 export function TermsScene() {

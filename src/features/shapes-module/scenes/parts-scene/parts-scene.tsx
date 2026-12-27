@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { PolygonFigure } from '../../polygon-figure/polygon-figure'
+import { PolygonFigure } from '../../../../componentes/polygon-figure/polygon-figure'
 import './parts-scene.css'
 
 export function PartsScene() {

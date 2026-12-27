@@ -1,0 +1,5 @@
+.fourth-mixed-scene { display: grid; justify-items: center; gap: 1rem; }
+.fourth-mixed-scene .pizzas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.fourth-mixed-scene .pizza { width: 6rem; }
+.fourth-mixed-scene p { font: 700 clamp(1.8rem, 6vw, 2.6rem)/1.2 var(--text); }
+.fourth-mixed-scene .note { font-size: 1.2rem; }

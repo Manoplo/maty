@@ -2,7 +2,7 @@
 
 Documento vivo y **primera fuente de verdad** del proyecto: qué es Maty, qué está decidido, qué falta y en qué orden se construye.
 
-Última actualización: 2026-12-14
+Última actualización: 2026-12-20
 
 ## Cómo usar este documento
 
@@ -40,7 +40,7 @@ Maty es una aplicación web para que niñas y niños de primaria aprendan y prac
 
 ### Orden de cursos
 
-**3.º primero** (hija mayor) y **1.º después** (hija mediana, que lo empieza el curso que viene). El resto, más adelante.
+**3.º primero** (hija mayor) y **1.º después** (hija mediana, que lo empieza el curso que viene). **4.º** sigue a 1.º. El resto, más adelante.
 
 ---
 
@@ -52,7 +52,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | --- | --- | --- |
 | Estilo "estanque pixel" con Maty ajolote | Hecho | Aceptado; descrito en `DESIGN.md` |
 | Quién juega y perfil (nombre, chica o chico, curso, color) | Hecho | Se pregunta en cada acceso |
-| Pestañas de curso y álbum de módulos | Hecho | 3.º con sus 14 temas; el resto, de ejemplo |
+| Pestañas de curso y álbum de módulos | Hecho | 3.º y 4.º con sus 14 temas; 1.º con 7; el resto, de ejemplo |
 | Motor de módulos (Mira, Prueba, Practica, Cromo) | Primera versión | En iteración |
 | Módulo 1: Números hasta el 9.999 | Primera versión | Falta revisión del autor y probarlo con las niñas |
 | Módulo 2: Sumas y restas | Primera versión | Falta revisión del autor |
@@ -72,6 +72,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Módulo 1 de 1.º: Los números hasta el 9 | Primera versión | Falta revisión del autor |
 | Módulo 2 de 1.º: Sumar y restar hasta 9 | Primera versión | Falta revisión del autor |
 | Módulos 3 a 7 de 1.º: Números hasta el 99, Sumas y restas hasta 99, Sumar igual y repartir, Medir y comparar, Delante, detrás, cerca y lejos | Primera versión | Falta revisión del autor |
+| Módulos 1 a 14 de 4.º: Números de cinco cifras, Sumas y restas grandes, La multiplicación, Tablas y gráficos, La división, Fracciones, Décimas y centésimas, Euros y céntimos, Rectas, polígonos y circunferencia, La medida del tiempo, Medir longitudes, Capacidad y masa, Triángulos, cuadriláteros y áreas, Cuerpos geométricos | Primera versión | Falta revisión del autor |
 | Resto de módulos de otros cursos | Maqueta | Diálogo con botón "Pegar cromo (prueba)" |
 | Cuentas: suma y resta | Revisada | |
 | Cuentas: multiplicación y división | Primera versión | Falta revisión del autor |
@@ -79,7 +80,7 @@ Stack: Vite, React 19, TypeScript, React Compiler, oxlint, Vitest. Sin router ni
 | Ajustes y zona de mayores | Primera versión | Falta revisión del autor |
 | Persistencia en `localStorage` (`maty:data`) | Hecho | Versionada, con migración y copia de datos dañados |
 | PWA | Hecho | Falta probarla instalada; sin publicar |
-| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14 de 3.º y 1 a 7 de 1.º, de cuentas, de la tabla y logros |
+| Tests | Iniciados | Sprites, datos, almacenamiento, nombres, recorrido de módulo, generadores de los módulos 1 a 14 de 3.º, 1 a 7 de 1.º y 1 a 14 de 4.º, de cuentas, de la tabla y logros |
 
 ### Deuda conocida
 
@@ -468,6 +469,31 @@ Sigue el currículo de la Comunidad de Madrid (Decreto 89/2014, modificado por e
 
 Se responde tocando (cifras del 0 al 9, sin teclado ni «Comprobar», salvo al ordenar) y los enunciados son cortos y se pueden escuchar.
 
+### 4.º
+
+Sigue la [programación de 4.º del CEIP Salvador de Madariaga](https://site.educa.madrid.org/cp.salvadordemadariaga.daganzo//wp-content/uploads/cp.salvadordemadariaga.daganzo/2021/04/Matem%C3%A1ticas-4%C2%BA.pdf) (Madrid, curso 2020/21), que reparte el curso en 12 unidades. Cada una es un módulo, salvo la 7 (decimales y dinero) y la 12 (figuras y cuerpos), que se parten en dos. De las competencias, la evaluación y los anexos de la programación no se usa nada: solo los contenidos de cada unidad.
+
+| N.º | Módulo | Unidad | Mira | Practica |
+| --- | --- | --- | --- | --- |
+| 1 | Números de cinco cifras | 1 | Diez millares forman una decena de millar, 34.526 en la tabla de posiciones, sumandos y lectura, anterior y posterior, comparar, redondear al millar, ordinales hasta el trigésimo | Construir, leer, descomponer, valor de una cifra, anterior o posterior, comparar, ordenar, redondear y un ordinal |
+| 2 | Sumas y restas grandes | 2 | Suma y resta en vertical de cinco cifras (con los dos métodos), prueba, paréntesis y propiedades, estimar al millar, cálculo mental, problema de dos operaciones | Cuatro cuentas, prueba, estimación, paréntesis, una de cabeza y dos problemas |
+| 3 | La multiplicación | 3 | Factores y producto, por una cifra, por dos, por 10, 100 y 1.000, propiedades, problema | Cuatro cuentas (dos por una cifra y dos por dos), por 10, 100 o 1.000, términos, propiedad, distributiva con hueco, una tabla (suma a la tabla pitagórica) y un problema |
+| 4 | Tablas y gráficos | 4 | Recuento y frecuencia, datos cualitativos y cuantitativos, pictograma, barras hasta 20, cuántos más, tabla de doble entrada | Recuento, total, barra, diferencia, pictograma, doble entrada (leer y sumar), tipo de dato y registro de temperaturas |
+| 5 | La división | 5 | Términos y división exacta, relación con la multiplicación, entre una cifra, entre dos, ceros en el cociente, entre 10, 100 y 1.000, prueba | Cuatro divisiones en caja (dos entre dos cifras y una con ceros), la inversa, términos, exacta, prueba, entre 10, 100 o 1.000 y un problema |
+| 6 | Fracciones | 6 | Numerador y denominador, leer, comparar, la unidad, propias e impropias, número mixto | Leer, pintar, términos, palabras, dos comparaciones, la unidad, propia o impropia, mixto y una parte de una cantidad |
+| 7 | Décimas y centésimas | 7 | Cuadrícula de 100, lectura con tabla, fracción y decimal, recta numérica, comparar, redondear, sumar | Cuadrícula, fracción a decimal y al revés, en palabras, cifra de cada posición, recta, comparar, ordenar, redondear y sumar o restar con coma |
+| 8 | Euros y céntimos | 7 | 1 € = 100 c, leer precios, monedas y billetes, contar dinero, comprar, la vuelta | Céntimos a euros y al revés, leer un precio, total de piezas, vuelta, dos compras, pagar justo, comparar precios y fracción de euro |
+| 9 | Rectas, polígonos y circunferencia | 8 | Paralelas, secantes y perpendiculares, transportador, polígonos regulares, circunferencia y círculo, radio y diámetro, cuerda, arco, tangente y sector | Un ejercicio de cada tipo: línea, rectas, ángulo, medir con transportador, regular, nombre, lados, parte de la circunferencia, circunferencia o círculo y radio o diámetro |
+| 10 | La medida del tiempo | 9 | Reloj de agujas y digital, a. m. y p. m., equivalencias, forma compleja, intervalos, calendario y bisiestos, lustro a milenio y siglos | Leer el reloj, 12 y 24 horas, cambiar de unidad, horas y minutos a minutos y al revés, duración, bisiesto, días de un mes, unidad larga y siglo |
+| 11 | Medir longitudes | 10 | Km, hm, dam, m, dm, cm y mm, cambiar de unidad, forma compleja, sumar y restar, elegir la unidad, comparar | Nombre, equivalencia, a menor y a mayor, compleja a simple y al revés, suma o resta, unidad, comparar y problema |
+| 12 | Capacidad y masa | 11 | Las dos escaleras de unidades, 1 l y 1 kg, cambiar de unidad, forma compleja, elegir la unidad, sumar y comparar | Lo mismo que en longitudes, cinco ejercicios de capacidad y cinco de masa |
+| 13 | Triángulos, cuadriláteros y áreas | 12 | Triángulos por lados y por ángulos, cuadriláteros, área en cuadrados, rectángulo, triángulo, rombo y trapecio | Clasificar, nombrar, contar cuadrados, comparar áreas y calcular cuatro áreas con fórmula |
+| 14 | Cuerpos geométricos | 12 | Caras, aristas y vértices, prismas, pirámides, cuerpos redondos, polígonos de las caras, contar sin dibujo, desarrollo | Nombre, contar, contar sin dibujo, caras laterales, bases, prisma o pirámide, descripción, desarrollo, objeto y caras laterales de una base |
+
+- Los decimales se guardan en centésimas (3,45 es 345), y el dinero, en céntimos: no hay números con coma flotante (D-42).
+- Las respuestas con coma usan un teclado con coma; el resto, el teclado de siempre con hasta cinco cifras.
+- La calculadora de la unidad 2 no tiene módulo; el uso de regla, escuadra y compás de la unidad 8 queda para la clase.
+
 ---
 
 ## 6. Cuentas (práctica procedural)
@@ -646,6 +672,8 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | D-38 | 2026-12-03 | La zona de mayores se protege con una multiplicación difícil, sin contraseñas |
 | D-39 | 2026-12-03 | Temas de colores por perfil: cuatro estaciones libres y uno más por cada logro secreto |
 | D-40 | 2026-12-07 | Lectura en voz alta con las voces locales del dispositivo (nunca las que envían el texto a un servidor), antes de los módulos de 1.º |
+| D-41 | 2026-12-20 | 4.º sigue la programación del CEIP Salvador de Madariaga: sus 12 unidades, con la 7 y la 12 partidas en dos módulos (14 en total) |
+| D-42 | 2026-12-20 | Los decimales y el dinero van en centésimas y céntimos enteros, y se escriben con coma |
 
 ---
 
@@ -706,6 +734,14 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 - [x] Módulo 6: Medir y comparar (falta revisión del autor)
 - [x] Módulo 7: Delante, detrás, cerca y lejos (falta revisión del autor)
 - [ ] Definir y producir el resto de módulos: figuras y cuerpos, el tiempo y el dinero, recuento y gráficos
+
+### F8 — 4.º
+- [x] Módulos 1 a 4: números de cinco cifras, sumas y restas grandes, multiplicación, tablas y gráficos (falta revisión del autor)
+- [x] Módulos 5 y 6: división y fracciones (falta revisión del autor)
+- [x] Módulos 7 y 8: décimas y centésimas, euros y céntimos (falta revisión del autor)
+- [x] Módulos 9 a 12: rectas y circunferencia, tiempo, longitudes, capacidad y masa (falta revisión del autor)
+- [x] Módulos 13 y 14: áreas y cuerpos geométricos (falta revisión del autor)
+- [ ] Revisión del autor y probarlos con las niñas
 
 **MVP:** F1 a F5. Los logros pasan al final de F6.
 
@@ -777,3 +813,4 @@ Cada función añadirá sus campos cuando se construya, subiendo la versión: po
 | 2026-12-10 | Módulos 1 y 2 de 1.º: los números hasta el 9, sumar y restar hasta 9 |
 | 2026-12-13 | Módulos 3 a 6 de 1.º: números hasta el 99, sumas y restas hasta 99, sumar igual y repartir, medir y comparar |
 | 2026-12-14 | Módulo 7 de 1.º: delante, detrás, cerca y lejos |
+| 2026-12-20 | 4.º completo: los 14 módulos, con teclado de coma, tabla de posiciones de cinco cifras y tabla de doble entrada; varias piezas pasan a `src/componentes/` al usarlas dos cursos |

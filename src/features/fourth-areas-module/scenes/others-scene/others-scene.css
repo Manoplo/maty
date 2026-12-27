@@ -1,0 +1,5 @@
+.fourth-others-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; width: 100%; }
+.fourth-others-scene figure { display: grid; justify-items: center; gap: 0.4rem; margin: 0; }
+.fourth-others-scene .flat-shape { width: 12rem; }
+.fourth-others-scene figcaption { font: 700 1.1rem var(--text); }
+.fourth-others-scene mark { padding: 0 0.3rem; background: var(--sun); color: var(--ink); }

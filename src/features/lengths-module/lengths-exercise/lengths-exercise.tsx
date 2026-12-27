@@ -10,7 +10,7 @@ import {
 } from '../../../data/generate-lengths'
 import { formatNumber } from '../../../lib/format-number'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { Ruler } from '../ruler/ruler'
+import { Ruler } from '../../../componentes/ruler/ruler'
 import '../../sums-module/sums-exercise/sums-exercise.css'
 import './lengths-exercise.css'
 

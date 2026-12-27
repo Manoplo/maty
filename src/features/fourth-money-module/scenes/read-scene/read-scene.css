@@ -1,0 +1,6 @@
+.fourth-price-scene { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.fourth-price-scene .tag { padding: 0.4rem 1.2rem; background: var(--paper); box-shadow: var(--frame); font: 700 3.4rem/1.1 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-price-scene .tag i { font-style: normal; }
+.fourth-price-scene ul { list-style: none; padding: 0; display: flex; gap: 1.5rem; font-size: 1.3rem; }
+.fourth-price-scene li b { padding: 0 0.4rem; background: var(--sun); }
+.fourth-price-scene .say { font-size: 1.2rem; font-weight: 700; }

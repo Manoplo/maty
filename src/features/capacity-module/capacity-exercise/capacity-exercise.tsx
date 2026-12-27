@@ -10,7 +10,7 @@ import {
 } from '../../../data/generate-capacity'
 import { formatNumber } from '../../../lib/format-number'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { Jug } from '../jug/jug'
+import { Jug } from '../../../componentes/jug/jug'
 import '../../sums-module/sums-exercise/sums-exercise.css'
 import './capacity-exercise.css'
 

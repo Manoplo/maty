@@ -1,4 +1,5 @@
 // Módulo 13 de 3.º, «Mitades y fracciones»: ejercicios, corrección y explicaciones.
+import { numberToWords } from '../lib/format-number'
 import { createRandom, type Random } from '../lib/random-seed'
 
 export const DENOMINATORS = [2, 3, 4, 5]
@@ -13,8 +14,14 @@ const PARTS: Record<number, [string, string]> = {
   3: ['tercio', 'tercios'],
   4: ['cuarto', 'cuartos'],
   5: ['quinto', 'quintos'],
+  6: ['sexto', 'sextos'],
+  7: ['séptimo', 'séptimos'],
+  8: ['octavo', 'octavos'],
+  9: ['noveno', 'novenos'],
+  10: ['décimo', 'décimos'],
+  100: ['centésimo', 'centésimos'],
 }
-const COUNTS = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco']
+const count = (top: number) => (top === 1 ? 'un' : numberToWords(top))
 /** La parte de una cantidad: «la mitad de 12», «un tercio de 15». */
 const SHARE: Record<number, string> = { 2: 'la mitad', 3: 'un tercio', 4: 'un cuarto', 5: 'un quinto' }
 
@@ -23,7 +30,9 @@ export const fractionOf = (key: string): Fraction => {
   const [top, bottom] = key.split('/').map(Number)
   return { top, bottom }
 }
-export const fractionWords = ({ top, bottom }: Fraction) => `${COUNTS[top]} ${PARTS[bottom][top === 1 ? 0 : 1]}`
+/** «tres cuartos»; si el denominador no tiene nombre, «treinta y cinco sobre cien». */
+export const fractionWords = ({ top, bottom }: Fraction) =>
+  PARTS[bottom] ? `${count(top)} ${PARTS[bottom][top === 1 ? 0 : 1]}` : `${numberToWords(top)} sobre ${numberToWords(bottom)}`
 const valueOf = ({ top, bottom }: Fraction) => top / bottom
 
 /** Las fracciones menores que la unidad que se ven en el módulo. */

@@ -18,6 +18,7 @@ export function NumberLine({
   labels,
   marks,
   title,
+  format = formatNumber,
 }: {
   from: number
   to: number
@@ -26,6 +27,8 @@ export function NumberLine({
   marks: LineMark[]
   /** Descripción para lectores de pantalla. */
   title: string
+  /** Cómo se escriben las marcas del eje, por si son decimales en centésimas. */
+  format?: (n: number) => string
 }) {
   const x = (value: number) => 50 + ((value - from) / (to - from)) * 540
   const ticks = Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step)
@@ -37,7 +40,7 @@ export function NumberLine({
       ))}
       {labels.map((v) => (
         <text key={v} x={x(v)} y="118">
-          {formatNumber(v)}
+          {format(v)}
         </text>
       ))}
       {marks.map((m) => (

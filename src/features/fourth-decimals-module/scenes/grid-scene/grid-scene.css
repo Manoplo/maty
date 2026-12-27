@@ -1,0 +1,4 @@
+.fourth-grid-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 2.5rem; width: 100%; }
+.fourth-grid-scene figure { display: grid; justify-items: center; gap: 0.6rem; margin: 0; }
+.fourth-grid-scene .hundred-grid { width: 9rem; }
+.fourth-grid-scene figcaption { font: 700 1.1rem var(--text); }

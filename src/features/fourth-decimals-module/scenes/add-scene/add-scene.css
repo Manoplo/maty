@@ -1,0 +1,6 @@
+.fourth-decimal-add-scene { display: grid; justify-items: center; gap: 1.2rem; }
+.fourth-decimal-add-scene .sheet { display: grid; gap: 0.2rem; font: 700 2.6rem/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-decimal-add-scene .row { display: grid; grid-template-columns: 2rem 2.2rem 1.2rem 2.2rem 2.2rem; text-align: center; }
+.fourth-decimal-add-scene .zero { background: var(--sun); }
+.fourth-decimal-add-scene hr { border: 0; border-top: 4px solid var(--ink); margin: 0; }
+.fourth-decimal-add-scene p { font: 700 1.2rem var(--text); }

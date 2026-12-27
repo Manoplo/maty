@@ -1,0 +1,4 @@
+.fourth-quads-scene { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1rem; width: 100%; }
+.fourth-quads-scene li { display: grid; justify-items: center; gap: 0.1rem; }
+.fourth-quads-scene .flat-shape { width: 7.5rem; }
+.fourth-quads-scene b { font: 700 1rem var(--text); }

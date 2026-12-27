@@ -1,0 +1,3 @@
+.fourth-circle-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 3rem; }
+.fourth-circle-scene figure { display: grid; justify-items: center; gap: 0.5rem; margin: 0; }
+.fourth-circle-scene figcaption { font: 700 1.2rem var(--text); }
