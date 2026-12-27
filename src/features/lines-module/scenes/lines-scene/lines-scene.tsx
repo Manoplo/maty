@@ -1,4 +1,4 @@
-import { FigureRow } from '../../figure-row/figure-row'
+import { FigureRow } from '../../../../componentes/figure-row/figure-row'
 
 export function LinesScene() {
   return (

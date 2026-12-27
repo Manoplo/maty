@@ -1,0 +1,8 @@
+.fourth-capacity-ladder-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 34rem); }
+.fourth-capacity-ladder-scene section { display: grid; align-content: start; gap: 0.4rem; }
+.fourth-capacity-ladder-scene h3 { padding: 0.2rem 0.6rem; background: var(--sun); font: 700 1.1rem var(--text); text-align: center; }
+.fourth-capacity-ladder-scene ol { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
+.fourth-capacity-ladder-scene li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.25rem 0.5rem; background: var(--paper); box-shadow: var(--frame); }
+.fourth-capacity-ladder-scene li.base { background: var(--sun-soft); }
+.fourth-capacity-ladder-scene b { min-width: 2.4rem; font: 700 1.1rem var(--text); }
+.fourth-capacity-ladder-scene span { font-size: clamp(0.75rem, 2.6vw, 0.95rem); overflow-wrap: anywhere; }

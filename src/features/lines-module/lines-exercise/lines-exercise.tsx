@@ -10,7 +10,7 @@ import {
 } from '../../../data/generate-geometry'
 import type { ExerciseProps } from '../../module-player/module-content'
 import { CoordinateGrid } from '../coordinate-grid/coordinate-grid'
-import { GeometryFigure } from '../geometry-figure/geometry-figure'
+import { GeometryFigure } from '../../../componentes/geometry-figure/geometry-figure'
 import { SymmetryBoard } from '../symmetry-board/symmetry-board'
 import { SymmetryPicker } from '../symmetry-picker/symmetry-picker'
 import './lines-exercise.css'

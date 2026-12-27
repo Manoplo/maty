@@ -1,0 +1,5 @@
+.fourth-equal-scene { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 1.5rem 2.5rem; }
+.fourth-equal-scene figure { display: grid; justify-items: center; gap: 0.6rem; margin: 0; }
+.fourth-equal-scene .jug { width: 9rem; }
+.fourth-equal-scene .balance { width: 14rem; }
+.fourth-equal-scene figcaption { font: 700 1.2rem var(--text); }

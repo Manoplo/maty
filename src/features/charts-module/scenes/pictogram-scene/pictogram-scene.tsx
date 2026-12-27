@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Pictogram } from '../../pictogram/pictogram'
+import { Pictogram } from '../../../../componentes/pictogram/pictogram'
 import '../table-scene/table-scene.css'
 
 export function PictogramScene() {

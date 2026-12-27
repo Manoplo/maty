@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Jug } from '../../jug/jug'
+import { Jug } from '../../../../componentes/jug/jug'
 import './jug-scene.css'
 
 export function JugScene() {

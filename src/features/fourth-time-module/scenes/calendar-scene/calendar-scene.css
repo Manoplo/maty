@@ -1,0 +1,9 @@
+.fourth-calendar-scene { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-calendar-scene ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; width: min(100%, 32rem); }
+.fourth-calendar-scene li { display: grid; justify-items: center; padding: 0.3rem; background: var(--paper); box-shadow: var(--frame); }
+.fourth-calendar-scene li span { font-size: clamp(0.7rem, 2.4vw, 0.95rem); }
+.fourth-calendar-scene li b { font: 700 1.3rem var(--text); }
+.fourth-calendar-scene li.long { background: var(--water-soft); }
+.fourth-calendar-scene li.short { background: var(--sun-soft); }
+.fourth-calendar-scene p { font: 700 1.2rem var(--text); }
+.fourth-calendar-scene mark { padding: 0 0.3rem; background: var(--sun); color: var(--ink); }

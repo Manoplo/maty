@@ -1,0 +1,9 @@
+@import '../../features/lesson-steps/beats.css';
+
+.circle-figure { width: min(100%, 12rem); aspect-ratio: 1; }
+.circle-figure .ring { fill: none; stroke: var(--ink); stroke-width: 5; }
+.circle-figure .ring.disk { fill: var(--sun); }
+.circle-figure .hi { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: square; }
+.circle-figure .sector { fill: var(--sun); stroke: var(--ink); stroke-width: 5; stroke-linejoin: miter; transform-box: fill-box; transform-origin: center; }
+.circle-figure .center { fill: var(--ink); }
+.circle-figure .touch { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }

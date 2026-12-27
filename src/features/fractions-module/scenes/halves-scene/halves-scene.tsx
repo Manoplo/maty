@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Pizza } from '../../pizza/pizza'
+import { Pizza } from '../../../../componentes/pizza/pizza'
 import './halves-scene.css'
 
 export function HalvesScene() {

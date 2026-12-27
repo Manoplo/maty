@@ -3,3 +3,4 @@
 .digit-keys .keys button { padding: 0; font-size: 1.5rem; }
 .digit-keys .keys .erase { grid-column: span 2; font-size: 1.1rem; }
 .digit-keys > .primary { width: calc(100% - 8px); }
+.digit-keys .keys .erase.wide { grid-column: span 3; }

@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { BarChart } from '../../bar-chart/bar-chart'
+import { BarChart } from '../../../../componentes/bar-chart/bar-chart'
 import '../table-scene/table-scene.css'
 
 export function BarsScene() {

@@ -1,0 +1,3 @@
+.fourth-protractor-scene { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-protractor-scene p { font: 700 2rem/1.2 var(--text); }
+.fourth-protractor-scene mark { padding: 0 0.4rem; background: var(--sun); color: var(--ink); }

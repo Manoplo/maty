@@ -7,8 +7,8 @@ import {
   type TimeMoneyExercise as Exercise,
 } from '../../../data/generate-time-money'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { Clock } from '../clock/clock'
-import { MoneyPieces } from '../money-pieces/money-pieces'
+import { Clock } from '../../../componentes/clock/clock'
+import { MoneyPieces } from '../../../componentes/money-pieces/money-pieces'
 import '../../sums-module/sums-exercise/sums-exercise.css'
 import './time-money-exercise.css'
 

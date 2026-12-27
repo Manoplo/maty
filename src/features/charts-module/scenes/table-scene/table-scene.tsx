@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { DataTable } from '../../data-table/data-table'
+import { DataTable } from '../../../../componentes/data-table/data-table'
 import './table-scene.css'
 
 export function TableScene() {

@@ -1,0 +1,8 @@
+.fourth-decimal-read-scene { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.fourth-decimal-read-scene ol { list-style: none; padding: 0; display: flex; gap: 0.5rem; }
+.fourth-decimal-read-scene li { position: relative; display: grid; justify-items: center; gap: 0.3rem; min-width: 6rem; padding: 0.5rem; background: var(--paper); box-shadow: var(--frame); }
+.fourth-decimal-read-scene li span { font-size: 0.85rem; font-weight: 700; }
+.fourth-decimal-read-scene li b { font: 700 2.6rem/1 var(--text); }
+.fourth-decimal-read-scene li i { position: absolute; right: -0.6rem; bottom: 0.4rem; font: 700 2.6rem/1 var(--text); font-style: normal; }
+.fourth-decimal-read-scene p { font: 700 clamp(1.5rem, 5vw, 2.2rem) var(--text); font-variant-numeric: tabular-nums; }
+.fourth-decimal-read-scene .note { font-size: 1.15rem; }

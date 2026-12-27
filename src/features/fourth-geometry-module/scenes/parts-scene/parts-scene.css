@@ -1,0 +1,4 @@
+.fourth-circle-parts-scene { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.5rem; width: min(100%, 26rem); }
+.fourth-circle-parts-scene li { display: grid; justify-items: center; gap: 0.2rem; }
+.fourth-circle-parts-scene .circle-figure { width: 7rem; }
+.fourth-circle-parts-scene b { font: 700 1.05rem var(--text); }

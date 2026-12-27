@@ -1,0 +1,3 @@
+.fourth-difference-scene { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-difference-scene p { font: 700 clamp(1.5rem, 5vw, 2.2rem)/1.3 var(--text); }
+.fourth-difference-scene mark { background: var(--sun); color: var(--ink); padding: 0 0.3rem; }

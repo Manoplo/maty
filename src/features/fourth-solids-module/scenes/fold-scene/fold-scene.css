@@ -1,0 +1,4 @@
+.fourth-fold-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; }
+.fourth-fold-scene .solid-net { width: 10rem; }
+.fourth-fold-scene .solid-figure { width: 9rem; }
+.fourth-fold-scene b { font: 700 2.4rem/1 var(--text); }

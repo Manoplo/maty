@@ -1,0 +1,5 @@
+.fourth-areas-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-areas-exercise .pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
+.fourth-areas-exercise figure { display: grid; justify-items: center; margin: 0; }
+.fourth-areas-exercise figcaption { font: 700 1.3rem var(--text); }
+.fourth-areas-exercise .grid-shape { max-width: 11rem; }

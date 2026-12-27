@@ -1,5 +1,5 @@
 import { at } from '../../../lib/at'
-import { PolygonFigure } from '../polygon-figure/polygon-figure'
+import { PolygonFigure } from '../../../componentes/polygon-figure/polygon-figure'
 import './polygon-row.css'
 
 const PACE = 1.8

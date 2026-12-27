@@ -11,9 +11,9 @@ import {
 } from '../../../data/generate-charts'
 import type { ExerciseProps } from '../../module-player/module-content'
 import { BallBag } from '../ball-bag/ball-bag'
-import { BarChart } from '../bar-chart/bar-chart'
-import { DataTable } from '../data-table/data-table'
-import { Pictogram } from '../pictogram/pictogram'
+import { BarChart } from '../../../componentes/bar-chart/bar-chart'
+import { DataTable } from '../../../componentes/data-table/data-table'
+import { Pictogram } from '../../../componentes/pictogram/pictogram'
 import './charts-exercise.css'
 
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1)

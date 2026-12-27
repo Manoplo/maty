@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { Ruler } from '../../ruler/ruler'
+import { Ruler } from '../../../../componentes/ruler/ruler'
 import './ruler-scene.css'
 
 export function RulerScene() {

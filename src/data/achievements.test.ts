@@ -48,7 +48,7 @@ describe('logros de módulos', () => {
   })
 
   it('no cuentan los módulos de ejemplo', () => {
-    expect(earned({ ...nothing, modules: done(MODULES[4].map((m) => m.id)) })).toEqual([])
+    expect(earned({ ...nothing, modules: done(MODULES[5].map((m) => m.id)) })).toEqual([])
   })
 
   it('dice cuánto falta para el curso', () => {

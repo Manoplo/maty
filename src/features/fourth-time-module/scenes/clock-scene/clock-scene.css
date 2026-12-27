@@ -1,0 +1,5 @@
+.fourth-clock-scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 2.5rem; }
+.fourth-clock-scene .clock { width: 12rem; }
+.fourth-clock-scene .texts { display: grid; gap: 0.6rem; text-align: left; }
+.fourth-clock-scene .digital { font: 700 3rem/1 var(--text); font-variant-numeric: tabular-nums; }
+.fourth-clock-scene .texts p:not(.digital) { font-size: clamp(1rem, 3.4vw, 1.2rem); }

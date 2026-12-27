@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { at } from '../../lib/at'
-import { PLACES } from '../../lib/format-number'
+import { PLACES, PLACES_FIVE } from '../../lib/format-number'
 import { Block } from '../block/block'
+import { TenThousand } from '../ten-thousand/ten-thousand'
 import './place-table.css'
 
-/** Tabla de posiciones: en cada columna, sus piezas y su cifra. */
+/** Tabla de posiciones de cuatro o cinco cifras: en cada columna, sus piezas y su cifra. */
 export function PlaceTable({
   digits,
   animated = false,
@@ -15,9 +16,12 @@ export function PlaceTable({
   animated?: boolean
   controls?: (place: number) => ReactNode
 }) {
+  const names = digits.length === 5 ? PLACES_FIVE : PLACES
+  // Con cinco cifras, la primera columna son las decenas de millar y no tiene bloque de base diez.
+  const shift = digits.length - 4
   return (
-    <ol className="place-table">
-      {PLACES.map((name, place) => {
+    <ol className="place-table" style={{ gridTemplateColumns: `repeat(${digits.length}, minmax(0, 1fr))` }}>
+      {names.map((name, place) => {
         const start = animated ? place * 0.7 : 0
         return (
           <li
@@ -30,7 +34,7 @@ export function PlaceTable({
             <span className="pile">
               {Array.from({ length: digits[place] }, (_, i) => (
                 <span key={i} className="pop" style={at(animated ? start + 0.2 + i * 0.06 : 0)}>
-                  <Block place={place} />
+                  {place < shift ? <TenThousand /> : <Block place={place - shift} />}
                 </span>
               ))}
             </span>

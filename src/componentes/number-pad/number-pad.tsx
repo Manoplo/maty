@@ -3,10 +3,16 @@ import { formatNumber } from '../../lib/format-number'
 import { DigitKeys } from '../digit-keys/digit-keys'
 import './number-pad.css'
 
-const MAX_DIGITS = 4
-
-/** Respuesta numérica de hasta cuatro cifras. */
-export function NumberPad({ locked, onSubmit }: { locked: boolean; onSubmit: (n: number) => void }) {
+/** Respuesta numérica de hasta cuatro cifras, o las que se indiquen. */
+export function NumberPad({
+  locked,
+  maxDigits = 4,
+  onSubmit,
+}: {
+  locked: boolean
+  maxDigits?: number
+  onSubmit: (n: number) => void
+}) {
   const [value, setValue] = useState('')
 
   return (
@@ -17,7 +23,7 @@ export function NumberPad({ locked, onSubmit }: { locked: boolean; onSubmit: (n:
         canErase={value !== ''}
         canSubmit={value !== ''}
         onDigit={(digit) =>
-          setValue((v) => (v.length >= MAX_DIGITS || (v === '' && digit === '0') ? v : v + digit))
+          setValue((v) => (v.length >= maxDigits || (v === '' && digit === '0') ? v : v + digit))
         }
         onErase={() => setValue((v) => v.slice(0, -1))}
         onSubmit={() => onSubmit(Number(value))}

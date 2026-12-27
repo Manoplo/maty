@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { SolidRow } from '../../solid-row/solid-row'
+import { SolidRow } from '../../../../componentes/solid-row/solid-row'
 import '../bodies-scene/bodies-scene.css'
 
 export function PrismsScene() {

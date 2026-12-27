@@ -1,6 +1,6 @@
 import { rectangle } from '../../../../data/generate-shapes'
 import { at } from '../../../../lib/at'
-import { GridShape } from '../../grid-shape/grid-shape'
+import { GridShape } from '../../../../componentes/grid-shape/grid-shape'
 import './perimeter-scene.css'
 
 // 16 lados de cuadrado, uno cada 0,15 s: el borde acaba hacia los 2,7 s.

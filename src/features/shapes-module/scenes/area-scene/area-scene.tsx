@@ -1,6 +1,6 @@
 import { rectangle } from '../../../../data/generate-shapes'
 import { at } from '../../../../lib/at'
-import { GridShape } from '../../grid-shape/grid-shape'
+import { GridShape } from '../../../../componentes/grid-shape/grid-shape'
 import '../perimeter-scene/perimeter-scene.css'
 
 // 12 cuadrados, uno cada 0,18 s.

@@ -3,8 +3,8 @@ import { NumberPad } from '../../../componentes/number-pad/number-pad'
 import { BASE_SHAPES, OBJECTS, type SolidsAnswer, type SolidsExercise as Exercise } from '../../../data/generate-solids'
 import { SOLID_NAMES, type Solid } from '../../../data/solids'
 import type { ExerciseProps } from '../../module-player/module-content'
-import { SolidFigure } from '../solid-figure/solid-figure'
-import { SolidNet } from '../solid-net/solid-net'
+import { SolidFigure } from '../../../componentes/solid-figure/solid-figure'
+import { SolidNet } from '../../../componentes/solid-net/solid-net'
 import './solids-exercise.css'
 
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1)

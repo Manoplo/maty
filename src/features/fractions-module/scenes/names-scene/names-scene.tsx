@@ -1,7 +1,7 @@
 import { Fraction } from '../../../../componentes/fraction/fraction'
 import { DENOMINATORS, fractionWords } from '../../../../data/generate-fractions'
 import { at } from '../../../../lib/at'
-import { Pizza } from '../../pizza/pizza'
+import { Pizza } from '../../../../componentes/pizza/pizza'
 import './names-scene.css'
 
 export function NamesScene() {

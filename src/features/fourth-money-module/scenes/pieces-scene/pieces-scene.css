@@ -1,0 +1,3 @@
+.fourth-pieces-scene { display: grid; gap: 1rem; width: 100%; justify-items: center; }
+.fourth-pieces-scene section { display: grid; justify-items: center; gap: 0.4rem; }
+.fourth-pieces-scene h3 { padding: 0.1rem 0.6rem; background: var(--sun); font: 700 1rem var(--text); }

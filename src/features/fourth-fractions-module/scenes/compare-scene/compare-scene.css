@@ -1,0 +1,5 @@
+.fourth-compare-fraction-scene { display: grid; gap: 1.2rem; width: 100%; justify-items: center; }
+.fourth-compare-fraction-scene .pair { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-items: center; gap: 0.4rem 1rem; }
+.fourth-compare-fraction-scene .pizza { width: 6rem; }
+.fourth-compare-fraction-scene b { font: 700 2rem/1 var(--text); }
+.fourth-compare-fraction-scene .names { grid-column: 1 / -1; font: 700 1.6rem/1.2 var(--text); }

@@ -80,3 +80,17 @@ describe('fractionsSeries', () => {
     expect(fractionsCheck(left, 5).hint).toMatch(/quedan/)
   })
 })
+
+describe('fractionWords', () => {
+  it('nombra las fracciones con denominador de una cifra, décimos y centésimos', () => {
+    expect(fractionWords({ top: 3, bottom: 4 })).toBe('tres cuartos')
+    expect(fractionWords({ top: 1, bottom: 8 })).toBe('un octavo')
+    expect(fractionWords({ top: 7, bottom: 3 })).toBe('siete tercios')
+    expect(fractionWords({ top: 3, bottom: 10 })).toBe('tres décimos')
+    expect(fractionWords({ top: 35, bottom: 100 })).toBe('treinta y cinco centésimos')
+  })
+
+  it('con un denominador sin nombre dice «sobre»', () => {
+    expect(fractionWords({ top: 100, bottom: 35 })).toBe('cien sobre treinta y cinco')
+  })
+})

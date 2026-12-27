@@ -1,5 +1,5 @@
 import { at } from '../../../../lib/at'
-import { SolidFigure } from '../../solid-figure/solid-figure'
+import { SolidFigure } from '../../../../componentes/solid-figure/solid-figure'
 import './parts-scene.css'
 
 export function PartsScene() {

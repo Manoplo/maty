@@ -1,0 +1,2 @@
+.fourth-solids-exercise { display: grid; justify-items: center; gap: 1rem; width: 100%; }
+.fourth-solids-exercise .solid-figure { width: min(100%, 12rem); }
