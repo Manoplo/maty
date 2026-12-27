@@ -1,0 +1,52 @@
+name: Fallo
+description: Algo no funciona como debería en la app o en el desarrollo.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias. Si el fallo es de seguridad, no uses este formulario: sigue [SECURITY.md](https://github.com/Manoplo/maty/blob/master/SECURITY.md).
+        No pegues nombres reales, fotos ni datos de niñas o niños.
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa
+      description: Qué ves y qué esperabas.
+    validations:
+      required: true
+  - type: textarea
+    id: repetir
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. Abrir 3.º → Sumas y restas
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: curso
+    attributes:
+      label: Curso o zona
+      options:
+        - 1.º
+        - 2.º
+        - 3.º
+        - 4.º
+        - 5.º
+        - 6.º
+        - Cuentas o tabla
+        - Álbum, logros o ajustes
+        - Desarrollo (install, build, tests)
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador y dispositivo
+      placeholder: Chrome en tablet Android, Safari en iPad…
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas o detalle extra
+      description: Sin datos personales de menores.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Fallo de seguridad
+    url: https://github.com/Manoplo/maty/security/advisories/new
+    about: No lo publiques en un issue. Cuéntalo en privado.
+  - name: Abrir Maty
+    url: https://maty-sigma.vercel.app
+    about: Prueba la app antes de informar de un fallo.
